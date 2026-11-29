@@ -125,6 +125,59 @@
 .yellow-offer .premium-schedule,.yellow-offer .standard-schedule{font-size:12px;line-height:1.6;margin:10px 0 0}
 @media(max-width:700px){.offer-bar-inner{padding:7px 12px;column-gap:8px}.offer-bar-inner>#promo-status{font-size:12px}.offer-bar-clock strong{font-size:clamp(22px,6.2vw,27px)}.offer-bar-inner>#promo-headline{font-size:clamp(13px,3.8vw,17px)}.offer-bar-inner>#promo-deadline{font-size:11px}}
 @media(min-width:781px) and (max-width:1050px){.yellow-offer .offer-clock-row strong{font-size:28px}}
+</style><style>
+/* Gold split-flap bar and restrained ring timers. */
+.offer-bar,.offer-bar-inner{height:72px;max-height:72px}
+.offer-bar-inner{grid-template-rows:40px 18px;padding:7px 18px;gap:0 10px;align-items:center}
+.offer-bar-clock{align-self:center}
+.offer-bar-inner>#promo-status{font-size:13px;font-weight:800;letter-spacing:.04em}
+.offer-bar-inner>#promo-deadline{font-size:11px;line-height:18px}
+.offer-bar-inner>#promo-headline{font-size:15px;line-height:18px}
+.countdown-units{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;font-style:normal}
+.countdown-unit{display:flex;flex-direction:column;align-items:center;min-width:0}
+.unit-label{display:block;margin-top:3px;font-size:10px;line-height:12px;font-weight:600;color:#211a0d}
+.flip-clock{width:164px}
+.flip-tile{position:relative;display:block;width:35px;height:28px;background:linear-gradient(#ebc55f 0%,#f8d975 49%,#e0b751 50%,#f3d16b 100%);border:1px solid #a87e26;border-radius:4px;box-shadow:0 1px 2px #66491840,inset 0 1px #fff5;perspective:180px;color:#100d07}
+.flip-tile:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#98712477;z-index:4;pointer-events:none}
+.flip-number,.flip-leaf>span{display:block;height:26px;font:900 23px/26px -apple-system,BlinkMacSystemFont,"Arial Narrow",sans-serif;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#100d07}
+.flip-leaf{position:absolute;left:0;right:0;height:13px;overflow:hidden;backface-visibility:hidden;z-index:3;display:none}
+.flip-leaf-top{top:0;transform-origin:center bottom;background:linear-gradient(#ebc55f,#f8d975);border-radius:3px 3px 0 0}
+.flip-leaf-bottom{bottom:0;transform-origin:center top;background:linear-gradient(#e0b751,#f3d16b);border-radius:0 0 3px 3px;transform:rotateX(90deg)}
+.flip-leaf-bottom>span{transform:translateY(-13px)}
+.is-flipping .flip-leaf{display:block}
+.is-flipping .flip-leaf-top{animation:gold-flip-top .3s ease-in forwards}
+.is-flipping .flip-leaf-bottom{animation:gold-flip-bottom .3s ease-out .3s forwards}
+@keyframes gold-flip-top{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes gold-flip-bottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.yellow-offer{background:linear-gradient(115deg,#f4cf58,#ebc55f);border:1px solid #b38b36;border-radius:9px;padding:13px 15px;box-shadow:inset 0 1px #fff4}
+.yellow-offer .offer-name{font-size:13px;line-height:18px;letter-spacing:.04em}
+.yellow-offer .offer-clock-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;margin:0;background:transparent;border:0;box-shadow:none}
+.yellow-offer .offer-clock-row>span{font-size:11px;line-height:1.5;max-width:36px}
+.yellow-offer .offer-clock-row strong.ring-clock{width:216px;max-width:calc(100% - 40px);font-size:inherit;gap:8px;margin:0}
+.ring-tile{display:block;width:44px;height:44px;position:relative}
+.ring-tile svg{display:block;width:44px;height:44px;overflow:visible;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#a87e2640;stroke-width:1}
+.ring-progress{fill:none;stroke:#987022;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .45s ease}
+.ring-number{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#100d07}
+.yellow-offer .offer-price-row{padding-top:9px;margin:0;border-top:1px solid #98712455}
+.yellow-offer .price{font-size:29px;line-height:1.15;margin:2px 0 0}
+.offer-next-price strong{font-size:22px;line-height:1.3}
+.offer-price-label{font-size:11px;line-height:16px}
+.yellow-offer .premium-schedule,.yellow-offer .standard-schedule{font-size:11px;line-height:1.5;margin:7px 0 0}
+#services,#studio,#personal{scroll-margin-top:86px}
+@media(max-width:700px){
+ .offer-bar-inner{padding:7px 12px;gap:0 8px}.offer-bar-inner>#promo-status{font-size:12px}
+ .offer-bar-inner>#promo-headline{font-size:clamp(12px,3.5vw,15px)}
+ .flip-clock{width:140px;gap:5px}.flip-tile{width:30px}
+ .unit-label{font-size:9px;line-height:10px;margin-top:2px}
+}
+@media(min-width:781px) and (max-width:1050px){
+ .yellow-offer{padding:12px}.yellow-offer .offer-clock-row{display:block}
+ .yellow-offer .offer-clock-row>span{max-width:none;margin-bottom:5px}
+ .yellow-offer .offer-clock-row strong.ring-clock{width:100%;max-width:100%}
+ .yellow-offer .offer-price-row{display:flex;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.is-flipping .flip-leaf{display:none}.ring-progress{transition:none}}
 </style></head><body><aside class="offer-bar" aria-label="Premium 黑五優惠倒數"><a class="offer-bar-inner" href="#studio"><span id="promo-status">黑五特別優惠</span><div class="offer-bar-clock"><span id="promo-timer-label" class="timer-sr-label">優惠倒數</span><strong id="premium-countdown" role="timer">至 12/5 00:00</strong></div><small id="promo-deadline">12 月 5 日調整</small><strong id="promo-headline">NT$12,800 → NT$18,800</strong></a></aside>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="brand-background" color-interpolation-filters="sRGB">
@@ -256,6 +309,39 @@
 <script>(function(){const v=document.getElementById('ai-comparison-video');if(!v)return;v.muted=true;v.defaultMuted=true;const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>=0.35){v.muted=true;const p=v.play();if(p&&typeof p.catch==='function')p.catch(()=>{});}else{v.pause();}}},{threshold:[0,0.35,0.6]});observer.observe(v);document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(v.getBoundingClientRect().top<innerHeight&&v.getBoundingClientRect().bottom>0){v.muted=true;v.play().catch(()=>{});}});})();</script><script>(function(){
 const deadline=Date.parse('2026-12-05T00:00:00+08:00');
 let timer;
+
+function updateClock(el,values){
+ const flip=el.id==='premium-countdown';
+ if(!el.dataset.clockReady){
+  el.classList.add('countdown-units',flip?'flip-clock':'ring-clock');
+  el.innerHTML=values.map((value,i)=>'<span class="countdown-unit" aria-hidden="true">'+(flip?
+   '<span class="flip-tile"><span class="flip-number"></span><span class="flip-leaf flip-leaf-top"><span></span></span><span class="flip-leaf flip-leaf-bottom"><span></span></span></span>':
+   '<span class="ring-tile"><svg viewBox="0 0 44 44" focusable="false"><circle class="ring-track" cx="22" cy="22" r="20"/><circle class="ring-progress" cx="22" cy="22" r="20" pathLength="100"/></svg><span class="ring-number"></span></span>')+
+   '<span class="unit-label">'+['天','時','分','秒'][i]+'</span></span>').join('');
+  el.dataset.clockReady='true';
+ }
+ el.querySelectorAll('.countdown-unit').forEach((unit,i)=>{
+  const next=String(values[i]).padStart(2,'0');
+  if(flip){
+   const tile=unit.querySelector('.flip-tile'),number=unit.querySelector('.flip-number');
+   if(tile.dataset.value!==next){
+    const previous=tile.dataset.value;
+    if(tile._flipTimeout)clearTimeout(tile._flipTimeout);
+    tile.classList.remove('is-flipping');
+    number.textContent=next;
+    unit.querySelector('.flip-leaf-top span').textContent=previous||next;
+    unit.querySelector('.flip-leaf-bottom span').textContent=next;
+    tile.dataset.value=next;
+    if(previous!==undefined){void tile.offsetWidth;tile.classList.add('is-flipping');tile._flipTimeout=setTimeout(()=>tile.classList.remove('is-flipping'),620);}
+   }
+  }else{
+   unit.querySelector('.ring-number').textContent=next;
+   const fraction=Math.min(1,values[i]/[7,24,60,60][i]);
+   unit.querySelector('.ring-progress').style.strokeDashoffset=String(100*(1-fraction));
+  }
+ });
+}
+
 function render(now){
  const remaining=deadline-now,expired=remaining<=0;
  document.querySelectorAll('.offer-next-price').forEach(el=>{el.hidden=expired;});
@@ -278,10 +364,10 @@ function render(now){
  document.getElementById('standard-offer-label').textContent=expired?'啟動包':'黑五特別優惠';
  document.getElementById('premium-card-timer-label').textContent=expired?'優惠已結束':'優惠倒數';
  const outputs=[document.getElementById('premium-countdown'),document.getElementById('standard-countdown'),document.getElementById('premium-card-countdown')];
- if(expired){outputs.forEach(el=>{el.textContent='優惠已結束';el.setAttribute('aria-label','優惠已結束');});if(timer)clearInterval(timer);return;}
+ if(expired){outputs.forEach(el=>{el.classList.remove('countdown-units','flip-clock','ring-clock');el.textContent='優惠已結束';el.setAttribute('aria-label','優惠已結束');});if(timer)clearInterval(timer);return;}
  const total=Math.ceil(remaining/1000),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
  const label=days+'天 '+String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');
- outputs.forEach(el=>{el.textContent=label;el.setAttribute('aria-label','優惠倒數 '+days+' 天 '+hours+' 小時 '+minutes+' 分 '+seconds+' 秒');});
+ outputs.forEach(el=>{updateClock(el,[days,hours,minutes,seconds]);el.setAttribute('aria-label','優惠倒數 '+days+' 天 '+hours+' 小時 '+minutes+' 分 '+seconds+' 秒');});
 }
 render(Date.now());
 if(Date.now()<deadline)timer=setInterval(()=>render(Date.now()),1000);
