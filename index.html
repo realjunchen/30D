@@ -178,7 +178,35 @@
  .yellow-offer .offer-price-row{display:flex;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.is-flipping .flip-leaf{display:none}.ring-progress{transition:none}}
-</style></head><body><aside class="offer-bar" aria-label="Premium 黑五優惠倒數"><a class="offer-bar-inner" href="#studio"><span id="promo-status">黑五特別優惠</span><div class="offer-bar-clock"><span id="promo-timer-label" class="timer-sr-label">優惠倒數</span><strong id="premium-countdown" role="timer">至 12/5 00:00</strong></div><small id="promo-deadline">12 月 5 日調整</small><strong id="promo-headline">NT$12,800 → NT$18,800</strong></a></aside>
+</style><style>
+/* Spread all four flip units across the bar; keep every caption below. */
+.offer-bar{height:94px;max-height:94px}
+.offer-bar .offer-bar-inner{display:flex;flex-direction:column;justify-content:center;align-items:stretch;width:100%;max-width:1120px;height:94px;max-height:94px;padding:7px 24px;gap:5px}
+.offer-bar .offer-bar-clock{width:100%;align-self:stretch;padding:0;margin:0;text-align:center}
+.offer-bar #premium-countdown.flip-clock{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch;width:100%;max-width:none;gap:16px;margin:0}
+.offer-bar .countdown-unit{width:100%;align-items:stretch}
+.offer-bar .flip-tile{width:100%;max-width:120px;height:38px;margin:0 auto;border-radius:5px}
+.offer-bar .flip-number,.offer-bar .flip-leaf>span{height:36px;font-size:33px;line-height:36px;letter-spacing:-.04em}
+.offer-bar .flip-leaf{height:18px}
+.offer-bar .flip-leaf-bottom>span{transform:translateY(-18px)}
+.offer-bar .unit-label{font-size:10px;line-height:12px;margin-top:2px;text-align:center}
+.offer-bar-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;line-height:20px}
+.offer-bar-caption>#promo-status{font-size:12px;font-weight:800;white-space:nowrap}
+.offer-bar-caption>#promo-deadline{font-size:11px;white-space:nowrap}
+.offer-bar-caption>#promo-headline{font-size:16px;font-weight:800;line-height:20px;white-space:nowrap;letter-spacing:-.03em}
+#services,#studio,#personal{scroll-margin-top:110px}
+@media(max-width:700px){
+.offer-bar{height:104px;max-height:104px}
+.offer-bar .offer-bar-inner{height:104px;max-height:104px;padding:6px 12px;gap:5px}
+.offer-bar #premium-countdown.flip-clock{gap:10px}
+.offer-bar .flip-tile{max-width:none}
+.offer-bar-caption{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;line-height:15px}
+.offer-bar-caption>#promo-status{font-size:11px;line-height:15px}
+.offer-bar-caption>#promo-deadline{font-size:11px;line-height:15px;text-align:right}
+.offer-bar-caption>#promo-headline{grid-column:1/-1;text-align:center;font-size:15px;line-height:19px}
+#services,#studio,#personal{scroll-margin-top:120px}
+}
+</style></head><body><aside class="offer-bar" aria-label="Premium 黑五優惠倒數"><a class="offer-bar-inner" href="#studio"><div class="offer-bar-clock"><span id="promo-timer-label" class="timer-sr-label">優惠倒數</span><strong id="premium-countdown" role="timer">至 12/5 00:00</strong></div><div class="offer-bar-caption"><span id="promo-status">黑五特別優惠</span><small id="promo-deadline">12 月 5 日調整</small><strong id="promo-headline">NT$12,800 → NT$18,800</strong></div></a></aside>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="brand-background" color-interpolation-filters="sRGB">
       <feComponentTransfer>
