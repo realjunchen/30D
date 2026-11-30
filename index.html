@@ -231,7 +231,7 @@
 .offer-caption-main>#promo-headline{font-size:19px;line-height:23px}
 .offer-bar-caption>#promo-deadline{font-size:clamp(10px,3vw,12px);line-height:17px}
 }
-</style></head><body><aside class="offer-bar" aria-label="Premium 黑五優惠倒數"><a class="offer-bar-inner" href="#studio"><div class="offer-bar-clock"><span id="promo-timer-label" class="timer-sr-label">優惠倒數</span><strong id="premium-countdown" role="timer">至 12/5 00:00</strong></div><div class="offer-bar-caption"><div class="offer-caption-main"><span id="promo-status">黑五特惠</span><strong id="promo-headline">優惠價 NT$12,800</strong></div><small id="promo-deadline">12/5 起 NT$18,800｜現在報名省 NT$6,000</small></div></a></aside>
+</style></head><body><aside class="offer-bar" aria-label="Premium 黑五優惠倒數"><a class="offer-bar-inner" href="#studio"><div class="offer-bar-clock"><span id="promo-timer-label" class="timer-sr-label">優惠倒數</span><strong id="premium-countdown" role="timer">至 12/5 00:00</strong></div><div class="offer-bar-caption"><div class="offer-caption-main"><span id="promo-status">黑五特惠</span><strong id="promo-headline">優惠價 NT$12,800</strong></div><small id="promo-deadline">12/5 起 NT$18,800｜現在加入省 NT$6,000</small></div></a></aside>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="brand-background" color-interpolation-filters="sRGB">
       <feComponentTransfer>
@@ -411,7 +411,7 @@ function render(now){
  document.getElementById('promo-status').textContent=expired?'Premium 內容創作實戰':'黑五特惠';
  document.getElementById('premium-offer-label').textContent=expired?'內容創作實戰':'黑五特別優惠';
  document.getElementById('promo-headline').textContent=expired?'NT$18,800':'優惠價 NT$12,800';
- document.getElementById('promo-deadline').textContent=expired?'Premium · US$597':'12/5 起 NT$18,800｜現在報名省 NT$6,000';
+ document.getElementById('promo-deadline').textContent=expired?'Premium · US$597':'12/5 起 NT$18,800｜現在加入省 NT$6,000';
  document.getElementById('promo-timer-label').textContent=expired?'優惠已結束':'優惠倒數';
  document.getElementById('standard-timer-label').textContent=expired?'優惠已結束':'優惠倒數';
  document.getElementById('standard-offer-label').textContent=expired?'啟動包':'黑五特別優惠';
