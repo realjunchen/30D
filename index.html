@@ -587,6 +587,8 @@ function updateClock(el,values){
 function render(now){
  updateCardlessTables(now);
  const premiumExpired=now>=deadline,standardExpired=now>=standardDeadline;
+ // Premium displays only the current price after the promotion ends.
+ document.querySelectorAll('.premium-offer .offer-clock-row, .premium-offer .offer-name, .premium-offer .offer-price-label, .premium-schedule').forEach(el=>{el.hidden=premiumExpired;});
  document.querySelectorAll('.premium-offer .offer-next-price').forEach(el=>{el.hidden=premiumExpired;});
  document.querySelectorAll('.standard-offer .offer-next-price').forEach(el=>{el.hidden=standardExpired;});
  document.querySelectorAll('.premium-offer .offer-price-label').forEach(el=>{if(!el.closest('.offer-next-price'))el.textContent=premiumExpired?'現行價格':'目前優惠價';});
