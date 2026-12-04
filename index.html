@@ -573,6 +573,7 @@ function updateClock(el,values){
 function render(now){
  updateCardlessTables(now);
  const remaining=deadline-now,expired=remaining<=0;
+ if(expired)document.querySelector('.offer-bar')?.style.setProperty('display','none');
  document.querySelectorAll('.offer-next-price').forEach(el=>{el.hidden=expired;});
  document.querySelectorAll('.offer-price-label').forEach(el=>{if(!el.closest('.offer-next-price'))el.textContent=expired?'現行價格':'目前優惠價';});
  document.querySelectorAll('.premium-current-price').forEach(el=>{el.textContent=expired?'NT$18,800':'NT$12,800';});
