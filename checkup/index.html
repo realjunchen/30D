@@ -44,6 +44,7 @@ body{margin:0;background:var(--navy);color:var(--paper);font-family:-apple-syste
 .btn{display:block;text-align:center;padding:16px 20px;border-radius:12px;background:var(--gold2);color:#0b1d36;font-weight:800;font-size:17px;text-decoration:none;position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 4s ease-in-out 1.5s infinite}
 @keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn.buy small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
 .btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
 .btn.ghost::after{display:none}
 .note{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
@@ -98,8 +99,8 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <div class="live">
 <div class="clock" aria-label="優惠倒數"><div><b id="h">--</b><span>小時</span></div><div><b id="m">--</b><span>分鐘</span></div><div><b id="s">--</b><span>秒</span></div></div>
 <p class="until" id="until"></p>
-<a class="btn" href="https://p.ecpay.com.tw/9B0D18A">用 NT$2,980 預約</a>
-<p class="note">信用卡、ATM／網銀、Apple Pay<br>付款完成後，你會收到 email 邀請，加入生活製片廠。</p>
+<a class="btn buy" href="https://p.ecpay.com.tw/9B0D18A">立即購買<small>信用卡、ATM／網銀、Apple Pay</small></a>
+<p class="note">付款完成後，你會收到 email 邀請，加入生活製片廠，<br>再預約你的一對一 90 分鐘。</p>
 </div>
 <div class="ended">
 <p class="until">這次的限時優惠已經結束。下一次開放，會在限時動態通知。</p>
