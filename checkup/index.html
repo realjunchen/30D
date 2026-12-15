@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先走一次完整的起步｜生活製片廠</title>
+<meta name="description" content="限時動態專屬 24 小時優惠：帳號健檢、90 分鐘一對一，加上生活製片廠三個起步模組。">
+<meta property="og:title" content="先走一次完整的起步｜24 小時限時">
+<meta property="og:description" content="卡住了，就來一次。先看你的帳號，再一起決定下一步。">
+<meta property="og:image" content="https://realjunchen.github.io/30D/jun.jpg">
+<style>
+:root{--navy:#0b1f3a;--navy2:#142d4b;--paper:#f5f2ea;--gold:#c9a24b;--gold2:#f4cf45;--muted:#bac5d1;--line:#ffffff2b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.75}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand img{width:52px;height:52px;border-radius:12px}.brand b{display:block;font:700 14px Georgia,serif;letter-spacing:.16em;color:var(--paper)}.brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.intro{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;margin:30px 0 0;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.intro img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}.intro p{margin:0;font-size:15px;color:#dfe5ec}.intro .hi{font-size:18px;font-weight:800;color:var(--paper);margin-bottom:4px}
+header{padding:22px 0 0}
+.hero{padding:30px 0 10px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(244,207,69,.5);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.08em}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(30px,7.4vw,44px);line-height:1.3;margin:20px 0 16px;font-weight:900;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{font-size:17px;color:#dfe5ec;margin:0}
+.offer{margin:34px 0 12px;padding:26px 24px;border-radius:18px;background:linear-gradient(160deg,var(--navy2),#0f2645);border:1px solid rgba(244,207,69,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.offer-name{font-size:15px;color:var(--muted);margin:0 0 6px}
+.prices{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.was{font-size:18px;color:var(--muted);text-decoration:line-through;text-decoration-color:#e0483e;text-decoration-thickness:2px}
+.now{font-size:clamp(44px,11vw,58px);font-weight:900;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+.clock{display:flex;gap:8px;margin:18px 0 6px}
+.clock div{flex:1;text-align:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 0 6px}
+.clock b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.clock span{font-size:11px;color:var(--muted);letter-spacing:.15em}
+.until{font-size:13px;color:var(--muted);margin:0 0 18px}
+.btn{display:block;text-align:center;padding:16px 20px;border-radius:12px;background:var(--gold2);color:#0b1d36;font-weight:800;font-size:17px;text-decoration:none;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 4s ease-in-out 1.5s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.btn.ghost::after{display:none}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.ended{display:none}
+.is-ended .live{display:none}
+.is-ended .ended{display:block}
+.is-ended .now{color:var(--muted);text-decoration:line-through}
+h2{font-size:22px;margin:52px 0 18px;font-weight:800}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.steps .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:#0b1d36;font:800 14px/1 Georgia,serif}
+.steps b{display:block;font-size:17px}
+.steps span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.fit{list-style:none;margin:0;padding:0}
+.fit li{position:relative;padding:10px 0 10px 32px;border-bottom:1px solid var(--line);font-size:16px}
+.fit li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
+.me{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;padding:22px;border-radius:16px;background:rgba(244,207,69,.07);border:1px solid rgba(244,207,69,.25)}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.me p{margin:0;font-size:16px}
+.me p+p{margin-top:8px}
+.end{margin:52px 0 30px;text-align:center}
+.end p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.end a{color:var(--gold2)}
+footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.tag i,.btn::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="https://realjunchen.github.io/30D/"><img src="../logo.png" width="52" height="52" alt="生活製片廠"><span><b>LIFE EDIT STUDIO</b><small>生活製片廠</small></span></a></header>
+
+<section class="hero">
+<span class="tag"><i></i>限時動態專屬｜24 小時</span>
+<h1>還沒開始，或是卡住了<br><em>先走一次完整的起步</em></h1>
+<p class="lead">一次 90 分鐘一對一，我會先看過你的帳號，告訴你現在卡在哪裡、完整的路徑怎麼走、下一步先做什麼。再加上生活製片廠的三個起步模組，會談之後，照著做就好。</p>
+</section>
+<section class="intro"><img src="../jun.jpg" alt="Jun" width="64" height="64"><div><p class="hi">Hi，我是 Jun。</p><p>生活製片廠的創辦人。曾經四年多發了 1,800 多支影片，只有四百多人追蹤；找到方向之後，帳號被停用過一次，又重新開始，現在將近 6 萬人追蹤。卡住是什麼感覺，我很清楚。</p></div></section>
+
+<section class="offer" id="offer">
+<p class="offer-name">啟動包｜帳號健檢＋一對一 90 分鐘＋三個起步模組</p>
+<div class="prices"><span class="now">NT$2,980</span><span class="was">原價 NT$6,880</span></div>
+<div class="live">
+<div class="clock" aria-label="優惠倒數"><div><b id="h">--</b><span>小時</span></div><div><b id="m">--</b><span>分鐘</span></div><div><b id="s">--</b><span>秒</span></div></div>
+<p class="until" id="until"></p>
+<a class="btn" href="https://p.ecpay.com.tw/9B0D18A">用 NT$2,980 預約</a>
+<p class="note">信用卡、ATM／網銀、Apple Pay<br>付款完成後，你會收到 email 邀請，加入生活製片廠。</p>
+</div>
+<div class="ended">
+<p class="until">這次的限時優惠已經結束。下一次開放，會在限時動態通知。</p>
+<a class="btn ghost" href="https://ig.me/m/lifeditstudio" target="_blank" rel="noopener">私訊我</a>
+</div>
+</section>
+
+<h2>怎麼進行</h2>
+<ol class="steps">
+<li><span class="n">01</span><div><b>完成付款</b><span>信用卡、ATM／網銀、Apple Pay 都可以。</span></div></li>
+<li><span class="n">02</span><div><b>收到 email 邀請，加入生活製片廠</b><span>接受邀請後，三個起步模組就會開通。</span></div></li>
+<li><span class="n">03</span><div><b>預約一對一 90 分鐘</b><span>在 Skool 裡或私訊我預約時間。會談前我先看過你的帳號，會談中一起找出卡點，結束時你會知道路徑怎麼走、下一步先做什麼。</span></div></li>
+<li><span class="n">04</span><div><b>照著模組接著做</b><span>會談之後照著三個起步模組做，卡住了就在社群問我。</span></div></li>
+</ol>
+<h2>三個起步模組</h2>
+<ul class="fit">
+<li><b>從這裡開始</b>｜設定帳號、寫自我介紹，從生活找素材，準備第一篇貼文。</li>
+<li><b>AI 剪輯</b>｜設定 Claude 或 ChatGPT／Codex，跟著步驟整理素材、剪輯影片。</li>
+<li><b>創作者工具</b>｜AI 工具操作、內容創作資料庫與參考資源，做內容時有工具可用、有資料可查。</li>
+</ul>
+
+<h2>適合你，如果</h2>
+<ul class="fit">
+<li>發了一陣子，觀看和追蹤一直上不去</li>
+<li>不知道自己的帳號，該往哪個方向走</li>
+<li>想開始，但不確定第一步怎麼做</li>
+<li>一直在學，卻卡在某個地方過不去</li>
+</ul>
+
+<div class="end">
+<p>想要完整走一遍，不只是一次會談？</p>
+<a href="https://realjunchen.github.io/30D/#services">看完整內容變現系統 →</a>
+</div>
+</div>
+<footer>© 生活製片廠 Life Edit Studio｜@lifeditstudio</footer>
+
+<script>
+(function(){
+  /* 優惠截止時間（台灣時間）。網址可加 ?end=2026-12-16T21:00 覆蓋 */
+  var DEFAULT_END='2026-12-16T09:00';
+  var q=new URLSearchParams(location.search).get('end');
+  var end=new Date((q&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(q)?q:DEFAULT_END)+':00+08:00').getTime();
+  var box=document.getElementById('offer'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+  var d=new Date(end),pad=function(n){return(n<10?'0':'')+n;};
+  var tw=new Date(end+8*3600e3);
+  document.getElementById('until').textContent='優惠到 '+(tw.getUTCMonth()+1)+' 月 '+tw.getUTCDate()+' 日 '+pad(tw.getUTCHours())+':'+pad(tw.getUTCMinutes())+'（台灣時間）';
+  function tick(){var r=end-Date.now();
+    if(r<=0){box.classList.add('is-ended');return;}
+    var t=Math.floor(r/1000);h.textContent=pad(Math.floor(t/3600));m.textContent=pad(Math.floor(t%3600/60));s.textContent=pad(t%60);
+    setTimeout(tick,1000-(Date.now()%1000));}
+  tick();
+})();
+</script>
+</body>
+</html>
