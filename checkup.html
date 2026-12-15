@@ -14,9 +14,10 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.75}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px}
-header{padding:22px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.2em;color:var(--muted)}
-header b{color:var(--paper);letter-spacing:.12em}
-.hero{padding:44px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand img{width:52px;height:52px;border-radius:12px}.brand b{display:block;font:700 14px Georgia,serif;letter-spacing:.16em;color:var(--paper)}.brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.intro{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;margin:30px 0 0;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.intro img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}.intro p{margin:0;font-size:15px;color:#dfe5ec}.intro .hi{font-size:18px;font-weight:800;color:var(--paper);margin-bottom:4px}
+header{padding:22px 0 0}
+.hero{padding:30px 0 10px}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(244,207,69,.5);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.08em}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -65,7 +66,8 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 </head>
 <body>
 <div class="wrap">
-<header><b>LIFE EDIT STUDIO</b><span>生活製片廠</span></header>
+<header><a class="brand" href="https://realjunchen.github.io/30D/"><img src="logo.png" width="52" height="52" alt="生活製片廠"><span><b>LIFE EDIT STUDIO</b><small>生活製片廠</small></span></a></header>
+<section class="intro"><img src="jun.jpg" alt="Jun" width="64" height="64"><div><p class="hi">Hi，我是 Jun。</p><p>生活製片廠的創辦人。曾經四年多發了 1,800 多支影片，只有四百多人追蹤；找到方向之後，帳號被停用過一次，又重新開始，現在將近 6 萬人追蹤。卡住是什麼感覺，我很清楚。</p></div></section>
 
 <section class="hero">
 <span class="tag"><i></i>限時動態專屬｜24 小時</span>
@@ -109,16 +111,6 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <li>想開始，但不確定第一步怎麼做</li>
 <li>一直在學，卻卡在某個地方過不去</li>
 </ul>
-
-<h2>為什麼是我</h2>
-<div class="me">
-<img src="jun.jpg" alt="Jun" width="72" height="72">
-<div>
-<p>我在 IG 上經營了四年多，上傳了 1,800 多支影片，追蹤只有四百多人。</p>
-<p>後來找到方向，第 9 天成交第一筆訂單。帳號被停用過一次，又重新開始，現在將近 6 萬人追蹤。</p>
-<p>你卡的地方，我大概都卡過。</p>
-</div>
-</div>
 
 <div class="end">
 <p>想要完整走一遍，不只是一次會談？</p>
