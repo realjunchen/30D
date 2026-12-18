@@ -96,7 +96,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 .pick div{padding:18px 8px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
 .pick b{display:block;font-size:40px;font-weight:900;color:var(--gold2);line-height:1}
 .pick em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
-.pick span{display:block;font-size:14px;margin-top:10px;line-height:1.55}
+.pick span{display:block;font-size:clamp(11px,3.1vw,13px);margin-top:10px;line-height:1.6;white-space:nowrap;letter-spacing:0}
 .face{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
 .face img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 .face p{margin:0 0 10px;font-size:16px}
@@ -104,6 +104,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 .intro-video{margin:26px auto 0;max-width:360px}
 .intro-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(244,207,69,.45);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.4)}
 .intro-video p{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.fit li,.lead,.intro p,.face p,.steps span,.incl li,.quote,figcaption{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
 </style>
 </head>
@@ -147,7 +148,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <img src="../challenge-character.jpg" width="640" height="889" loading="lazy" alt="Jun 的紙片人版本">
 <div>
 <p><b>拍你的生活碎片</b><br><span style="color:var(--muted)">4 到 7 秒，喝咖啡、走路、窗外，不用露臉。</span></p>
-<p><b>或者，做一個紙片人的自己</b><br><span style="color:var(--muted)">我這次的挑戰影片，就是用紙片人拍的，畫面有感覺，也不用對著鏡頭講話。</span></p>
+<p><b>或者，做一個紙片人的自己</b><br><span style="color:var(--muted)">我這次的挑戰影片就是用紙片人做的，畫面有感覺，也不用對著鏡頭講話。怎麼做，啟動包裡會教你。</span></p>
 </div>
 </div>
 </section>
@@ -204,6 +205,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <ul class="incl">
 <li>一對一 90 分鐘：讓你清楚知道為什麼要這樣做、方向更明確，帳號自然成長</li>
 <li>三個起步模組：開帳號、AI 剪輯、創作者工具</li>
+<li>紙片人做法：不露臉，也能做出有記憶點的影片</li>
 <li>生活製片廠社群：挑戰夥伴都在這裡，卡住了直接問我</li>
 <li>天數自己選：30、60 或 90 天，加入後告訴我你的目標</li>
 </ul>
