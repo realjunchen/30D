@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>0 → 1000 追蹤挑戰｜生活製片廠</title>
-<meta name="description" content="即時動態限定：0 到 1000 追蹤挑戰，30／60／90 天自己選。一對一 90 分鐘，加上生活製片廠三個起步模組。">
-<meta property="og:title" content="0 → 1000 追蹤挑戰｜即時動態限定">
+<meta name="description" content="0 到 1000 追蹤挑戰，30／60／90 天自己選。一對一 90 分鐘，加上生活製片廠三個起步模組。">
+<meta property="og:title" content="0 → 1000 追蹤挑戰｜生活製片廠">
 <meta property="og:description" content="開一個全新帳號，每天拍 4 到 7 秒的生活碎片，選你的天數，一起從 0 到 1000。">
 <meta property="og:image" content="https://realjunchen.github.io/30D/challenge-intro-poster.jpg">
 <style>
@@ -113,7 +113,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <header class="top"><a class="brand" href="https://realjunchen.github.io/30D/"><img src="../logo.png" width="512" height="512" alt="生活製片廠"><span class="brand-signature">LE<span class="pn">.</span> Studio × 30D<span class="pn">.</span> Creator OS<span class="pn">.</span></span></a><a class="navlink" href="#offer">加入挑戰 ↓</a></header>
 
 <section class="hero">
-<p class="eyebrow">即時動態限定｜24 小時</p>
+<p class="eyebrow">IG 追蹤挑戰</p>
 <h1 class="hero-title"><span class="hero-title-line">0 → 1000</span><span class="hero-title-line">追蹤挑戰</span><span class="hero-title-line hl">你選你的天數</span></h1>
 <p class="lead">開一個全新的 IG 帳號，從 0 到 1000 追蹤。30 天、60 天、90 天，選一個你撐得住的目標。啟動包讓你不用想太多，先開始。</p>
 <div class="intro-video"><video src="../challenge-intro-20261218.mp4" poster="../challenge-intro-poster.jpg" controls playsinline preload="metadata" width="720" height="1280"></video><p>點擊播放，開啟聲音｜約 50 秒</p></div>
@@ -208,16 +208,12 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 <li>天數自己選：30、60 或 90 天，加入後告訴我你的目標</li>
 </ul>
 <div class="prices"><span class="now">NT$6,880</span></div>
-<div class="live">
-<div class="clock" aria-label="報名倒數"><div><b id="h">--</b><span>小時</span></div><div><b id="m">--</b><span>分鐘</span></div><div><b id="s">--</b><span>秒</span></div></div>
-<p class="until" id="until"></p>
+<div class="live" style="margin-top:18px">
+
 <a class="btn buy" href="https://p.ecpay.com.tw/5280313">加入挑戰<small>信用卡、ATM／網銀、Apple Pay</small></a>
 <p class="note">付款完成後，你會收到 email 邀請，加入生活製片廠，<br>再預約你的一對一 90 分鐘。</p>
 </div>
-<div class="ended">
-<p class="until">這一梯的挑戰報名已經結束。下一梯開放，會在限時動態通知。</p>
-<a class="btn ghost" href="https://ig.me/m/lifeditstudio" target="_blank" rel="noopener">私訊我</a>
-</div>
+
 </section>
 
 <h2>怎麼加入</h2>
@@ -238,22 +234,6 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);b
 </div>
 <footer>© 生活製片廠 Life Edit Studio｜@lifeditstudio</footer>
 
-<script>
-(function(){
-  /* 報名截止時間（台灣時間）。網址可加 ?end=2026-12-16T21:00 覆蓋 */
-  var DEFAULT_END='2026-12-19T23:59';
-  var q=new URLSearchParams(location.search).get('end');
-  var end=new Date((q&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(q)?q:DEFAULT_END)+':00+08:00').getTime();
-  var box=document.getElementById('offer'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
-  var d=new Date(end),pad=function(n){return(n<10?'0':'')+n;};
-  var tw=new Date(end+8*3600e3);
-  document.getElementById('until').textContent='報名到 '+(tw.getUTCMonth()+1)+' 月 '+tw.getUTCDate()+' 日 '+pad(tw.getUTCHours())+':'+pad(tw.getUTCMinutes())+'（台灣時間）';
-  function tick(){var r=end-Date.now();
-    if(r<=0){box.classList.add('is-ended');return;}
-    var t=Math.floor(r/1000);h.textContent=pad(Math.floor(t/3600));m.textContent=pad(Math.floor(t%3600/60));s.textContent=pad(t%60);
-    setTimeout(tick,1000-(Date.now()%1000));}
-  tick();
-})();
-</script>
+
 </body>
 </html>
