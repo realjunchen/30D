@@ -118,6 +118,10 @@ h1,h2,h3,b,strong,summary,.hi{text-wrap:balance}p,li,span,figcaption{text-wrap:p
 .lifetime{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.03em}
 .chal-prog{display:flex;align-items:center;gap:10px;margin-top:8px}.cp-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.cp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a24b,#f4cf45)}.cp-num{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.cp-num b{color:var(--paper,#fff)}
 li span .chal-prog{display:flex!important;margin-top:8px!important}li span .chal-prog .cp-bar{display:block!important;margin:0!important}li span .chal-prog .cp-num{display:inline!important;margin:0!important;line-height:1.4}li span .chal-prog .cp-num b{display:inline!important;font-size:14px}
+
+/* 2026-12-22 no single-character last lines, page-wide */
+p,li,dd,dt,figcaption,summary,blockquote,.st-key,.step strong,.step p{text-wrap:pretty}
+h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -278,5 +282,18 @@ li span .chal-prog{display:flex!important;margin-top:8px!important}li span .chal
 
 
 <script>(function(){document.querySelectorAll(".chal-day").forEach(function(e){try{var s=new Date(e.dataset.start+"T00:00:00+08:00"),n=+e.dataset.len,d=Math.floor((Date.now()-s)/864e5)+1;d=Math.max(1,Math.min(n,d));e.textContent="Day "+d+" / "+n}catch(x){}})})();</script>
-</body>
+<script>(function(){
+// keep the last 2 characters (plus trailing punctuation) of each text block together
+var sel='p,li,dd,dt,figcaption,summary,h1 .hero-title-line,h2 .heading-phrase,h2,h3,.st-key,b,strong';
+document.querySelectorAll(sel).forEach(function(el){
+ if(el.querySelector('.nb-tail'))return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;
+ while(n=w.nextNode()){if(n.nodeValue.trim())last=n;}
+ if(!last||last.parentNode.closest('.nb-tail,script,style,svg'))return;
+ var t=last.nodeValue,m=t.match(/([\u3400-\u9fff][\u3400-\u9fff\w]?[\s\u3000-\u303f\uff00-\uffef.,!?…→↓)）」』]*)\s*$/);
+ if(!m||m[1].length<2)return;
+ var cut=t.length-m[0].length,s=document.createElement('span');
+ s.className='nb-tail';s.style.whiteSpace='nowrap';s.textContent=m[1];
+ last.nodeValue=t.slice(0,cut);last.parentNode.insertBefore(s,last.nextSibling);
+});})();</script></body>
 </html>

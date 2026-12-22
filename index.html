@@ -785,6 +785,11 @@ html:not(.mo) .path-map li:last-child .pm-dot,.mo .path-map li:last-child.on .pm
 .pa-big span{white-space:nowrap}.live-box .eyebrow::before,.live-box .eyebrow::after{display:none!important}.live-box .fork-desc{text-wrap:pretty}@media(max-width:600px){.pa-big strong{font-size:34px}.pa-big span{font-size:14px}.pa-pct{font-size:18px}}
 .live-box{position:relative;z-index:2;background:#0f2240}.lu-days{display:flex;gap:8px;margin-top:2px}.lu-days i{font-style:normal;font-weight:800;font-size:14px;padding:4px 12px;border-radius:99px;border:1.5px solid #0B1F3A}.pa-id{min-width:0}.pa-id b{white-space:nowrap}.pa-day{white-space:nowrap;flex:none}.pa-scale span{white-space:nowrap}.pa-big{flex-wrap:nowrap}.pa-big strong{flex:none}@media(max-width:400px){.live-box{padding:22px 12px}.live-box .lu-card{padding:20px 16px}.pa-big strong{font-size:32px}.pa-big span{font-size:13px}.pa-pct{font-size:17px}.pa-scale{font-size:12px}.pa-day{font-size:13px;padding:3px 9px}}
 .lu-note{font-size:13.5px!important;line-height:1.7!important}@media(max-width:380px){.lu-note{font-size:12.5px!important}}
+
+/* 2026-12-22 no single-character last lines, page-wide */
+p,li,dd,dt,figcaption,summary,blockquote,.st-key,.step strong,.step p{text-wrap:pretty}
+h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
+.pa-id b,.pa-id span{white-space:nowrap}
 </style>
 <script>(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -855,5 +860,18 @@ document.querySelectorAll('.growth-metrics strong').forEach(function(s){
 })();</script>
 
 <script>(function(){document.querySelectorAll(".chal-day").forEach(function(e){try{var s=new Date(e.dataset.start+"T00:00:00+08:00"),n=+e.dataset.len,d=Math.floor((Date.now()-s)/864e5)+1;d=Math.max(1,Math.min(n,d));e.textContent="Day "+d+" / "+n}catch(x){}})})();</script>
-</body></html>
+<script>(function(){
+// keep the last 2 characters (plus trailing punctuation) of each text block together
+var sel='p,li,dd,dt,figcaption,summary,h1 .hero-title-line,h2 .heading-phrase,h2,h3,.st-key,b,strong';
+document.querySelectorAll(sel).forEach(function(el){
+ if(el.querySelector('.nb-tail'))return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;
+ while(n=w.nextNode()){if(n.nodeValue.trim())last=n;}
+ if(!last||last.parentNode.closest('.nb-tail,script,style,svg'))return;
+ var t=last.nodeValue,m=t.match(/([\u3400-\u9fff][\u3400-\u9fff\w]?[\s\u3000-\u303f\uff00-\uffef.,!?…→↓)）」』]*)\s*$/);
+ if(!m||m[1].length<2)return;
+ var cut=t.length-m[0].length,s=document.createElement('span');
+ s.className='nb-tail';s.style.whiteSpace='nowrap';s.textContent=m[1];
+ last.nodeValue=t.slice(0,cut);last.parentNode.insertBefore(s,last.nextSibling);
+});})();</script></body></html>
 
