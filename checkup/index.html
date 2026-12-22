@@ -284,7 +284,7 @@ h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 <script>(function(){document.querySelectorAll(".chal-day").forEach(function(e){try{var s=new Date(e.dataset.start+"T00:00:00+08:00"),n=+e.dataset.len,d=Math.floor((Date.now()-s)/864e5)+1;d=Math.max(1,Math.min(n,d));e.textContent="Day "+d+" / "+n}catch(x){}})})();</script>
 <script>(function(){
 // keep the last 2 characters (plus trailing punctuation) of each text block together
-var sel='p,li,dd,dt,figcaption,summary,h1 .hero-title-line,h2 .heading-phrase,h2,h3,.st-key,b,strong';
+var sel='p,li,dd,dt,figcaption,h3,b,strong';
 document.querySelectorAll(sel).forEach(function(el){
  if(el.querySelector('.nb-tail'))return;
  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;
@@ -295,5 +295,16 @@ document.querySelectorAll(sel).forEach(function(el){
  var cut=t.length-m[0].length,s=document.createElement('span');
  s.className='nb-tail';s.style.whiteSpace='nowrap';s.textContent=m[1];
  last.nodeValue=t.slice(0,cut);last.parentNode.insertBefore(s,last.nextSibling);
-});})();</script></body>
+});})();</script><script>(function(){
+// keep marked lines on one line: shrink font until it fits its container
+var sel='.hero-title-line,h2 .heading-phrase,.key-line,.st-key,.stage-list ul li,.heading-accent';
+function avail(el){var p=el.parentElement,cs=getComputedStyle(p);var w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(el.matches('.key-line')){var c=getComputedStyle(el);w-=parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth);}if(el.matches('.stage-list ul li'))w-=4;return w;}
+function fit(){document.querySelectorAll(sel).forEach(function(el){
+ el.classList.add('fit1');el.style.fontSize='';
+ var w=avail(el),s=el.scrollWidth;
+ if(el.matches('.key-line,.st-key,.stage-list ul li')){var r=document.createRange();r.selectNodeContents(el);s=r.getBoundingClientRect().width;}
+ if(s>w&&w>0){var fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,Math.floor(fs*w/s*10)/10)+'px';}
+});}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+})();</script></body>
 </html>
