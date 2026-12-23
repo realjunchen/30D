@@ -844,6 +844,34 @@ h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 .promo-ribbon .rb-star{display:inline-block;width:10px;height:10px;vertical-align:middle;margin:0 8px;color:#7a5a12}
 .promo-ribbon .rb-star svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.promo-box .pb-burst .ray{animation:none;stroke-dashoffset:0}.promo-box .pb-burst .dot{animation:none;opacity:.8}}
+
+/* Santa swaps the price */
+.pn-wrap{position:relative;display:inline-block}
+.pn-ghost{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}
+.price-stage{position:relative}
+.santa{position:absolute;right:0;bottom:-6px;width:58px;height:72px;z-index:2;pointer-events:none}
+.santa-ladder{position:absolute;right:20px;bottom:-60px;width:22px;height:120px;z-index:1;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(244,207,69,.55) 14px 16px);border-left:2px solid rgba(244,207,69,.55);border-right:2px solid rgba(244,207,69,.55)}
+.pa-run .santa-ladder{animation:ldIn 3.6s ease forwards}
+@keyframes ldIn{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0}}
+.pa-pre .santa{transform:translateY(150px);opacity:0}
+.pa-pre .pn-new{opacity:0}.pa-pre .promo-old{opacity:0}
+.pa-run .santa{animation:sClimb 1.5s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes sClimb{0%{transform:translateY(150px);opacity:0}10%{opacity:1}25%{transform:translateY(112px) rotate(-4deg)}45%{transform:translateY(76px) rotate(4deg)}65%{transform:translateY(40px) rotate(-4deg)}85%{transform:translateY(8px) rotate(3deg)}100%{transform:translateY(0);opacity:1}}
+.pa-run .santa .s-legL{animation:legs .25s steps(2) 6}.pa-run .santa .s-legR{animation:legs .25s steps(2) .12s 6}
+@keyframes legs{50%{transform:translateY(-3px)}}
+.pa-run .santa .s-arm{transform-origin:46px 50px;animation:grab .7s ease 1.5s 1}
+@keyframes grab{0%{transform:rotate(0)}40%{transform:rotate(-55deg) translateX(-6px)}100%{transform:rotate(0)}}
+.pa-run .pn-ghost{animation:gFall 1.1s cubic-bezier(.5,0,.8,.6) 1.75s forwards}
+@keyframes gFall{0%{transform:translate(0,0) rotate(0)}15%{transform:translate(2px,-6px) rotate(-6deg)}100%{transform:translate(-10px,140px) rotate(28deg);opacity:0}}
+.pa-run .pn-new{animation:nIn .7s cubic-bezier(.3,1.6,.5,1) 2.5s both}
+@keyframes nIn{0%{opacity:0;transform:translateY(-30px) scale(.7)}100%{opacity:1;transform:none}}
+.pa-run .promo-old{animation:fadeIn .5s ease 2.9s both}
+@keyframes fadeIn{from{opacity:0}to{opacity:.55}}
+.pa-done .santa .s-arm{transform-origin:46px 50px;animation:wave 1.2s ease-in-out infinite;animation-delay:2s}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-25deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-20deg)}}
+.pa-done .santa{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.price-stage *{animation:none!important}.pa-pre .santa,.pa-pre .pn-new,.pa-pre .promo-old{transform:none;opacity:1}.pa-pre .promo-old{opacity:.55}.pn-ghost,.santa-ladder{display:none}}
 </style>
 <script>(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -956,7 +984,7 @@ function cd(t){var d=Math.max(0,t-Date.now()),dd=Math.floor(d/864e5),hh=Math.flo
 if(C.soldout&&now>=S){box.innerHTML=fx+'<span class="pb-tag">'+ts+'2027 開始價</span><p class="pb-title">開始價已額滿</p><p class="pb-sub">謝謝大家，目前恢復原價。</p>';}
 else if(pre){box.innerHTML=fx+'<span class="pb-tag">'+ts+'2027 開始價・即將開始</span><p class="pb-title">12/26 開始，限量 '+C.cap+' 位</p><p class="pb-sub">第一次做優惠，12/26 – 1/5，'+C.name+'開始價 '+C.promo+'。額滿或 1/5 截止，先到先得。</p><p class="pb-cd">距離開始：<span class="pb-t"></span></p>';}
 else{box.innerHTML=fx+'<span class="pb-tag">'+ts+'2027 開始價</span><p class="pb-title">第一次優惠，限量 '+C.cap+' 位</p><p class="pb-sub">額滿或 1/5 23:59 截止，先到先得。</p><p class="pb-cd">剩下：<span class="pb-t"></span></p>';
- price.innerHTML='<span class="promo-old">'+C.orig+'</span>'+C.promo;
+ price.innerHTML='<span class="promo-old">'+C.orig+'</span><span class="pn-wrap"><span class="pn-new">'+C.promo+'</span><span class="pn-ghost">'+C.orig+'</span></span>'; (function(){var st=document.querySelector('#creator-os .price');if(!st)return;st.classList.add('price-stage','pa-pre');st.insertAdjacentHTML('beforeend','<span class="santa-ladder"></span><svg class="santa" viewBox="0 0 64 80" aria-hidden="true"><g class="s-body"><ellipse cx="32" cy="56" rx="18" ry="17" fill="#c8323a"/><rect x="14" y="54" width="36" height="6" rx="2" fill="#2a1a12"/><rect x="28" y="53" width="8" height="8" rx="1.5" fill="#f4cf45"/><rect x="20" y="70" width="9" height="8" rx="3" fill="#2a1a12" class="s-legL"/><rect x="35" y="70" width="9" height="8" rx="3" fill="#2a1a12" class="s-legR"/><circle cx="32" cy="30" r="13" fill="#f6d3b8"/><path d="M19 31c0 12 6 19 13 19s13-7 13-19c-3 4-7 5-13 5s-10-1-13-5z" fill="#fff"/><ellipse cx="32" cy="35" rx="5" ry="2.4" fill="#fff"/><circle cx="32" cy="32" r="2.2" fill="#e88f86"/><circle cx="27" cy="28" r="1.4" fill="#2a1a12"/><circle cx="37" cy="28" r="1.4" fill="#2a1a12"/><path d="M18 24c2-12 10-17 18-16 6 1 11 5 12 10-3-1-5 0-7 2-4-3-14-3-23 4z" fill="#c8323a"/><rect x="17" y="21" width="30" height="6" rx="3" fill="#fff"/><circle cx="50" cy="16" r="4" fill="#fff"/></g><g class="s-arm"><path d="M46 50 l10 -12" stroke="#c8323a" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="37" r="4" fill="#fff"/></g><path d="M18 50 l-6 8" stroke="#c8323a" stroke-width="6" stroke-linecap="round"/><circle cx="11" cy="59" r="3.6" fill="#fff"/></svg>');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var g=st.querySelector('.pn-ghost');function go(){st.classList.remove('pa-pre');st.classList.add('pa-run');setTimeout(function(){st.classList.remove('pa-run');st.classList.add('pa-done');if(g)g.remove();},3700);}if(rm||!('IntersectionObserver' in window)){st.classList.remove('pa-pre');st.classList.add('pa-done');if(g)g.remove();return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();setTimeout(go,300);}});},{threshold:.6});io.observe(st);})();
  (C.hide||[]).forEach(function(s){document.querySelectorAll(s).forEach(function(e){e.style.display='none';});});
  document.querySelectorAll('a[href]').forEach(function(a){var k=a.getAttribute('href');if(C.links[k])a.setAttribute('href',C.links[k]);});}
 price.parentNode.insertBefore(box,price);
