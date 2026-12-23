@@ -122,6 +122,16 @@ li span .chal-prog{display:flex!important;margin-top:8px!important}li span .chal
 /* 2026-12-22 no single-character last lines, page-wide */
 p,li,dd,dt,figcaption,summary,blockquote,.st-key,.step strong,.step p{text-wrap:pretty}
 h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
+
+/* 2027 開始價 */
+.promo-ribbon{display:block;text-align:center;background:#f4cf45;color:#111;font-weight:800;font-size:14px;padding:9px 12px;text-decoration:none;letter-spacing:.02em}
+.promo-ribbon span{font-weight:600;opacity:.8}
+.promo-box{border:2px solid #f4cf45;border-radius:14px;padding:14px 16px;margin:14px 0;background:rgba(244,207,69,.08);text-align:left}
+.promo-box .pb-tag{display:inline-block;background:#f4cf45;color:#111;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}
+.promo-box .pb-title{font-weight:800;font-size:18px;margin:8px 0 4px}
+.promo-box .pb-sub{font-size:14px;opacity:.85;margin:0}
+.promo-box .pb-cd{font-variant-numeric:tabular-nums;font-weight:800;margin-top:6px;font-size:15px}
+.promo-old{display:block;text-decoration:line-through;opacity:.55;font-size:.45em;font-weight:600;line-height:1.2}
 </style>
 </head>
 <body>
@@ -314,5 +324,23 @@ function fit(){document.querySelectorAll(sel).forEach(function(el){
  if(s>w&&w>0){var fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,Math.floor(fs*w/s*10)/10)+'px';}
 });}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+})();</script><script>(function(){
+// 2027 開始價：12/26 00:00 – 1/5 23:59（台灣時間）。額滿時把 soldout 改成 true
+var C={name:'挑戰啟動包',orig:'NT$6,880',promo:'NT$5,027',soldout:false,price:'.prices .now',anchor:'#offer',hide:[],links:{'https://p.ecpay.com.tw/5280313':'https://p.ecpay.com.tw/0E072CF'}};
+var S=new Date('2026-12-26T00:00:00+08:00').getTime(),E=new Date('2027-01-05T23:59:59+08:00').getTime(),now=Date.now();
+if(now>E)return;
+var live=now>=S&&!C.soldout,pre=now<S;
+var price=document.querySelector(C.price);if(!price)return;
+var box=document.createElement('div');box.className='promo-box';
+function cd(t){var d=Math.max(0,t-Date.now()),dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4),ss=Math.floor(d%6e4/1e3);return dd+' 天 '+hh+' 時 '+mm+' 分 '+ss+' 秒';}
+if(C.soldout&&now>=S){box.innerHTML='<span class="pb-tag">2027 開始價</span><p class="pb-title">開始價已額滿</p><p class="pb-sub">謝謝大家，目前恢復原價。</p>';}
+else if(pre){box.innerHTML='<span class="pb-tag">2027 開始價・即將開始</span><p class="pb-title">12/26 開始，限量 10 位</p><p class="pb-sub">第一次做優惠，12/26 – 1/5，'+C.name+'開始價 '+C.promo+'。額滿或 1/5 截止，先到先得。</p><p class="pb-cd">距離開始：<span class="pb-t"></span></p>';}
+else{box.innerHTML='<span class="pb-tag">2027 開始價</span><p class="pb-title">第一次優惠，限量 10 位</p><p class="pb-sub">額滿或 1/5 23:59 截止，先到先得。</p><p class="pb-cd">剩下：<span class="pb-t"></span></p>';
+ price.innerHTML='<span class="promo-old">'+C.orig+'</span>'+C.promo;
+ (C.hide||[]).forEach(function(s){document.querySelectorAll(s).forEach(function(e){e.style.display='none';});});
+ document.querySelectorAll('a[href]').forEach(function(a){var k=a.getAttribute('href');if(C.links[k])a.setAttribute('href',C.links[k]);});}
+price.parentNode.insertBefore(box,price);
+var t=box.querySelector('.pb-t');if(t){var tgt=pre?S:E;var f=function(){t.textContent=cd(tgt);};f();setInterval(f,1000);}
+if(!(C.soldout&&now>=S)){var r=document.createElement('a');r.className='promo-ribbon';r.href=C.anchor;r.innerHTML=pre?'2027 開始價・12/26 開始 <span>限量 10 位 →</span>':'2027 開始價進行中 <span>限量 10 位・1/5 截止 →</span>';var hd=document.querySelector('header.top');if(hd)hd.parentNode.insertBefore(r,hd);}
 })();</script></body>
 </html>
