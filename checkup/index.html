@@ -131,22 +131,23 @@ h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 
 <section class="hero">
 <p class="eyebrow">0 → 1000 追蹤挑戰｜啟動包</p>
-<h1 class="hero-title"><span class="hero-title-line">很想開始，</span><span class="hero-title-line">卻一直沒開始的人，</span><span class="hero-title-line hl">這是為你準備的。</span></h1>
-<p class="lead">怕被認識的人看到、不想露臉、不會剪片、不知道要賣什麼。這四個卡點，啟動包一次幫你打開。</p>
+<h1 class="hero-title" id="heroTitle"><span class="hero-title-line">不知道拍什麼，</span><span class="hero-title-line">或是一直在發，</span><span class="hero-title-line hl">卻一直沒成長。</span></h1>
+<p class="lead" id="heroLead">兩種卡法，缺的都是同一個：一個每天照著做、做完看懂回應再調整的方向。這個挑戰，我陪你從 4–7 秒的生活碎片開始。</p>
 <div class="intro-video"><video src="../challenge-intro-v3.mp4" poster="../challenge-intro-v3-poster.jpg" controls playsinline preload="metadata" width="720" height="1280"></video><p>點擊播放，開啟聲音｜約 50 秒</p></div>
 <div class="hero-actions"><a class="btn hero-btn" href="#offer">加入挑戰 ↓</a></div>
 </section>
 
 <section class="why mirror">
 <p class="eyebrow">你是哪一種？</p>
-<h2 style="margin-top:6px">有一種人，<br>每天睡前都在滑別人的帳號。<br>心裡想：我也可以。<br>可是到現在，還是卡在原地。</h2>
+<h2 style="margin-top:6px">有一種人，還在想要拍什麼。<br>有一種人，已經發了很久，<br>數字卻一直不動。<br>兩種人，都卡在原地。</h2>
 <ul class="feat mirror-list">
-<li><b>很想開帳號，又怕被認識的人看到<i class="gdot">。</i></b><span>開一個全新的帳號，封鎖認識的人。設定、自介、第一支，照著步驟做。</span></li>
+<li><b>每天都在想，到底要拍什麼<i class="gdot">。</i></b><span>先不用想定位。喝咖啡、走路、窗外，4 到 7 秒就是一支。素材清單和拍法資料庫，讓你每天都有東西拍。</span></li>
+<li><b>一直在發，追蹤卻一直沒動<i class="gdot">。</i></b><span>用洞察報告看懂哪一支被推出去、為什麼。卡住了，把你的帳號丟上來，我幫你看哪裡要調。</span></li>
 <li><b>有很多話想說，一到鏡頭前就說不出來<i class="gdot">。</i></b><span>不用露臉。拍生活碎片，或做一個紙片人的自己。</span></li>
 <li><b>存了一堆影片，自己的一支都沒剪<i class="gdot">。</i></b><span>AI 剪輯。素材丟進去，打字告訴 AI 怎麼改，不用學剪輯軟體。</span></li>
 <li><b>想要有自己的收入，又不知道要賣什麼<i class="gdot">。</i></b><span>先從現成的開始。10 套附轉售授權的電子書，換上你的品牌，就是你的第一個商品。</span></li>
 </ul>
-<p class="quote">我以前就是這種人。在 IG 發了四年多、一千八百多支，追蹤只有四百多人。<br>如果你剛剛點了頭，這就是你的開始。</p>
+<p class="quote">這兩種，我以前都是。先是不知道要拍什麼，後來在 IG 發了四年多、一千八百多支，追蹤只有四百多人。<br>如果你剛剛點了頭，這就是你的開始。</p>
 </section>
 
 <section class="why">
@@ -283,6 +284,13 @@ h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 
 <script>(function(){document.querySelectorAll(".chal-day").forEach(function(e){try{var s=new Date(e.dataset.start+"T00:00:00+08:00"),n=+e.dataset.len,d=Math.floor((Date.now()-s)/864e5)+1;d=Math.max(1,Math.min(n,d));e.textContent="Day "+d+" / "+n}catch(x){}})})();</script>
 <script>(function(){
+// ManyChat buttons: ?s=idea (還不知道拍什麼) / ?s=grow (有在發 但一直沒成長)
+var v={idea:{t:['還不知道拍什麼？','先不用想定位，','從生活碎片開始。'],l:'喝咖啡、走路、窗外，4 到 7 秒就是一支。啟動包給你素材清單和拍法資料庫，每天都有東西拍。拍了，方向才會慢慢清楚。'},
+grow:{t:['一直在發，','卻一直沒成長？','問題通常不在努力。'],l:'很多人發了很多支，卻看不懂哪一支被推出去、為什麼。這個挑戰，帶你用 4–7 秒短片重新開始，看懂洞察報告，卡住了我幫你看哪裡要調。'}};
+var m=location.search.match(/[?&]s=(idea|grow)/);if(!m)return;var d=v[m[1]];
+var h=document.getElementById('heroTitle'),L=document.getElementById('heroLead');if(!h||!L)return;
+var ls=h.querySelectorAll('.hero-title-line');d.t.forEach(function(x,i){if(ls[i])ls[i].textContent=x;});L.textContent=d.l;
+})();</script><script>(function(){
 // keep the last 2 characters (plus trailing punctuation) of each text block together
 var sel='p,li,dd,dt,figcaption,h3,b,strong';
 document.querySelectorAll(sel).forEach(function(el){
