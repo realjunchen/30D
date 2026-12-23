@@ -236,6 +236,13 @@ h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
 .pb-limit .pl-seats{display:flex;flex-wrap:wrap;gap:4px}
 .pb-limit .pl-seats i{width:10px;height:10px;border-radius:50%;border:2px solid #f4cf45;box-shadow:0 0 6px rgba(244,207,69,.5)}
 .promo-ribbon b{font-size:1.15em}
+
+/* full-width top bar with countdown */
+.promo-ribbon{position:relative;z-index:50;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;padding:8px 12px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.promo-ribbon .rb-main{white-space:nowrap}
+.promo-ribbon .rb-cd{white-space:nowrap;font-variant-numeric:tabular-nums;background:#111;color:#f4cf45;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.promo-ribbon .rb-cd em{font-style:normal;opacity:.75;font-weight:600;margin-right:4px}
+.promo-ribbon .rb-go{white-space:nowrap;font-weight:700;opacity:.85}
 </style>
 </head>
 <body>
@@ -445,6 +452,6 @@ else{box.innerHTML=fx+'<span class="pb-tag">'+ts+'2027 開始價</span><p class=
  document.querySelectorAll('a[href]').forEach(function(a){var k=a.getAttribute('href');if(C.links[k])a.setAttribute('href',C.links[k]);});}
 price.parentNode.insertBefore(box,price);
 var t=box.querySelector('.pb-t');if(t){var tgt=pre?S:E;var f=function(){t.textContent=cd(tgt);};f();setInterval(f,1000);}
-if(!(C.soldout&&now>=S)){var r=document.createElement('a');r.className='promo-ribbon';r.href=C.anchor;r.innerHTML=pre?'<span class="rb-star"><svg viewBox="0 0 24 24"><path d="M12 0C12.9 7.5 16.5 11.1 24 12C16.5 12.9 12.9 16.5 12 24C11.1 16.5 7.5 12.9 0 12C7.5 11.1 11.1 7.5 12 0Z" fill="currentColor"/></svg></span>2027 開始價・12/26 開始 <span><b>限量 '+C.cap+' 位</b> →</span>':'<span class="rb-star"><svg viewBox="0 0 24 24"><path d="M12 0C12.9 7.5 16.5 11.1 24 12C16.5 12.9 12.9 16.5 12 24C11.1 16.5 7.5 12.9 0 12C7.5 11.1 11.1 7.5 12 0Z" fill="currentColor"/></svg></span>2027 開始價進行中 <span><b>限量 '+C.cap+' 位</b>・1/5 截止 →</span>';var hd=document.querySelector('header.top');if(hd)hd.parentNode.insertBefore(r,hd);}
+if(!(C.soldout&&now>=S)){var r=document.createElement('a');r.className='promo-ribbon';r.href=C.anchor;r.innerHTML='<span class="rb-main"><span class="rb-star"><svg viewBox="0 0 24 24"><path d="M12 0C12.9 7.5 16.5 11.1 24 12C16.5 12.9 12.9 16.5 12 24C11.1 16.5 7.5 12.9 0 12C7.5 11.1 11.1 7.5 12 0Z" fill="currentColor"/></svg></span>2027 開始價'+(pre?'・12/26 開始':'')+'</span>'+'<span class="rb-cd"><em>'+(pre?'距離開始':'剩下')+'</em><span class="rb-t"></span></span>'+'<span class="rb-go"><b>限量 '+C.cap+' 位</b> →</span>';document.body.insertBefore(r,document.body.firstChild);var rt=r.querySelector('.rb-t'),rtg=pre?S:E;var p2=function(n){return (n<10?'0':'')+n};var rf=function(){var d=Math.max(0,rtg-Date.now());rt.textContent=Math.floor(d/864e5)+' 天 '+p2(Math.floor(d%864e5/36e5))+':'+p2(Math.floor(d%36e5/6e4))+':'+p2(Math.floor(d%6e4/1e3));};rf();setInterval(rf,1000);}
 })();</script></body>
 </html>
