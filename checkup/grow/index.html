@@ -1,1 +1,318 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>0 → 1000 追蹤挑戰</title><meta name="robots" content="noindex"><script>location.replace('../?s=grow'+location.hash);</script><meta http-equiv="refresh" content="0;url=../?s=grow"></head><body><a href="../?s=grow">0 → 1000 追蹤挑戰</a></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 → 1000 追蹤挑戰｜生活製片廠</title>
+<meta name="description" content="0 到 1000 追蹤挑戰，30／60／90 天自己選。一對一 90 分鐘，加上生活製片廠三個起步模組。">
+<meta property="og:title" content="0 → 1000 追蹤挑戰｜生活製片廠">
+<meta property="og:description" content="開一個全新帳號，每天拍 4 到 7 秒的生活碎片，選你的天數，一起從 0 到 1000。">
+<meta property="og:image" content="https://realjunchen.github.io/30D/challenge-intro-v3-poster.jpg">
+<style>
+:root{--navy:#0b1f3a;--navy2:#142d4b;--paper:#f5f2ea;--gold:#c9a24b;--gold2:#f4cf45;--muted:#bac5d1;--line:#ffffff2b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.75}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+.intro{margin:34px 0 0;padding:22px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.intro p{margin:0;font-size:16px;color:#dfe5ec}.intro .hi{font-size:19px;font-weight:800;color:var(--paper);margin-bottom:6px}.intro .fit{margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{display:block;color:var(--paper);text-decoration:none}
+.brand img{display:block;width:128px;height:49px;object-fit:cover;transform:translateX(-13.28%);filter:url(#brand-background);mix-blend-mode:screen}
+.brand-signature{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--paper)}
+.brand-signature .pn{color:var(--gold2)}
+.navlink{flex-shrink:0;font-size:11px;color:var(--gold);letter-spacing:.13em;text-decoration:none}
+.hero{padding:42px 0 6px}
+.eyebrow{margin:0;font-size:12px;color:var(--gold2);letter-spacing:.16em;font-weight:700}
+.hero-title{font-size:clamp(21px,7.1vw,40px);line-height:1.2;letter-spacing:-.035em;margin:16px 0 22px;font-weight:900}
+.hero-title-line{display:block;white-space:nowrap}
+.hero-title-line.hl{color:var(--gold2)}
+.hero-title-line+.hero-title-line{margin-top:.14em}
+.hero-brand-dot{display:inline-block;width:.16em;height:.16em;margin-left:.13em;border-radius:50%;background:var(--gold2);vertical-align:baseline}
+.hero-actions{margin-top:26px}
+.hero .hero-btn{display:inline-flex;width:auto;padding:14px 20px;font-size:14px;border-radius:7px;box-shadow:0 6px 18px #f4cf4533}
+.lead{font-size:18px;line-height:1.9;color:var(--muted);margin:0}
+.offer{margin:34px 0 12px;padding:26px 24px;border-radius:18px;background:linear-gradient(160deg,var(--navy2),#0f2645);border:1px solid rgba(244,207,69,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.offer-name{font-size:15px;color:var(--muted);margin:0 0 6px}
+.prices{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.was{font-size:18px;color:var(--muted);text-decoration:line-through;text-decoration-color:#e0483e;text-decoration-thickness:2px}
+.now{font-size:clamp(44px,11vw,58px);font-weight:900;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+.clock{display:flex;gap:8px;margin:18px 0 6px}
+.clock div{flex:1;text-align:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 0 6px}
+.clock b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.clock span{font-size:11px;color:var(--muted);letter-spacing:.15em}
+.until{font-size:13px;color:var(--muted);margin:0 0 18px}
+.btn{display:block;text-align:center;padding:16px 20px;border-radius:12px;background:var(--gold2);color:#0b1d36;font-weight:800;font-size:17px;text-decoration:none;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 4s ease-in-out 1.5s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn.buy small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.btn.ghost::after{display:none}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.ended{display:none}
+.is-ended .live{display:none}
+.is-ended .ended{display:block}
+.is-ended .now{color:var(--muted);text-decoration:line-through}
+h2{font-size:22px;margin:52px 0 18px;font-weight:800}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.steps .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:#0b1d36;font:800 14px/1 Georgia,serif}
+.steps b{display:block;font-size:17px}
+.steps span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.fit{list-style:none;margin:0;padding:0}
+.fit li{position:relative;padding:10px 0 10px 32px;border-bottom:1px solid var(--line);font-size:16px}
+.fit li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
+.me{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;padding:22px;border-radius:16px;background:rgba(244,207,69,.07);border:1px solid rgba(244,207,69,.25)}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.me p{margin:0;font-size:16px}
+.me p+p{margin-top:8px}
+.end{margin:52px 0 30px;text-align:center}
+.end p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.end a{color:var(--gold2)}
+footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.why{margin:52px 0 0}
+.why .big{display:flex;gap:12px;margin:0 0 18px}
+.why .big div{flex:1;padding:16px 12px;border-radius:14px;background:rgba(244,207,69,.07);border:1px solid rgba(244,207,69,.25);text-align:center}
+.why .big b{display:block;font-size:30px;font-weight:900;color:var(--gold2);line-height:1.2;font-variant-numeric:tabular-nums}
+.why .big span{font-size:13px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
+.feat li{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.feat b{display:block;font-size:15px}
+.feat span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.6}
+.incl{list-style:none;margin:14px 0 18px;padding:0}
+.incl li{position:relative;padding:6px 0 6px 26px;font-size:15px}
+.incl li::before{content:"";position:absolute;left:2px;top:14px;width:11px;height:6px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
+.proof{margin:52px 0 0}
+.proof figure{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.proof figure img{display:block;width:100%;height:auto}
+.proof figcaption{padding:8px 14px;font-size:13px;color:var(--muted);background:var(--navy2)}
+.proof .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timeline{list-style:none;margin:18px 0 0;padding:0}
+.timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid rgba(244,207,69,.35);margin-left:6px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold2)}
+.timeline li:last-child{border-left-color:transparent}
+.timeline b{display:block;font-size:17px}
+.timeline span{display:block;font-size:15px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.pick div{padding:18px 8px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
+.pick b{display:block;font-size:40px;font-weight:900;color:var(--gold2);line-height:1}
+.pick em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.pick span{display:block;font-size:clamp(11px,3.1vw,13px);margin-top:10px;line-height:1.6;white-space:nowrap;letter-spacing:0}
+.face{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.face img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.face p{margin:0 0 10px;font-size:16px}
+.quote{margin:18px 0 0;padding:18px 20px;border-left:3px solid var(--gold2);background:rgba(244,207,69,.06);border-radius:0 12px 12px 0;font-size:17px;line-height:1.85}
+.intro-video{margin:26px auto 0;max-width:360px}
+.intro-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(244,207,69,.45);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.intro-video p{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.fit li,.lead,.intro p,.face p,.steps span,.incl li,.quote,figcaption{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
+.mirror h2{font-size:22px;line-height:1.6}.mirror-list li b{font-size:17px}.mirror-list li span{line-height:1.75}.mods .mod{margin-top:16px;padding:18px 18px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.mods h3{margin:0 0 6px;font-size:19px;color:var(--gold2)}.mods .got{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--paper,#fff)}.mods .mod-gold{border-color:rgba(244,207,69,.5);background:rgba(244,207,69,.06);padding-bottom:18px}.closing{margin-top:40px}
+.chance-title{margin:0 0 14px;font-size:27px;line-height:1.5}.chance-title .hl{color:var(--gold2)}.days-mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px;font-size:13px;color:var(--muted)}.days-mini span{padding:3px 10px;border:1px solid var(--line);border-radius:999px}.days-mini em{font-style:normal;margin-left:2px}
+.days-note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.upgrade-note{margin:18px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
+.faq{margin:40px 0 10px}.faq details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:10px;background:rgba(255,255,255,.03)}.faq summary{cursor:pointer;list-style:none;padding:15px 26px 15px 0;font-weight:700;font-size:16px;position:relative;line-height:1.6}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:13px;color:var(--gold2);font-size:20px}.faq details[open] summary::after{content:"−"}.faq details p{margin:0 0 16px;font-size:15px;line-height:1.85;color:var(--muted)}
+h1,h2,h3,b,strong,summary,.hi{text-wrap:balance}p,li,span,figcaption{text-wrap:pretty}.mirror-list li b{font-size:16.5px;letter-spacing:.01em}.mirror-list .gdot{font-style:normal;color:var(--gold2);font-weight:900}.mirror-list li span{color:var(--muted);margin-top:6px}
+@media(max-width:600px){.mirror-list{grid-template-columns:1fr!important}.mirror-list li b{font-size:17px}}
+.mychal{margin:34px 0 0;padding:18px 18px 14px;border:1px solid rgba(244,207,69,.45);border-radius:14px;background:rgba(244,207,69,.05)}.mychal .eyebrow{margin:0 0 6px}.mc-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}.mc-row:first-of-type{border-top:0}.mc-name{font-weight:800;color:var(--gold2)}.mc-goal{font-weight:700}.mc-day{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.mc-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.chal-tag{display:inline-block;margin-top:6px;color:var(--gold2);font-weight:800}.chal-day{font-style:normal;margin-left:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lifetime{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.03em}
+.chal-prog{display:flex;align-items:center;gap:10px;margin-top:8px}.cp-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.cp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a24b,#f4cf45)}.cp-num{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.cp-num b{color:var(--paper,#fff)}
+li span .chal-prog{display:flex!important;margin-top:8px!important}li span .chal-prog .cp-bar{display:block!important;margin:0!important}li span .chal-prog .cp-num{display:inline!important;margin:0!important;line-height:1.4}li span .chal-prog .cp-num b{display:inline!important;font-size:14px}
+
+/* 2026-12-22 no single-character last lines, page-wide */
+p,li,dd,dt,figcaption,summary,blockquote,.st-key,.step strong,.step p{text-wrap:pretty}
+h1,h2,h3,h4,.hero-tag,.lead{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="brand-background" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.08510638" intercept="-0.08510638"/><feFuncG type="linear" slope="1.08050847" intercept="-0.08050847"/><feFuncB type="linear" slope="1.07594937" intercept="-0.07594937"/></feComponentTransfer></filter></svg>
+<header class="top"><a class="brand" href="https://realjunchen.github.io/30D/"><img src="../../logo.png" width="512" height="512" alt="生活製片廠"><span class="brand-signature">LE<span class="pn">.</span> Studio × 30D<span class="pn">.</span> Creator OS<span class="pn">.</span></span></a><a class="navlink" href="#offer">加入挑戰 ↓</a></header>
+
+<section class="hero">
+<p class="eyebrow">0 → 1000 追蹤挑戰｜啟動包</p>
+<h1 class="hero-title" id="heroTitle"><span class="hero-title-line">一直在發，</span><span class="hero-title-line">卻一直沒成長？</span><span class="hero-title-line hl">問題通常不在努力。</span></h1>
+<p class="lead" id="heroLead">很多人發了很多支，卻看不懂哪一支被推出去、為什麼。這個挑戰，帶你用 4–7 秒短片重新開始，看懂洞察報告，卡住了我幫你看哪裡要調。</p>
+<div class="intro-video"><video src="../../challenge-intro-v3.mp4" poster="../../challenge-intro-v3-poster.jpg" controls playsinline preload="metadata" width="720" height="1280"></video><p>點擊播放，開啟聲音｜約 50 秒</p></div>
+<div class="hero-actions"><a class="btn hero-btn" href="#offer">加入挑戰 ↓</a></div>
+</section>
+
+<section class="why mirror">
+<p class="eyebrow">你是哪一種？</p>
+<h2 style="margin-top:6px">有一種人，還在想要拍什麼。<br>有一種人，已經發了很久，<br>數字卻一直不動。<br>兩種人，都卡在原地。</h2>
+<ul class="feat mirror-list">
+<li><b>每天都在想，到底要拍什麼<i class="gdot">。</i></b><span>先不用想定位。喝咖啡、走路、窗外，4 到 7 秒就是一支。素材清單和拍法資料庫，讓你每天都有東西拍。</span></li>
+<li><b>一直在發，追蹤卻一直沒動<i class="gdot">。</i></b><span>用洞察報告看懂哪一支被推出去、為什麼。卡住了，把你的帳號丟上來，我幫你看哪裡要調。</span></li>
+<li><b>有很多話想說，一到鏡頭前就說不出來<i class="gdot">。</i></b><span>不用露臉。拍生活碎片，或做一個紙片人的自己。</span></li>
+<li><b>存了一堆影片，自己的一支都沒剪<i class="gdot">。</i></b><span>AI 剪輯。素材丟進去，打字告訴 AI 怎麼改，不用學剪輯軟體。</span></li>
+<li><b>想要有自己的收入，又不知道要賣什麼<i class="gdot">。</i></b><span>先從現成的開始。10 套附轉售授權的電子書，換上你的品牌，就是你的第一個商品。</span></li>
+</ul>
+<p class="quote">這兩種，我以前都是。先是不知道要拍什麼，後來在 IG 發了四年多、一千八百多支，追蹤只有四百多人。<br>如果你剛剛點了頭，這就是你的開始。</p>
+</section>
+
+<section class="why">
+<h2 style="margin-top:0">選你的天數</h2>
+<div class="pick">
+<div><b>30</b><em>天</em><span>想衝一次<br>看看自己能多快</span></div>
+<div><b>60</b><em>天</em><span>給自己兩個月<br>找到節奏</span></div>
+<div><b>90</b><em>天</em><span>完整一季<br>把拍片變成習慣</span></div>
+</div>
+<p class="lead" style="font-size:16px">每個人想堅持的長度不一樣，所以天數你自己選。三種都是同一個啟動包，差別只在你給自己的目標，最長 90 天。</p>
+<p class="quote">帳號的成長，會跟著你每天的行動慢慢出現。做到了，回到社群跟大家分享。</p>
+<p class="days-note">備註：天數只是給自己一個心理準備，真正重要的是開始。</p>
+</section>
+
+
+<section class="why">
+<h2 style="margin-top:0">不露臉，也能開始</h2>
+<p style="margin:0 0 10px;font-size:16px"><b>拍你的生活碎片</b><br><span style="color:var(--muted)">4 到 7 秒，喝咖啡、走路、窗外，不用露臉。</span></p>
+<p style="margin:0 0 16px;font-size:16px"><b>或者，做一個紙片人的自己</b><br><span style="color:var(--muted)">我這次的挑戰影片就是用紙片人做的，畫面有感覺，也不用對著鏡頭講話。下面是我自己的素材集：12 種表情、4 套造型、12 個姿勢。怎麼做，啟動包裡會教你。</span></p>
+<a href="../../challenge-paper-cutout-set.jpg" target="_blank" rel="noopener"><img src="../../challenge-paper-cutout-set.jpg" width="1100" height="1705" loading="lazy" alt="Jun 的剪紙人素材集：12 種表情、4 套造型、12 個姿勢" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></a>
+<p style="margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)">點圖看大圖</p>
+</section>
+
+<section class="why">
+<h2 style="margin-top:0">為什麼只拍 4 到 7 秒</h2>
+<div class="big"><div><b>17.6 萬</b><span>一支影片的觀看</span></div><div><b>1,305</b><span>一支影片帶來的新追蹤</span></div></div>
+<ul class="fit">
+<li><b>每天都拍得出來</b>｜喝咖啡、送小孩、走路的路上，生活裡隨手就有，不用寫稿、不用露臉。</li>
+<li><b>短，大家才會看完</b>｜看完、再看一次，IG 才會把你推給更多陌生人。</li>
+<li><b>撐得下去</b>｜一支幾分鐘就剪好，不管你選幾天，都不會做兩週就放棄。</li>
+</ul>
+<p class="lead" style="font-size:16px;margin-top:16px">上面是我之前發的「全新 IG 帳號」，一支乾淨大字幕的短影片，拿到的觀看和追蹤，比我花很多時間做的分享型影片多很多。所以這次挑戰，我只拍 4 到 7 秒。</p>
+</section>
+
+<section class="why">
+<h2 style="margin-top:0">最重要的一步，是開始</h2>
+<p class="lead" style="font-size:17px">很多人卡住，是因為想太多。想內容、想自己的故事、想要做什麼。可是內容創作，本來就是從什麼都不知道開始。拍了，才慢慢找到答案；做了，才慢慢找到方向。</p>
+<p class="quote">你的過程，就是你的內容。把每一天記錄下來，帳號就會一步一步長大。</p>
+</section>
+
+<section class="why">
+<h2 style="margin-top:0">開始之後，靈感從哪裡來？</h2>
+<p class="lead" style="font-size:17px">你不用一次想好 30 天的內容。每天吸收到新的東西，就會有想拍的；沒有靈感的那天，就從你自己收集的生活碎片裡挑一支。</p>
+<p class="quote">啟動包會帶你找到自己的分享方向，再給你一份素材清單和內容拍法資料庫，讓你一直有東西可以拍，不會拍兩週就停。</p>
+</section>
+
+<section class="proof">
+<h2 style="margin-top:0">為什麼我有信心</h2>
+<figure><img src="../../old-account-profile.jpg" width="1179" height="470" loading="lazy" alt="舊帳號 iamjunchen，54.2K 追蹤"><figcaption>我的舊帳號，經營到 54.2K 追蹤</figcaption></figure>
+<figure><img src="../../old-account-disabled.jpg" width="609" height="375" loading="lazy" alt="2025 年 6 月 28 日，帳號被停用"><figcaption>2025 年 6 月 28 日，帳號被停用，全部歸零</figcaption></figure>
+<ul class="timeline">
+<li><b>重新開一個帳號</b><span>1 年，做到 59.4K 追蹤。</span><figure style="margin:10px 0 0"><img src="../../proof-lifeditstudio-20261218.jpg" width="900" height="357" loading="lazy" alt="重新開始的帳號，59.4K 追蹤"><figcaption>重新開始的帳號，現在 59.4K 追蹤</figcaption></figure></li>
+<li><b>再開一個帳號，我的健身帳號</b><span>一個月就到 2,000 追蹤。<br><strong class="chal-tag">挑戰 90 天，做到 1 萬追蹤</strong><em class="chal-day" data-start="2026-12-20" data-len="90">Day 3 / 90</em><span class="chal-prog"><span class="cp-bar"><i style="width:40.5%"></i></span><span class="cp-num">目前 <b>4,050</b> / 10,000</span></span></span><figure style="margin:10px 0 0"><img src="../../proof-second-account-20261218.jpg" width="900" height="246" loading="lazy" alt="健身帳號個人頁，3,979 追蹤"><figcaption>挑戰開始前：健身帳號 3,979 追蹤</figcaption></figure></li>
+<li><b>這一次，我的英文帳號</b><span>從 325 追蹤開始，你跟我同一天出發。<br><strong class="chal-tag">挑戰 30 天，做到 1000 追蹤</strong><em class="chal-day" data-start="2026-12-20" data-len="30">Day 3 / 30</em><span class="chal-prog"><span class="cp-bar"><i style="width:32.6%"></i></span><span class="cp-num">目前 <b>326</b> / 1,000</span></span></span><figure style="margin:10px 0 0"><img src="../../proof-en-account-20261218.jpg" width="900" height="316" loading="lazy" alt="英文帳號個人頁，325 追蹤"><figcaption>Day 1：英文帳號 325 追蹤</figcaption></figure></li>
+</ul>
+<div class="intro-video" style="margin:6px auto 22px"><video src="../../en-account-30days-v2.mp4" poster="../../en-account-30days-v2-poster.jpg" controls playsinline preload="metadata" width="720" height="1280"></video><p>我自己的挑戰：英文帳號 30 天，325 → 1000｜約 1 分鐘</p></div>
+<p class="lead" style="font-size:16px;margin:8px 0 14px">重新開始之後，一支影片就能帶來上千個新追蹤：</p>
+<div class="duo">
+<figure><img src="../../reach-1-stats.png" width="873" height="405" loading="lazy" alt="洞察報告：觀看 631,275，新增追蹤 4,511"><figcaption>一支影片＋4,511 追蹤</figcaption></figure>
+<figure><img src="../../reach-2-stats.png" width="873" height="405" loading="lazy" alt="洞察報告：觀看 321,552，新增追蹤 2,867"><figcaption>一支影片＋2,867 追蹤</figcaption></figure>
+</div>
+<p class="lead" style="font-size:16px;margin-top:14px">每一個帳號，我都不是為了數字在經營，是把它做成會幫我賺錢的內容資產。這次挑戰，我們一起把你的第一個 1000 做出來。</p>
+</section>
+
+
+<h2>挑戰裡會帶你用的 IG 功能</h2>
+<p class="lead" style="font-size:16px;margin:-6px 0 16px">都不是新功能，是 IG 本來就有、但多數人沒用好的。起步模組裡都有一步一步教。</p>
+<ul class="feat">
+<li><b>專業帳號＋洞察報告</b><span>看懂哪一支被推出去、誰在看你</span></li>
+<li><b>Reels</b><span>4 到 7 秒的生活碎片發在這裡</span></li>
+<li><b>限動互動貼紙</b><span>投票、問答，讓看的人開口</span></li>
+<li><b>精選動態</b><span>新來的人第一眼就認識你</span></li>
+<li><b>置頂貼文</b><span>把最好的三支放在最上面</span></li>
+<li><b>合作貼文</b><span>跟挑戰夥伴一起發，互相帶流量</span></li>
+</ul>
+
+<section class="why mods">
+<p class="eyebrow">啟動包裡有什麼</p>
+<h2 style="margin-top:6px">三個起步模組，<br>加上你的第一個商品</h2>
+<p class="lead" style="font-size:16px;margin:0 0 6px">一次付費、永久使用，模組持續更新。</p>
+<div class="mod"><h3>① 從這裡開始</h3><p class="got">做完你會有：設定好的帳號、發出去的第一支影片、自己的分享方向</p><ul class="fit"><li>新帳號啟動步驟：生活化自介、專業帳號、第一支短片</li><li>生活碎片取材：4–7 秒的畫面，加一句你自己的觀點</li><li>紙片人做法：不露臉，也能做出故事型短片</li></ul></div>
+<div class="mod"><h3>② AI 剪輯</h3><p class="got">做完你會有：第一支用 AI 剪好的影片，有字幕、直式輸出</p><ul class="fit"><li>Claude 或 ChatGPT 兩條路，選一條開始</li><li>用打字告訴 AI 要怎麼改，不用學剪輯軟體</li><li>附剪輯工具包和常用音效包</li></ul></div>
+<div class="mod"><h3>③ 創作者工具箱</h3><p class="got">做完你會有：需要的時候拿得到的工具，不用一開始全部裝好</p><ul class="fit"><li>用 AI 做出自己的網站</li><li>AI 溝通指令：讓 AI 做具體的事，不再給空泛的回答</li><li>內容拍法資料庫、AI 圖像風格指令庫</li></ul></div>
+<div class="mod mod-gold"><h3>④ 你的第一個商品</h3><p class="got">10 套附轉售授權的電子書，加 1 份贈品</p><p style="margin:0;font-size:16px;line-height:1.8">換上你的封面和品牌，就是你可以介紹的第一個商品。轉售與定價請依各商品授權說明。</p></div>
+</section>
+
+<section class="faq" id="faq">
+<p class="eyebrow">常見問題</p>
+<h2 style="margin-top:6px">加入之前，你可能想問</h2>
+<details><summary>加入之後，會被移出社群嗎？</summary><p>不會。加入後你就是生活製片廠的一員，一次付費，三個起步模組和社群都是永久使用，模組更新也會同步看到。</p></details>
+<details><summary>突然腦袋一片空白，不知道要拍什麼怎麼辦？</summary><p>很正常，每個人都會遇到。打開模組裡的素材清單，從你收集的生活碎片挑一支就好。真的卡住，就在社群問我，問到會為止。</p></details>
+<details><summary>一定要露臉嗎？</summary><p>不用。可以拍生活畫面，或用紙片人做出一個自己的角色。</p></details>
+<details><summary>我沒經驗，也不會剪片，可以嗎？</summary><p>可以。從開帳號、拍第一支開始，剪片用 AI，打字告訴它要怎麼改就好，不用學剪輯軟體。</p></details>
+<details><summary>一對一 90 分鐘什麼時候約比較好？</summary><p>加入後在 Skool 或私訊我預約。建議先拍幾支、發出去，帶著你的作品和問題來，我們一起把方向定下來。</p></details>
+<details><summary>天數到了，沒有到 1000 追蹤怎麼辦？</summary><p>天數只是給自己的準備期。帳號的成長會跟著你的行動慢慢出現，時間到了也一樣繼續做，社群和模組都還在。</p></details>
+<details><summary>付款後可以退款嗎？</summary><p>不行。付款完成後，模組與社群會立即開通，數位內容一旦開通就無法收回，所以不提供退款。請在下單前確認內容，以及你能投入的時間。</p></details>
+</section>
+
+<section class="offer" id="offer">
+<p class="offer-name">啟動包｜0 → 1000 追蹤挑戰（30／60／90 天自選）</p>
+<ul class="incl">
+<li>一對一 90 分鐘：讓你清楚知道為什麼要這樣做、方向更明確，帳號自然成長</li>
+<li>生活製片廠社群永久通行：一次加入，一直都在，挑戰夥伴也在這裡，卡住了直接問我</li>
+<li>三個起步模組：開帳號、AI 剪輯、創作者工具，一次付費、永久使用，模組持續更新</li>
+<li>你的第一個商品：10 套附轉售授權的電子書，加 1 份贈品</li>
+<li>紙片人做法：不露臉，也能做出有記憶點的影片</li>
+<li>天數自己選：30、60 或 90 天，加入後告訴我你的目標</li>
+</ul>
+<div class="prices"><span class="now">NT$6,880</span></div>
+<p class="lifetime">一次付費・三個模組與社群永久使用</p>
+<div class="live" style="margin-top:18px">
+
+<a class="btn buy" href="https://p.ecpay.com.tw/5280313">加入挑戰<small>信用卡、ATM／網銀、Apple Pay</small></a>
+<p class="note">付款完成後，你會收到 email 邀請，加入生活製片廠，<br>再預約你的一對一 90 分鐘。</p>
+</div>
+
+</section>
+
+<h2>怎麼加入</h2>
+<ol class="steps">
+<li><span class="n">01</span><div><b>完成付款</b><span>信用卡、ATM／網銀、Apple Pay 都可以。</span></div></li>
+<li><span class="n">02</span><div><b>收到 email 邀請，加入生活製片廠</b><span>接受邀請後，三個起步模組就會開通。</span></div></li>
+<li><span class="n">03</span><div><b>選好天數，預約一對一 90 分鐘</b><span>在 Skool 裡或私訊我預約時間。我會讓你清楚知道為什麼要這樣做，把方向定下來，讓帳號健康、自然地成長。</span></div></li>
+<li><span class="n">04</span><div><b>開始挑戰</b><span>照著三個起步模組，每天拍 4 到 7 秒，在你選的天數裡往 1000 追蹤前進。</span></div></li>
+</ol>
+
+<section class="intro closing"><p class="hi">你其實知道自己要做什麼，<br>卻一直在跟自己討價還價。</p><p>給自己一個開始，做一次挑戰。<br>你會感謝今天，做了這個決定的自己。</p><a class="btn" href="#offer" style="margin-top:16px">今晚就開始 ↑</a></section>
+
+<p class="upgrade-note">註：想再更進一步，之後可以升級「完整內容變現系統」。已付的啟動包費用全額折抵，只要補差價，在社群私訊我，其他權限一次開通。<a href="../../#services" style="color:inherit;text-decoration:underline">看完整內容變現系統 →</a></p>
+
+</div>
+<footer>© 生活製片廠 Life Edit Studio｜@lifeditstudio</footer>
+
+
+<script>(function(){document.querySelectorAll(".chal-day").forEach(function(e){try{var s=new Date(e.dataset.start+"T00:00:00+08:00"),n=+e.dataset.len,d=Math.floor((Date.now()-s)/864e5)+1;d=Math.max(1,Math.min(n,d));e.textContent="Day "+d+" / "+n}catch(x){}})})();</script>
+<script>(function(){
+// ManyChat buttons: ?s=idea (還不知道拍什麼) / ?s=grow (有在發 但一直沒成長)
+var v={idea:{t:['還不知道拍什麼？','先不用想定位，','從生活碎片開始。'],l:'喝咖啡、走路、窗外，4 到 7 秒就是一支。啟動包給你素材清單和拍法資料庫，每天都有東西拍。拍了，方向才會慢慢清楚。'},
+grow:{t:['一直在發，','卻一直沒成長？','問題通常不在努力。'],l:'很多人發了很多支，卻看不懂哪一支被推出去、為什麼。這個挑戰，帶你用 4–7 秒短片重新開始，看懂洞察報告，卡住了我幫你看哪裡要調。'}};
+var m=location.search.match(/[?&]s=(idea|grow)/);if(!m)return;var d=v[m[1]];
+var h=document.getElementById('heroTitle'),L=document.getElementById('heroLead');if(!h||!L)return;
+var ls=h.querySelectorAll('.hero-title-line');d.t.forEach(function(x,i){if(ls[i])ls[i].textContent=x;});L.textContent=d.l;
+})();</script><script>(function(){
+// keep the last 2 characters (plus trailing punctuation) of each text block together
+var sel='p,li,dd,dt,figcaption,h3,b,strong';
+document.querySelectorAll(sel).forEach(function(el){
+ if(el.querySelector('.nb-tail'))return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;
+ while(n=w.nextNode()){if(n.nodeValue.trim())last=n;}
+ if(!last||last.parentNode.closest('.nb-tail,script,style,svg'))return;
+ var t=last.nodeValue,m=t.match(/([\u3400-\u9fff][\u3400-\u9fff\w]?[\s\u3000-\u303f\uff00-\uffef.,!?…→↓)）」』]*)\s*$/);
+ if(!m||m[1].length<2)return;
+ var cut=t.length-m[0].length,s=document.createElement('span');
+ s.className='nb-tail';s.style.whiteSpace='nowrap';s.textContent=m[1];
+ last.nodeValue=t.slice(0,cut);last.parentNode.insertBefore(s,last.nextSibling);
+});})();</script><script>(function(){
+// keep marked lines on one line: shrink font until it fits its container
+var sel='.hero-title-line,h2 .heading-phrase,.key-line,.st-key,.stage-list ul li,.heading-accent';
+function avail(el){var p=el.parentElement,cs=getComputedStyle(p);var w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(el.matches('.key-line')){var c=getComputedStyle(el);w-=parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth);}if(el.matches('.stage-list ul li'))w-=4;return w;}
+function fit(){document.querySelectorAll(sel).forEach(function(el){
+ el.classList.add('fit1');el.style.fontSize='';
+ var w=avail(el),s=el.scrollWidth;
+ if(el.matches('.key-line,.st-key,.stage-list ul li')){var r=document.createRange();r.selectNodeContents(el);s=r.getBoundingClientRect().width;}
+ if(s>w&&w>0){var fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,Math.floor(fs*w/s*10)/10)+'px';}
+});}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+})();</script></body>
+</html>
