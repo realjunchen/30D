@@ -431,7 +431,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
 })();</script><script>(function(){
 // 2027 開始價：12/26 00:00 – 1/5 23:59（台灣時間）。額滿時把 soldout 改成 true
 var C={cap:10,name:'挑戰啟動包',orig:'NT$6,880',promo:'NT$5,027',soldout:false,price:'.prices .now',anchor:'#offer',hide:[],links:{'https://p.ecpay.com.tw/5280313':'https://p.ecpay.com.tw/0E072CF'}};
-var S=new Date('2026-12-26T00:00:00+08:00').getTime(),E=new Date('2027-01-05T23:59:59+08:00').getTime(),now=Date.now();
+var S=new Date('2026-12-23T00:00:00+08:00').getTime(),E=new Date('2027-01-05T23:59:59+08:00').getTime(),now=Date.now();
 if(now>E)return;
 var live=now>=S&&!C.soldout,pre=now<S;
 var price=document.querySelector(C.price);if(!price)return;
