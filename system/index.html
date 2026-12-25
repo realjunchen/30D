@@ -1126,9 +1126,9 @@ function fit(){document.querySelectorAll(sel).forEach(function(el){
 });}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 })();</script><script>(function(){
-// 2027 預購價：現在 – 12/25 23:59；開始價：12/26 00:00 – 1/5 23:59（台灣時間）。名額兩段共用，額滿時把 soldout 改成 true
+// 2027 預購價已取消（12/25）；開始價 NT$32,027：現在 – 1/5 23:59（台灣時間）。名額，額滿時把 soldout 改成 true
 var C={prePromo:'NT$27,027',preLinks:{'https://p.ecpay.com.tw/F6A4A73':'https://p.ecpay.com.tw/22E0E45','https://p.ecpay.com.tw/41521BA':'https://p.ecpay.com.tw/FF6A2C7'},cap:6,name:'完整內容變現系統',orig:'NT$39,800',promo:'NT$32,027',soldout:false,price:'#creator-os .price',anchor:'#creator-os',hide:['#creator-os .price-alt','#creator-os .cardless-details'],links:{'https://p.ecpay.com.tw/F6A4A73':'https://p.ecpay.com.tw/B969814','https://p.ecpay.com.tw/41521BA':'https://p.ecpay.com.tw/F9853CB'}};
-var S=new Date('2026-12-26T00:00:00+08:00').getTime(),E=new Date('2027-01-05T23:59:59+08:00').getTime(),now=Date.now();
+var S=new Date('2026-12-25T00:00:00+08:00').getTime(),E=new Date('2027-01-05T23:59:59+08:00').getTime(),now=Date.now();
 if(now>E)return;
 var live=now>=S&&!C.soldout,pre=now<S;C.promo2=C.promo;if(pre){C.promo=C.prePromo;C.links=C.preLinks;}
 var price=document.querySelector(C.price);if(!price)return;
