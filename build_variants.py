@@ -29,7 +29,7 @@ for k,(t,l) in V.items():
 src=open('index.html',encoding='utf-8').read()
 h=must(src,'<p class="lead" id="heroLead">今晚睡覺前，開一個全新的 IG 帳號，封鎖所有認識的人。<br>明天開始，拍 4–7 秒的生活碎片。</p>',
  '<p class="lead" id="heroLead">想建一整套內容系統？<br>從定位、內容、私訊怎麼接，到做出自己的產品，一條完整的路徑，不用再東拼西湊。</p>')
-h=must(h,'<p class="lead hero-next" id="heroNext">這是第一步。<br>後面的路，我幫你排好了。</p>','<p class="lead hero-next" id="heroNext">四個階段，<br>你在哪一段，就從哪一段開始。</p>')
+h=must(h,'<p class="lead hero-next" id="heroNext">這是第一步。<br>後面的路，我幫你排好了。</p>','<p class="lead hero-next" id="heroNext">一條完整的路，<br>有人陪你一步一步走。</p>')
 h=prefix(h,'../')
 h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
 os.makedirs('system',exist_ok=True); open('system/index.html','w',encoding='utf-8').write(h)
