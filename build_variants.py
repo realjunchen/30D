@@ -15,7 +15,7 @@ def must(h,a,b):
 # challenge page variants
 src=open('checkup/index.html',encoding='utf-8').read()
 DEF_T='<span class="hero-title-line">不知道拍什麼，</span><span class="hero-title-line">或是一直在發，</span><span class="hero-title-line hl">卻一直沒成長。</span>'
-DEF_L='<p class="lead" id="heroLead">兩種卡法，缺的都是同一個：一個每天照著做、做完看懂回應再調整的方向。這個挑戰，我陪你從 4–7 秒的生活碎片開始。</p>'
+DEF_L='<p class="lead" id="heroLead">這兩種，我都經歷過。開始其實很簡單，4–7 秒就是一支。卡住的時候，不用一個人繞。</p>'
 V={'idea':(['還不知道拍什麼？','先不用想定位，','從生活碎片開始。'],'喝咖啡、走路、窗外，4 到 7 秒就是一支。啟動包給你素材清單和拍法資料庫，每天都有東西拍。拍了，方向才會慢慢清楚。'),
    'grow':(['一直在發，','卻一直沒成長？','問題通常不在努力。'],'很多人發了很多支，卻看不懂哪一支被推出去、為什麼。這個挑戰，帶你用 4–7 秒短片重新開始，看懂洞察報告，卡住了我幫你看哪裡要調。')}
 for k,(t,l) in V.items():
