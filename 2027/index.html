@@ -2,16 +2,16 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>2027 夢想板</title>
 <meta name="claude:search" content="2027 夢想板，互動式的 vision board 加年度行動計畫。放上自己的照片拼成滿版照片牆，寫下目標、第一季計畫和每週固定行動，簽名後存成限動圖、PDF 或加進行事曆。藏青底、金黃重點。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/lxgwwenkaitc-bold.css">
 <style>
-:root{color-scheme:dark;--ink:#FFFFFF;--navy:#081629;--green:#F0C24B;--mist:#0E2241;--line:rgba(255,255,255,.24);--mute:#B9C6D8;--hand:'LXGW WenKai TC',cursive;--serif:'Noto Serif TC','Noto Serif CJK TC',serif}
+:root{color-scheme:dark;--ink:#FFFFFF;--navy:#081629;--green:#F4CF45;--mist:#0E2241;--line:rgba(255,255,255,.24);--mute:#B9C6D8;--hand:'LXGW WenKai TC',cursive;--serif:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.65 'Noto Sans TC','Noto Sans CJK TC',sans-serif;overflow-x:clip}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 [hidden]{display:none!important}.k{display:inline-block}
-h1{font:700 clamp(29px,8vw,44px)/1.25 var(--serif);margin:0 0 8px}h2{font-size:18px;line-height:1.45;margin:0;font-weight:900;color:var(--green)}
+h1{font:800 clamp(27px,7.4vw,40px)/1.35 var(--serif);margin:0 0 8px}h2{font-size:18px;line-height:1.45;margin:0;font-weight:900;color:var(--green)}
 .lead{margin:0 0 18px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -23,7 +23,7 @@ header{max-width:1080px;margin:auto;padding:12px 20px;display:flex;justify-conte
 main{max-width:1080px;margin:auto;padding:0 20px 60px;display:grid;gap:24px}
 .stage canvas{display:block;width:100%;max-width:440px;margin:auto;box-shadow:0 10px 40px rgba(24,36,33,.22)}
 .tag{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border:2px solid var(--green);border-radius:4px;font-weight:900;font-size:17px;text-decoration:none;text-align:center;background:var(--green);color:var(--navy)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border:2px solid var(--green);border-radius:10px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;background:var(--green);color:var(--navy)}
 .btn.line{background:none;border-color:var(--green);color:var(--green)}.btn:disabled{opacity:.5;cursor:default}
 .stack{display:grid;gap:12px}
 .safe{margin:10px 0 0;font-size:15px;color:var(--green);text-align:center;font-weight:700}
@@ -37,7 +37,7 @@ main{max-width:1080px;margin:auto;padding:0 20px 60px;display:grid;gap:24px}
 <style>
 #list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ph{position:relative;aspect-ratio:1}.ph .t{border:0;padding:0;background:none;width:100%;height:100%;display:block;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .t b{position:absolute;left:0;right:0;bottom:0;background:var(--green);color:var(--navy);font-size:13px;line-height:22px}
-.in{width:100%;color:#0B1B33;color-scheme:light;background:#FFFDF9;border:1px solid var(--line);border-radius:3px;padding:11px 12px;font:700 18px/1.45 var(--hand);min-height:50px}
+.in{width:100%;color:#0B1B33;color-scheme:light;background:#FFFDF9;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:700 18px/1.45 var(--hand);min-height:50px}
 textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 .x{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:radial-gradient(circle,var(--navy) 13px,transparent 14px);color:#fff;font-size:18px;padding:0}
 .shot{margin:0 -20px 22px;height:min(58vw,300px);position:relative;overflow:hidden;background:var(--ink)}
@@ -45,9 +45,9 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 .shot p{position:absolute;inset:auto 0 0;margin:0;padding:60px 20px 16px;color:#fff;font:900 clamp(24px,7vw,34px)/1.3 var(--serif);background:linear-gradient(transparent,rgba(10,16,14,.8))}
 .f{margin:0 0 22px}.f>label,.f>h2{display:block;font-weight:900;color:var(--green);margin-bottom:8px}.f small{display:block;color:var(--mute);font-size:14px;margin:-4px 0 8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two label{display:block;font-size:14px;color:var(--mute)}
-.tb{border:1px solid var(--line);margin-bottom:22px}.tb div{display:grid;grid-template-columns:86px 1fr;border-top:1px solid var(--line)}.tb div:first-child{border:0}
+.tb{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:22px}.tb div{display:grid;grid-template-columns:86px 1fr;border-top:1px solid var(--line)}.tb div:first-child{border:0}
 .tb label{background:var(--mist);color:var(--green);font-weight:900;padding:12px 10px;display:flex;align-items:center}.tb .in{border:0;border-radius:0}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}.days button,.chips button{min-height:48px;border:1px solid var(--line);background:#0E2241;font-weight:700;border-radius:3px;padding:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}.days button,.chips button{min-height:48px;border:1px solid var(--line);background:#0E2241;font-weight:700;border-radius:10px;padding:0}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.chips button{padding:8px}
 [aria-pressed=true]{background:var(--green)!important;color:var(--navy);border-color:var(--green)!important}
 .vow{background:var(--mist);margin:30px -20px 22px;padding:26px 20px}.vow h1{font-size:30px}
@@ -109,7 +109,7 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 const IN=location.hash==='#in'&&parent!==self;
 const $=i=>document.getElementById(i),KEY='dream2027v2',MAX=12,W=1080,H=1920;
 const INK='#0B1B33',GREEN='#0B1B33',MIST='#F6EFDC',LINE='#CFC7B2',MUTE='#52635D';
-const HAND='"LXGW WenKai TC",cursive',SERIF='"Noto Serif TC","Noto Serif CJK TC",serif',SANS='"Noto Sans TC","Noto Sans CJK TC",sans-serif';
+const HAND='"LXGW WenKai TC",cursive',SERIF='-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif',SANS=SERIF;
 const DAY=['一','二','三','四','五','六','日'],IC=['MO','TU','WE','TH','FR','SA','SU'];
 const HOME='https://realjunchen.github.io/30D/',CH=HOME+'checkup/';
 const HELP={'不知道要拍什麼':['先定下第一支要拍什麼','我直接看你的帳號，跟你一起把方向定下來。',CH,'看 0 → 1000 挑戰'],
@@ -138,7 +138,7 @@ function drawBoard(cv){const c=cv.getContext('2d'),P=pics(),g=S.goal||(mine()?'�
   const X=(k&1?12-x:x)*u,Y=(k&2?16-y:y)*v+14,a=TILT[(i+k*5)%12]*Math.PI/180*(k%2?-1:1)*(i?1:.6);
   return {p:P[i],pw,ph,a,X:Math.min(W-pw*.4,Math.max(pw*.4,X)),Y:Math.min(AH-ph*.46,Math.max(ph*.4,Y)),z:top?0:pw*ph}}).sort((m,n)=>n.z-m.z).forEach(({p,pw,ph,a,X,Y})=>{const f=11;c.save();c.translate(X,Y);c.rotate(a);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=34;c.shadowOffsetY=12;c.fillStyle='#FFFDF9';c.fillRect(-pw/2-f,-ph/2-f,pw+f*2,ph+f*2);c.shadowColor='transparent';cover(c,p.img,-pw/2,-ph/2,pw,ph,p.f);c.restore()});
  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';if(g){c.font=font(84,SERIF,900);const two=c.measureText(g).width>W-110;text(c,g,W/2,two?1690:1680,W-110,two?84:116,SERIF,900,two?2:1)}
- c.fillStyle='#F0C24B';c.font=font(34,SERIF,900);c.fillText(mine()&&!S.goal?'2027':'2027　我想過的生活',W/2,1838)}
+ c.fillStyle='#F4CF45';c.font=font(34,SERIF,900);c.fillText(mine()&&!S.goal?'2027':'2027　我想過的生活',W/2,1838)}
 const PW=1240,PH=1754,M=100;
 function sheet(c,en,t){c.fillStyle='#fff';c.fillRect(0,0,PW,PH);c.textAlign='left';c.textBaseline='middle';c.fillStyle=GREEN;c.font=font(24,SANS,700);c.fillText('2027  /  '+en,M,90);c.fillText('LIFE EDIT STUDIO  /  生活製片廠',M,PH-60);c.fillStyle=INK;c.font=font(58,SERIF,900);c.fillText(t,M,165)}
 function box(c,l,v,x,y,w,h=84,lines=1){c.textAlign='left';c.fillStyle=GREEN;c.font=font(26,SANS,900);c.fillText(l,x,y);c.strokeStyle=LINE;c.lineWidth=2;c.strokeRect(x,y+26,w,h);if(v){c.fillStyle=INK;text(c,v,x+20,y+26+h/2,w-40,36,HAND,700,lines)}}
