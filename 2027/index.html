@@ -35,12 +35,11 @@ main{max-width:1080px;margin:auto;padding:0 20px 60px;display:grid;gap:24px}
 <main>
 <div class="stage"><canvas id="board" width="1080" height="1920" role="img" aria-label="2027 夢想板預覽"></canvas><p class="tag" id="tag"></p></div>
 <style>
-.ph{display:grid;grid-template-columns:68px 1fr 44px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
-.ph button.t{border:0;padding:0;background:none;position:relative;height:68px}.ph img{width:68px;height:68px;object-fit:cover;display:block}
+#list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ph{position:relative;aspect-ratio:1}.ph .t{border:0;padding:0;background:none;width:100%;height:100%;display:block;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .t b{position:absolute;left:0;right:0;bottom:0;background:var(--green);color:var(--navy);font-size:13px;line-height:22px}
 .in{width:100%;color:#0B1B33;color-scheme:light;background:#FFFDF9;border:1px solid var(--line);border-radius:3px;padding:11px 12px;font:700 18px/1.45 var(--hand);min-height:50px}
 textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
-.x{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--mute)}
+.x{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:radial-gradient(circle,var(--navy) 13px,transparent 14px);color:#fff;font-size:18px;padding:0}
 .shot{margin:0 -20px 22px;height:min(58vw,300px);position:relative;overflow:hidden;background:var(--ink)}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .shot p{position:absolute;inset:auto 0 0;margin:0;padding:60px 20px 16px;color:#fff;font:900 clamp(24px,7vw,34px)/1.3 var(--serif);background:linear-gradient(transparent,rgba(10,16,14,.8))}
@@ -57,13 +56,14 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 .foot{display:grid;grid-template-columns:104px 1fr;gap:12px}
 </style>
 <div class="panel">
-<section id="s1"><h1><span class="k">2027，你想過</span><span class="k">什麼樣的生活？</span></h1><p class="lead"><span class="k">放上讓你心跳加快的照片。</span><span class="k">越具體，越有動力。</span></p>
+<section id="s1"><h1><span class="k">2027，你想過</span><span class="k">什麼樣的生活？</span></h1><p class="lead"><span class="k">放上讓你心跳加快的照片。</span><span class="k">大小我們幫你拼。</span></p>
 <button class="btn" id="add"></button><input type="file" id="file" accept="image/*" multiple hidden>
 <p class="safe"><span class="k">照片只留在你的手機裡，</span><span class="k">不會上傳，也不用登入</span></p>
-<div id="f1"><p class="lead" style="margin:18px 0 4px"><span class="k">點照片，</span><span class="k">選一張當最大的那張。</span></p><div id="list"></div><button class="btn" data-go="2" style="margin-top:20px">讓它真的發生</button></div></section>
+<div id="f1"><p class="lead" style="margin:18px 0 4px"><span class="k">點一張，</span><span class="k">讓它變最大張。</span></p><div id="list"></div><button class="btn" data-go="2" style="margin-top:20px">讓它真的發生</button></div></section>
 
 <section id="s2" hidden><div class="shot"><img alt="" data-main><p>我最想實現的這件事</p></div>
 <h1><span class="k">到了年底，</span><span class="k">怎麼知道做到了？</span></h1><p class="lead"><span class="k">把想要的，</span><span class="k">寫成看得見的結果。</span></p>
+<div class="f"><h2>以前的我，現在的我</h2><small>不用罵自己，寫一件常常發生的事就好</small><div class="two"><label>以前常常<input class="in" id="old" maxlength="14" placeholder="例如：一直滑手機"></label><label>現在會先<input class="in" id="now" maxlength="14" placeholder="例如：先拍 7 秒"></label></div></div>
 <div class="f"><label for="goal">2027，我要做到</label><textarea class="in" id="goal" rows="2" maxlength="20" placeholder="例如：月入 100 萬"></textarea></div>
 <div class="f two"><label>現在在哪裡<input class="in" id="from" maxlength="14" placeholder="老實寫就好"></label><label>哪一天前完成<input class="in" id="by" type="date" min="2027-01-01" max="2027-12-31"></label></div>
 <div class="f"><label for="why">做到之後，我能拿回什麼？</label><small>時間、選擇、陪重要的人，寫你最在意的</small><input class="in" id="why" maxlength="24" placeholder="例如：想去哪裡，不用再問誰"></div>
@@ -86,13 +86,17 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 <style>
 .roll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 18px;padding:4px 20px 18px;scroll-padding-inline:20px}
 .roll img{flex:none;height:min(118vw,520px);scroll-snap-align:start;box-shadow:0 8px 26px rgba(24,36,33,.24)}
+.more18{border-top:1px solid var(--line);margin-top:34px;padding-top:34px}.roll2{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 18px;padding:4px 20px 14px;scroll-padding-inline:20px}.roll2 figure{margin:0;flex:0 0 min(58vw,240px);scroll-snap-align:start}.roll2 img{width:100%;height:auto;display:block;background:#fff}.roll2 figcaption{padding-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}.roll2 b{display:block;color:var(--ink);font-size:16px}
 .band{background:#132C52;color:#fff;margin:30px -20px;padding:26px 20px}.band p{margin:0}.band strong{display:block;font:900 clamp(21px,6vw,28px)/1.4 var(--serif);margin:4px 0 10px}
 #help{border:1px solid var(--line);padding:18px}#help p{margin:4px 0 14px}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#0B1B33;padding:12px 18px;border-radius:4px;font-weight:700;width:max-content;max-width:90vw;z-index:9}
 </style>
 <section id="s5" hidden><h1>這是你的 2027。</h1><p class="lead" id="sum"></p>
 <div class="roll" id="roll" tabindex="0" aria-label="夢想板和行動計畫"></div>
-<div class="stack"><button class="btn" id="cal">加進手機行事曆，每週提醒我</button><button class="btn line" id="story">存夢想板，設成手機桌布</button><button class="btn line" id="pdf">存夢想板＋行動計畫 PDF</button><button class="btn line" disabled>完整 18 頁計畫（製作中）</button></div>
+<div class="stack"><button class="btn" id="cal">加進手機行事曆，每週提醒我</button><button class="btn line" id="story">存夢想板，設成手機桌布</button><button class="btn line" id="pdf">存夢想板＋行動計畫 PDF</button></div>
+<div class="more18"><h1><span class="k">夢想板，</span><span class="k">只是第一頁。</span></h1><p class="lead"><span class="k">貼完照片，</span><span class="k">還要有做到的方法。</span><span class="k">完整 18 頁，從現在的你走到年底。</span></p>
+<div class="roll2" tabindex="0" aria-label="完整計畫的其中六頁"><figure><img src="pages/p04.jpg" alt="以前的我，現在的我" loading="lazy" width="430" height="608"><figcaption><b>以前的我，現在的我</b>把想換掉的那一幕寫出來</figcaption></figure><figure><img src="pages/p06.jpg" alt="一個平常的日子" loading="lazy" width="430" height="608"><figcaption><b>一個平常的日子</b>不只旅行那幾天，平常也過得喜歡</figcaption></figure><figure><img src="pages/p07.jpg" alt="五個地方，先選一個" loading="lazy" width="430" height="608"><figcaption><b>五個地方，先選一個</b>身體、事業、學習、財務、關係</figcaption></figure><figure><img src="pages/p13.jpg" alt="2027 全年路線" loading="lazy" width="430" height="608"><figcaption><b>2027 全年路線</b>拆到季、月、週，知道今天做什麼</figcaption></figure><figure><img src="pages/p17.jpg" alt="你的計畫，就是你的內容" loading="lazy" width="430" height="608"><figcaption><b>你的計畫，就是你的內容</b>做到哪一步，就拍哪一步</figcaption></figure><figure><img src="pages/p18.jpg" alt="我跟自己說好了" loading="lazy" width="430" height="608"><figcaption><b>我跟自己說好了</b>寫給哪天想放棄的自己</figcaption></figure></div>
+<a class="btn" id="full" href="2027-dream-action-plan.pdf" download="2027-夢想行動計畫.pdf">下載完整 18 頁</a><p class="lead" style="margin:12px 0 0;font-size:15px"><span class="k">印出來用手寫，</span><span class="k">或存在平板上寫都可以。</span></p></div>
 <div class="band"><p>現在，把它公開</p><strong><span class="k">「2027，</span><span class="k">我要做到這件事。」</span></strong><p><span class="k">發出去，就是你的第一支內容。</span><span class="k">每週做到哪裡，就是下一支。</span></p></div>
 <h2 id="kl">你覺得自己最可能卡在哪裡？</h2><div class="chips" id="stuck" role="group" aria-labelledby="kl"></div>
 <div id="help" hidden><b id="ht"></b><p id="hp"></p><a class="btn" id="ha" target="_blank" rel="noopener"></a></div>
@@ -103,7 +107,7 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 <script>
 {
 const IN=location.hash==='#in'&&parent!==self;
-const $=i=>document.getElementById(i),KEY='dream2027v2',MAX=9,W=1080,H=1920;
+const $=i=>document.getElementById(i),KEY='dream2027v2',MAX=12,W=1080,H=1920;
 const INK='#0B1B33',GREEN='#0B1B33',MIST='#F6EFDC',LINE='#CFC7B2',MUTE='#52635D';
 const HAND='"LXGW WenKai TC",cursive',SERIF='"Noto Serif TC","Noto Serif CJK TC",serif',SANS='"Noto Sans TC","Noto Sans CJK TC",sans-serif';
 const DAY=['一','二','三','四','五','六','日'],IC=['MO','TU','WE','TH','FR','SA','SU'];
@@ -112,7 +116,7 @@ const HELP={'不知道要拍什麼':['先定下第一支要拍什麼','我直接
  '沒有時間':['一天，從 4 到 7 秒開始','買咖啡、開車、走路，都是你的素材。剪片交給 AI。',CH,'看 0 → 1000 挑戰'],
  '做了沒反應':['我們一起看哪裡要調','帶著你的作品和數據來，每週五線上 Q&A 一起處理。',HOME,'看完整內容系統'],
  '一個人撐不下去':['這條路，有人一起走','每天有任務，社群提問我本人回覆，每週五線上 Q&A。',HOME,'看完整內容系統']};
-const DEMO='拿回生活主導權',TXT=['goal','from','by','why','q0','q1','q2','q3','m0','m1','m2','act','time','place','min','letter'];
+const DEMO='拿回生活主導權',TXT=['old','now','goal','from','by','why','q0','q1','q2','q3','m0','m1','m2','act','time','place','min','letter'];
 let S={photos:[],days:[],sig:'',stuck:'',step:1};TXT.forEach(k=>S[k]='');
 let imgs=[],demo=[],sigI=null,out=[];
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -125,22 +129,20 @@ const font=(px,f,w=700)=>`${w} ${px}px ${f}`;
 function wrap(c,t,max){const o=[];let l='';for(const ch of t){if(c.measureText(l+ch).width>max){o.push(l);l=ch}else l+=ch}if(l)o.push(l);if(o.length>1&&o[o.length-1].length===1){const a=o[o.length-2];o[o.length-1]=a.slice(-1)+o[o.length-1];o[o.length-2]=a.slice(0,-1)}return o}
 function text(c,t,x,y,max,px,f,w,lines=1){let ls;for(;;px-=2){c.font=font(px,f,w);ls=wrap(c,t,max);if(ls.length<=lines||px<20)break}ls.forEach((l,i)=>c.fillText(l,x,y+(i-(ls.length-1)/2)*px*1.3));return px}
 function cover(c,i,x,y,w,h,f=.5){const s=Math.max(w/i.width,h/i.height),a=w/s,b=h/s;c.drawImage(i,(i.width-a)/2,(i.height-b)*f,a,b,x,y,w,h)}
-const MOS=[[],[[1]],[[1.5,1]],[[1],[1,1]],[[1.5,1],[1,1.5]],[[1.5,1],[1,1,1]],[[1.5,1],[1,1.2],[1.4,1]],[[1.5,1],[1,1,1],[1,1.4]],[[1.5,1],[1,1,1],[1.5,1,1]]];
-function drawBoard(cv){const c=cv.getContext('2d'),P=pics(),g=S.goal||(mine()?'':DEMO),G=10;c.fillStyle='#fff';c.fillRect(0,0,W,H);if(!P.length)return;
- const rows=MOS[P.length-1],mh=rows.length>2?760:rows.length?900:H,rh=rows.length?(H-mh-G*rows.length)/rows.length:0;
- cover(c,P[0].img,0,0,W,mh,P[0].f);let d=c.createLinearGradient(0,0,0,mh*.55);d.addColorStop(0,'rgba(6,8,8,.82)');d.addColorStop(1,'rgba(6,8,8,0)');c.fillStyle=d;c.fillRect(0,0,W,mh*.55);
- c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';c.font=font(34,SERIF,900);c.fillText('2027　我想過的生活',54,84);
- if(g){c.font=font(104,SERIF,900);const two=c.measureText(g).width>W-100;text(c,g,50,two?248:204,W-100,two?104:148,SERIF,900,two?2:1)}
- let y=mh+G,k=1;for(const r of rows){const sum=r.reduce((a,b)=>a+b),w0=W-G*(r.length-1);let x=0;for(const v of r){const w=w0*v/sum,p=P[k++];cover(c,p.img,x,y,w,rh,p.f);
-  if(p.cap){const a=c.createLinearGradient(0,y+rh-120,0,y+rh);a.addColorStop(0,'rgba(6,8,8,0)');a.addColorStop(1,'rgba(6,8,8,.78)');c.fillStyle=a;c.fillRect(x,y+rh-120,w,120);c.fillStyle='#fff';const cut=p.cap.indexOf(' ');
-   c.font=font(30,SANS,700);if(cut>0&&c.measureText(p.cap).width>w-44){text(c,p.cap.slice(0,cut),x+22,y+rh-72,w-44,30,SANS,700);text(c,p.cap.slice(cut+1),x+22,y+rh-34,w-44,30,SANS,700)}else text(c,p.cap,x+22,y+rh-34,w-44,30,SANS,700)}x+=w+G}y+=rh+G}}
+const MOS=[,[[0,0,12,16]],[[0,0,12,10],[0,10,12,6]],[[0,0,12,8],[0,8,5,8],[5,8,7,8]],[[0,0,7,9],[7,0,5,5],[7,5,5,11],[0,9,7,7]],[[0,0,8,7],[8,0,4,10],[0,7,5,9],[5,7,3,3],[5,10,7,6]],[[0,0,7,8],[7,0,5,4],[7,4,5,7],[0,8,4,8],[4,8,3,3],[4,11,8,5]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,10],[3,6,4,4],[3,10,5,6],[8,10,4,6]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,6],[0,11,3,5]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,3],[0,11,3,5],[8,13,4,3]],[[0,0,7,6],[7,0,2,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,3],[0,11,3,5],[8,13,4,3],[9,0,3,4]]];
+const TOP=[[330,560,300,350,-.07],[770,1010,290,330,.06]];
+function drawBoard(cv){const c=cv.getContext('2d'),P=pics(),g=S.goal||(mine()?'我想過的生活':DEMO),G=8,AH=1560;c.fillStyle='#081629';c.fillRect(0,0,W,H);if(!P.length)return;
+ const over=P.length>=7?2:0,L=MOS[P.length-over],u=W/12,v=AH/16;L.forEach(([x,y,w,h],i)=>cover(c,P[i].img,x?x*u+G/2:0,y?y*v+G/2:0,w*u-(x?G/2:0)-(x+w<12?G/2:0),h*v-(y?G/2:0)-(y+h<16?G/2:0),P[i].f));
+ for(let i=0;i<over;i++){const [x,y,w,h,a]=TOP[i],p=P[L.length+i];c.save();c.translate(x,y);c.rotate(a);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=36;c.shadowOffsetY=14;c.fillStyle='#FFFDF9';c.fillRect(-w/2-14,-h/2-14,w+28,h+28);c.shadowColor='transparent';cover(c,p.img,-w/2,-h/2,w,h,p.f);c.restore()}
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';if(g){c.font=font(84,SERIF,900);const two=c.measureText(g).width>W-110;text(c,g,W/2,two?1690:1680,W-110,two?84:116,SERIF,900,two?2:1)}
+ c.fillStyle='#F0C24B';c.font=font(34,SERIF,900);c.fillText(mine()&&!S.goal?'2027':'2027　我想過的生活',W/2,1838)}
 const PW=1240,PH=1754,M=100;
 function sheet(c,en,t){c.fillStyle='#fff';c.fillRect(0,0,PW,PH);c.textAlign='left';c.textBaseline='middle';c.fillStyle=GREEN;c.font=font(24,SANS,700);c.fillText('2027  /  '+en,M,90);c.fillText('LIFE EDIT STUDIO  /  生活製片廠',M,PH-60);c.fillStyle=INK;c.font=font(58,SERIF,900);c.fillText(t,M,165)}
 function box(c,l,v,x,y,w,h=84,lines=1){c.textAlign='left';c.fillStyle=GREEN;c.font=font(26,SANS,900);c.fillText(l,x,y);c.strokeStyle=LINE;c.lineWidth=2;c.strokeRect(x,y+26,w,h);if(v){c.fillStyle=INK;text(c,v,x+20,y+26+h/2,w-40,36,HAND,700,lines)}}
 function tr(c,l,v,y,h,lw=170){c.fillStyle=MIST;c.fillRect(M,y,lw,h);c.strokeStyle=LINE;c.strokeRect(M,y,PW-2*M,h);c.fillStyle=GREEN;c.font=font(28,SANS,900);c.fillText(l,M+22,y+h/2);if(v){c.fillStyle=INK;text(c,v,M+lw+24,y+h/2,PW-2*M-lw-48,36,HAND)}}
 const date=d=>d?d.split('-').slice(1).map(Number).join(' 月 ')+' 日':'';
-function drawPlan(cv){const c=cv.getContext('2d'),P=pics(),w=PW-2*M;sheet(c,'ACTION PLAN','到了年底，怎麼知道做到了？');cover(c,P[0].img,M,225,w,330,P[0].f);
- box(c,'2027，我要做到',S.goal,M,605,w);box(c,'現在在哪裡',S.from,M,755,(w-30)/2);box(c,'哪一天前完成',date(S.by),M+(w+30)/2,755,(w-30)/2);box(c,'做到之後，我能拿回',S.why,M,905,w);box(c,'三月底，我要交出',S.q0,M,1055,w);
+function drawPlan(cv){const c=cv.getContext('2d'),P=pics(),w=PW-2*M;sheet(c,'ACTION PLAN','到了年底，怎麼知道做到了？');cover(c,P[0].img,M,215,w,190,P[0].f);
+ box(c,'以前常常',S.old,M,455,(w-30)/2);box(c,'現在會先',S.now,M+(w+30)/2,455,(w-30)/2);box(c,'2027，我要做到',S.goal,M,605,w);box(c,'現在在哪裡',S.from,M,755,(w-30)/2);box(c,'哪一天前完成',date(S.by),M+(w+30)/2,755,(w-30)/2);box(c,'做到之後，我能拿回',S.why,M,905,w);box(c,'三月底，我要交出',S.q0,M,1055,w);
  ['1 月','2 月','3 月'].forEach((l,i)=>tr(c,l,S['m'+i],1190+i*76,76));['第二季','第三季','第四季'].forEach((l,i)=>tr(c,l,S['q'+(i+1)],1434+i*76,76))}
 function drawWeek(cv){const c=cv.getContext('2d'),P=pics(),w=PW-2*M;sheet(c,'WEEKLY ACTION','把行動排進每一週');
  const n=Math.min(3,P.length),pw=(w-(n-1)*14)/n;for(let i=0;i<n;i++){const p=P[(i+1)%P.length];cover(c,p.img,M+i*(pw+14),225,pw,250,p.f)}
@@ -154,11 +156,9 @@ async function fonts(){const t='2027我想過的生活到了年底，怎麼知�
 let tm;const paint=()=>{drawBoard($('board'));clearTimeout(tm);tm=setTimeout(async()=>{await fonts();drawBoard($('board'))},250)};
 
 // ---- 介面 ----
-function list(){$('list').replaceChildren(...S.photos.map((p,i)=>{const d=document.createElement('div');d.className='ph';const t=document.createElement('button');t.className='t';t.setAttribute('aria-label',i?'把第 '+(i+1)+' 張設為主照片':'目前的主照片');const m=new Image();m.src=p.src;m.alt='';t.append(m);if(!i){const b=document.createElement('b');b.textContent='主照片';t.append(b)}
-  t.onclick=()=>{S.photos.unshift(...S.photos.splice(i,1));imgs.unshift(...imgs.splice(i,1));up()};
-  const n=document.createElement('input');n.className='in';n.id='cap'+i;n.maxLength=16;n.value=p.cap;n.placeholder=i?'這是什麼畫面？':'目標會寫在這張上';n.disabled=!i;n.setAttribute('aria-label','第 '+(i+1)+' 張照片的文字');n.oninput=()=>{p.cap=n.value;save();paint()};
-  const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','拿掉第 '+(i+1)+' 張');x.onclick=()=>{S.photos.splice(i,1);imgs.splice(i,1);up()};d.append(t,n,x);return d}));
- const n=S.photos.length;$('add').textContent=n?(n<MAX?`再加照片（${n}/${MAX}）`:'已經放滿 9 張'):'換成我的照片';$('add').disabled=n>=MAX;$('add').classList.toggle('line',n>0);$('f1').hidden=!n;$('tag').textContent=n?'你的 2027':'Jun 的 2027';document.body.classList.toggle('empty',!n);if(n)document.querySelectorAll('[data-main]').forEach(m=>m.src=S.photos[0].src)}
+function list(){$('list').replaceChildren(...S.photos.map((p,i)=>{const d=document.createElement('div');d.className='ph';const t=document.createElement('button');t.className='t';t.setAttribute('aria-label',i?'把第 '+(i+1)+' 張設為最大的照片':'目前最大的照片');const m=new Image();m.src=p.src;m.alt='';t.append(m);if(!i){const b=document.createElement('b');b.textContent='最大張';t.append(b)}t.onclick=()=>{S.photos.unshift(...S.photos.splice(i,1));imgs.unshift(...imgs.splice(i,1));up()};
+  const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','拿掉第 '+(i+1)+' 張');x.onclick=()=>{S.photos.splice(i,1);imgs.splice(i,1);up()};d.append(t,x);return d}));
+ const n=S.photos.length;$('add').textContent=n?(n<MAX?`再加照片（${n}/${MAX}）`:'已經放滿 12 張'):'換成我的照片';$('add').disabled=n>=MAX;$('add').classList.toggle('line',n>0);$('f1').hidden=!n;$('tag').textContent=n?'你的 2027':'Jun 的 2027';document.body.classList.toggle('empty',!n);if(n)document.querySelectorAll('[data-main]').forEach(m=>m.src=S.photos[0].src)}
 function up(){list();save();paint()}
 function days(){$('days').replaceChildren(...DAY.map((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-label','週'+d);b.setAttribute('aria-pressed',S.days.includes(i));b.onclick=()=>{S.days=S.days.includes(i)?S.days.filter(x=>x!==i):[...S.days,i];save();days()};return b}))}
 function stuck(){$('stuck').replaceChildren(...Object.keys(HELP).map(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed',S.stuck===a);b.onclick=()=>{S.stuck=a;save();stuck()};return b}));const h=!IN&&HELP[S.stuck];$('help').hidden=!h;if(h){$('ht').textContent=h[0];$('hp').textContent=h[1];$('ha').href=h[2];$('ha').textContent=h[3]}}
@@ -183,11 +183,12 @@ async function give(blob,name){const f=new File([blob],name,{type:blob.type});if
  if(blob.type!=='text/calendar'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 
-if(IN){document.querySelector('#s5 .btn[disabled]').hidden=true;$('brand').hidden=true;$('close').hidden=$('next').hidden=false;$('close').onclick=()=>parent.postMessage({dream:'close'},'*');$('next').onclick=()=>parent.postMessage({dream:'done',goal:S.goal,act:S.act,when:when(),min:S.min,stuck:S.stuck,img:out[0].src},'*')}
+if(IN){$('brand').hidden=true;$('close').hidden=$('next').hidden=false;$('close').onclick=()=>parent.postMessage({dream:'close'},'*');$('next').onclick=()=>parent.postMessage({dream:'done',goal:S.goal,act:S.act,when:when(),min:S.min,stuck:S.stuck,img:out[0].src},'*')}
 ['夢想','目標','計畫','行動'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>go(i+1);$('dots').append(b)});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
 $('add').onclick=()=>$('file').click();$('file').onchange=e=>add(e.target.files).then(()=>e.target.value='');
 TXT.forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;save();if(k==='goal')paint()});
+$('full').onclick=async e=>{if(!dl)return;e.preventDefault();try{give(await (await fetch(e.currentTarget.href)).blob(),'2027-dream-action-plan.pdf')}catch(_){say('這次沒有下載成功，再按一次試試')}};
 $('clr').onclick=()=>{S.sig='';sigI=null;save();sig()};$('make').onclick=make;$('cal').onclick=()=>give(ics(),'2027-action.ics');$('story').onclick=()=>give(new Blob([bytes(out[0].src)],{type:'image/jpeg'}),'2027-dream-board.jpg');$('pdf').onclick=()=>give(pdf(),'2027-vision-to-action.pdf');
 if(/Instagram|FBAN|FBAV|Line\/|Threads/i.test(navigator.userAgent))$('iab').hidden=false;
 (async()=>{demo=await Promise.all(SAMPLE.map(async s=>({img:await load(s.src),cap:s.cap,f:s.f})));
