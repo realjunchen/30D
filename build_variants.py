@@ -37,6 +37,8 @@ V={'idea':(['不知道拍什麼？','你的目標，','就是你的主題。'],'
 for k,(t,l) in V.items():
     h=must(src,DEF_T,f'<span class="hero-title-line">{t[0]}</span><span class="hero-title-line">{t[1]}</span><span class="hero-title-line hl">{t[2]}</span>')
     h=must(h,DEF_L,f'<p class="lead" id="heroLead">{l}</p>')
+    if k=='idea':
+        h=must(h,'<span class="heading-phrase">不知道要發什麼？</span><span class="heading-phrase">你的 2027 就是內容','<span class="heading-phrase">先做一張夢想板，</span><span class="heading-phrase">內容就有了')
     if k=='grow':
         h=must(h,'<section class="why dream" id="dream"',CHECK+'<section class="why dream" id="dream"')
         i=h.rindex('</body>') if '</body>' in h else len(h); h=h[:i]+JS+h[i:]
