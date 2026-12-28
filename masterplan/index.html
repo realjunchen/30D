@@ -399,7 +399,7 @@ const V=[
 ()=>{ // 計畫
  const cnt=s=>s.f.filter(f=>(S.plan[f.k]||'').trim()).length;
  $('#view').innerHTML=`<div class="view"><details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en" lang="en">${e}</span></h3>`+ss.map(s=>`<details class="card c12 pg" data-id="${s.id}"><summary><h3>${D_(s.t)}</h3><span class="num"></span><span class="sub">${s.s}</span></summary><div class="bd ${s.two?'two':''}">${s.f.map(f=>`<div><label for="${f.k}">${f.t}${f.h?`<small>${f.h}</small>`:''}</label><textarea id="${f.k}" data-p="${f.k}" rows="2" placeholder="${f.p?'例如 '+f.p:''}"></textarea></div>`).join('')}</div></details>`).join('')).join('')}
- <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">同一份 18 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-dream-action-plan.pdf" download>下載 18 頁 PDF</a></div></section></div>`;
+ <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">同一份 18 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 18 頁 PDF</a></div></section></div>`;
  const up=()=>$$('.pg[data-id]').forEach(d=>{const s=PLAN.flatMap(p=>p[2]).find(x=>x.id==d.dataset.id),n=cnt(s),e=$('.num',d);e.textContent=n+'／'+s.f.length;e.classList.toggle('on',n>0)});fields(up);up();setB();
  $$('.pg').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('textarea',d).forEach(fit)}));return()=>{}},
 ()=>{ // 夢想板
