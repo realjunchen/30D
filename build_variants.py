@@ -21,7 +21,7 @@ CHECK = '''<style>
 <fieldset><legend>這 5 支，是講給同一種人聽的嗎？</legend><div class="yn"><button type="button">是</button><button type="button">不確定</button></div></fieldset>
 <fieldset><legend><span class="heading-phrase">反應最好的那支，</span><span class="heading-phrase">你有再拍一支類似的嗎？</span></legend><div class="yn"><button type="button">有</button><button type="button">還沒有</button></div></fieldset>
 <fieldset><legend>看完的人，知道下一步可以做什麼嗎？</legend><div class="yn"><button type="button">知道</button><button type="button">不確定</button></div></fieldset>
-<div class="res" id="res" role="status" hidden><p>你的下一支，先調這裡</p><h3 id="rh"></h3><p id="rp"></p><a class="btn" href="#offer">帶著這 5 支，跟我一起看</a><p>還想重新定方向？<a href="../2027/">先做 2027 夢想板</a></p></div></div></section>
+<div class="res" id="res" role="status" hidden><p>你的下一支，先調這裡</p><h3 id="rh"></h3><p id="rp"></p><a class="btn" href="#offer">帶著這 5 支，跟我一起看</a><p>還想重新定方向？<a href="#dream">先做 2027 夢想板</a></p></div></div></section>
 '''
 JS = '''<script>{
 const Q=[...document.querySelectorAll('.chk fieldset')],A=[null,null,null],R=[['先選一種人','下一支，只講給他一個人聽。想一個你真的認識的人，用平常跟他講話的方式說。'],['把最好的那支，再拍一次','主題不變，換一個場景或換一個開頭。先確認大家喜歡的是什麼。'],['結尾多留一句話','告訴看完的人可以做什麼：留言一個字、存起來，或追蹤看下一集。一支只放一個。'],['方向對了，繼續發','三題你都答得出來。接下來帶著數據，一起看哪一支值得放大。']];
@@ -37,10 +37,8 @@ V={'idea':(['不知道拍什麼？','你的目標，','就是你的主題。'],'
 for k,(t,l) in V.items():
     h=must(src,DEF_T,f'<span class="hero-title-line">{t[0]}</span><span class="hero-title-line">{t[1]}</span><span class="hero-title-line hl">{t[2]}</span>')
     h=must(h,DEF_L,f'<p class="lead" id="heroLead">{l}</p>')
-    if k=='idea':
-        h=must(h,'<p class="d-link" id="dlink">還沒有方向？<a href="../2027/">先做我的 2027 夢想板</a></p>','<p id="dlink" style="margin:22px 0 0"><a class="btn" href="../2027/">先做我的 2027 夢想板</a></p>')
     if k=='grow':
-        h=must(h,'<section class="why daily3" id="daily3">',CHECK+'<section class="why daily3" id="daily3">')
+        h=must(h,'<section class="why dream" id="dream"',CHECK+'<section class="why dream" id="dream"')
         i=h.rindex('</body>') if '</body>' in h else len(h); h=h[:i]+JS+h[i:]
     h=prefix(h,'../')
     h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
@@ -51,7 +49,6 @@ src=open('index.html',encoding='utf-8').read()
 h=must(src,'<p class="lead" id="heroLead">今晚睡覺前，開一個全新的 IG 帳號，封鎖所有認識的人。<br>明天開始，拍 4–7 秒的生活碎片。</p>',
  '<p class="lead" id="heroLead">想建一整套內容系統？<br>從定位、內容、私訊怎麼接，到做出自己的產品，一條完整的路徑，不用再東拼西湊。</p>')
 h=must(h,'<p class="lead hero-next" id="heroNext">這是第一步。<br>後面的路，我幫你排好了。</p>','<p class="lead hero-next" id="heroNext">一條完整的路，<br>有人陪你一步一步走。</p>')
-h=must(h,"f.src='2027/index.html#in'","f.src='../2027/index.html#in'")
 h=prefix(h,'../')
 h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
 os.makedirs('system',exist_ok=True); open('system/index.html','w',encoding='utf-8').write(h)

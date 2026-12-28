@@ -30,8 +30,16 @@ main{max-width:1080px;margin:auto;padding:0 20px 60px;display:grid;gap:24px}
 @media(max-width:859px){.p1 .stage{margin:0 -20px}.p1 .stage canvas{max-width:none;box-shadow:none}.p1.empty .stage{order:1}.p1 .stage{order:2}.p1.empty .panel{order:2}.panel{order:1}body:not(.p1) .stage{display:none}.p1.empty main{padding-bottom:110px}.p1.empty #add{position:fixed;left:20px;right:20px;bottom:18px;width:auto;z-index:5;box-shadow:0 6px 24px rgba(10,16,14,.45)}}
 @media(min-width:860px){main{grid-template-columns:420px 1fr;gap:60px;align-items:start;padding-top:20px}.stage{position:sticky;top:16px}}
 </style>
+<style>
+/* 嵌在主頁、挑戰頁裡：像同一頁的一段，不蓋住、不跳走 */
+.inl body{overflow:hidden}.inl header{padding-top:0;justify-content:center}.inl #brand{display:none}.inl .dots{width:100%;max-width:420px;justify-content:space-between}
+.inl main{padding-bottom:4px}.inl .p1.empty main{padding-bottom:4px}.inl .p1.empty #add{position:static;width:100%;box-shadow:none}
+.inl .p1 .stage{margin:0}.inl .p1 .stage canvas{max-width:330px;border-radius:14px}.inl .p1.empty #s1 h1,.inl .p1.empty #s1 .lead,.inl .tag{display:none}
+.inl #msg{position:absolute;bottom:auto}.inl body:not(.p5) #iab{display:none}
+@media(min-width:860px){.inl .p1.empty main{align-items:center}.inl .p1.empty #s1 h1,.inl .p1.empty #s1 .lead{display:block}.inl header{justify-content:flex-start}.inl .stage{position:static}}
+</style>
 <div class="iab" id="iab" hidden><span class="k">想存下來，</span><span class="k">請先點右上角「⋯」，</span><span class="k">選「在外部瀏覽器開啟」</span></div>
-<header><b id="brand">Life Edit Studio</b><button class="txt" id="close" hidden>← 回主頁</button><nav class="dots" id="dots" aria-label="步驟"></nav></header>
+<header><b id="brand">Life Edit Studio</b><nav class="dots" id="dots" aria-label="步驟"></nav></header>
 <main>
 <div class="stage"><canvas id="board" width="1080" height="1920" role="img" aria-label="2027 夢想板預覽"></canvas><p class="tag" id="tag"></p></div>
 <style>
@@ -106,7 +114,7 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 <script src="sample.js"></script>
 <script>
 {
-const IN=location.hash==='#in'&&parent!==self;
+const IN=location.hash==='#in'&&parent!==self;if(IN)document.documentElement.classList.add('inl');let ready=false;
 const $=i=>document.getElementById(i),KEY='dream2027v2',MAX=12,W=1080,H=1920;
 const INK='#0B1B33',GREEN='#0B1B33',MIST='#F6EFDC',LINE='#CFC7B2',MUTE='#52635D';
 const HAND='"LXGW WenKai TC",cursive',SERIF='-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif',SANS=SERIF;
@@ -120,7 +128,7 @@ const DEMO='拿回生活主導權',TXT=['old','now','goal','from','by','why','q0
 let S={photos:[],days:[],sig:'',stuck:'',step:1};TXT.forEach(k=>S[k]='');
 let imgs=[],demo=[],sigI=null,out=[];
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-const say=t=>{const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,3600)};
+const say=t=>{const m=$('msg');m.textContent=t;m.hidden=IN;if(IN)setTimeout(()=>{m.style.top=Math.max(20,parent.innerHeight-frameElement.getBoundingClientRect().top-110)+'px';m.hidden=false},120);clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,3600)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mine=()=>S.photos.length>0,pics=()=>mine()?S.photos.map((p,i)=>({img:imgs[i],cap:p.cap,f:.5})):demo;
 
@@ -165,7 +173,7 @@ function list(){$('list').replaceChildren(...S.photos.map((p,i)=>{const d=docume
 function up(){list();save();paint()}
 function days(){$('days').replaceChildren(...DAY.map((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-label','週'+d);b.setAttribute('aria-pressed',S.days.includes(i));b.onclick=()=>{S.days=S.days.includes(i)?S.days.filter(x=>x!==i):[...S.days,i];save();days()};return b}))}
 function stuck(){$('stuck').replaceChildren(...Object.keys(HELP).map(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed',S.stuck===a);b.onclick=()=>{S.stuck=a;save();stuck()};return b}));const h=!IN&&HELP[S.stuck];$('help').hidden=!h;if(h){$('ht').textContent=h[0];$('hp').textContent=h[1];$('ha').href=h[2];$('ha').textContent=h[3]}}
-function go(n){if(n>1&&!mine()){say('先放上一張照片，就可以開始');n=1}if(n>2&&!S.goal.trim()){say('先寫下你要做到的那件事');n=2}S.step=n;save();for(let i=1;i<6;i++)$('s'+i).hidden=i!==n;document.body.className='p'+n+(mine()?'':' empty');[...$('dots').children].forEach((d,i)=>i+1===Math.min(n,4)?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));if(n===4)sig();scrollTo(0,0)}
+function go(n){if(n>1&&!mine()){say('先放上一張照片，就可以開始');n=1}if(n>2&&!S.goal.trim()){say('先寫下你要做到的那件事');n=2}S.step=n;save();for(let i=1;i<6;i++)$('s'+i).hidden=i!==n;document.body.className='p'+n+(mine()?'':' empty');[...$('dots').children].forEach((d,i)=>i+1===Math.min(n,4)?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));if(n===4)sig();if(!IN)scrollTo(0,0);else if(ready)parent.postMessage({dream:'step'},'*')}
 async function add(fs){let bad=0;for(const f of [...fs].slice(0,MAX-S.photos.length)){const u=URL.createObjectURL(f);try{const i=await load(u),k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.82);imgs.push(await load(src));S.photos.push({src,cap:''})}catch(e){bad++}URL.revokeObjectURL(u)}up();if(bad)say(bad+' 張照片打不開，換一張試試')}
 function sig(){const c=$('sig'),r=c.getBoundingClientRect(),x=c.getContext('2d');c.width=r.width*2;c.height=r.height*2;if(sigI)x.drawImage(sigI,0,0,c.width,c.height);x.lineWidth=6;x.lineCap=x.lineJoin='round';x.strokeStyle=INK;let on=false;const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*2,(e.clientY-b.top)*2]};
  c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...at(e))};c.onpointermove=e=>{if(on){x.lineTo(...at(e));x.stroke()}};c.onpointerup=c.onpointercancel=async()=>{if(!on)return;on=false;S.sig=c.toDataURL();save();sigI=await load(S.sig)}}
@@ -186,7 +194,7 @@ async function give(blob,name){const f=new File([blob],name,{type:blob.type});if
  if(blob.type!=='text/calendar'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 
-if(IN){$('brand').hidden=true;$('close').hidden=$('next').hidden=false;$('close').onclick=()=>parent.postMessage({dream:'close'},'*');$('next').onclick=()=>parent.postMessage({dream:'done',goal:S.goal,act:S.act,when:when(),min:S.min,stuck:S.stuck,img:out[0].src},'*')}
+if(IN){$('next').hidden=false;$('next').onclick=()=>parent.postMessage({dream:'done',goal:S.goal,act:S.act,when:when(),min:S.min,stuck:S.stuck,img:out[0].src},'*');new ResizeObserver(()=>parent.postMessage({dream:'size',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body);addEventListener('click',()=>ready=true,true)}
 ['夢想','目標','計畫','行動'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>go(i+1);$('dots').append(b)});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
 $('mix').onclick=()=>{S.mix=((S.mix||0)+1)%4;up();document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'})};$('add').onclick=()=>$('file').click();$('file').onchange=e=>add(e.target.files).then(()=>e.target.value='');
