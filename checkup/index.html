@@ -332,6 +332,15 @@ html{overflow-x:clip}
 @media(min-width:760px){.dream .d-frame{width:100%;margin:18px 0 0}}
 .d-mine .btn{width:100%;max-width:420px;min-height:54px;font-size:16px}.d-redo{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px 0;justify-self:start;cursor:pointer}
 .d-echo{border-left:3px solid #f4cf45;padding:4px 0 4px 16px;margin:18px 0 22px}.d-echo[hidden]{display:none}.d-echo small{display:block;font-size:14px;color:var(--muted)}.d-echo strong{display:block;font-size:21px;line-height:1.5;color:#f4cf45}.d-echo p{margin:2px 0 0;font-size:15px}
+</style><style>
+.gp-lead{margin:14px 0 0;color:var(--muted)}
+.gp{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}.gp li{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);padding:18px}
+.gp li.on{border-color:rgba(244,207,69,.5);background:rgba(244,207,69,.06)}
+.gp em{font-style:normal;display:inline-block;font-size:15px;font-weight:800;line-height:1.5;color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 13px;margin-bottom:10px;font-variant-numeric:tabular-nums}.gp .on em{background:#f4cf45;border-color:#f4cf45;color:#081629}
+.gp b{display:block;font-size:20px;line-height:1.45}.gp p{margin:6px 0 0;font-size:16px;line-height:1.75}.gp .gp-s{font-size:15px;color:var(--muted)}
+.gp li.gate{border:0;border-left:3px solid #f4cf45;border-radius:0;background:none;padding:4px 0 4px 16px;margin:4px 0 4px 18px}.gate>span{display:block;font-weight:800;font-size:17px;color:#f4cf45}.gate>small{display:block;font-size:14px;line-height:1.7;color:var(--muted)}
+.gp dl{margin:14px 0 0;display:grid;gap:0}.gp dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.gp dt{font-weight:700}.gp dd{margin:0;color:var(--muted)}
+.gp-end{margin-top:22px}.gp-end>p:first-child{margin:0 0 14px}.gp-end b{display:block;font-size:19px}.gp-end .d-link{margin-top:10px}
 </style></head>
 <body>
 <div class="wrap">
@@ -349,7 +358,23 @@ html{overflow-x:clip}
 <p class="eyebrow">先給自己一個目標</p>
 <h2 style="margin-top:6px" id="dream-title" tabindex="-1"><span class="heading-phrase">想要的生活很大，</span><span class="heading-phrase">今天只做一小步。</span></h2>
 <div class="d-ask" id="ask"><p>放上你想過的生活，寫下今年要做到的一件事，再排進每個禮拜。約 5 分鐘，做完可以下載完整 18 頁計畫。</p><iframe class="d-frame" id="dreamf" src="../2027/index.html#in" title="做我的 2027 夢想板" scrolling="no" loading="lazy"></iframe></div>
-<div class="d-mine" id="mine" hidden><img id="mi" alt="我的 2027 夢想板"><div><small>你說，2027 要做到</small><strong id="mg"></strong></div><div><small id="mw"></small><strong id="ma"></strong></div><div><b id="mh"></b><p id="mp"></p></div><a class="btn" href="#daily3">看每天要做的三件事</a><button class="d-redo" type="button" id="redo">回去修改夢想板</button></div>
+<div class="d-mine" id="mine" hidden><img id="mi" alt="我的 2027 夢想板"><div><small>你說，2027 要做到</small><strong id="mg"></strong></div><div><small id="mw"></small><strong id="ma"></strong></div><div><b id="mh"></b><p id="mp"></p></div><a class="btn" href="#path">看我現在該做哪一段</a><button class="d-redo" type="button" id="redo">回去修改夢想板</button></div>
+</section>
+
+<section class="why gpath" id="path">
+<p class="eyebrow">從 0 開始的完整路徑</p>
+<h2 style="margin-top:6px"><span class="heading-phrase">追蹤數不同，</span><span class="heading-phrase">該做的事也不同。</span></h2>
+<p class="gp-lead">你不用一次把所有事做到位。先看自己在哪一段，把那一段的事做完，再往下走。</p>
+<ol class="gp">
+<li class="on"><em>0–200</em><div><b>讓陌生人看見你</b><p>切換成創作者帳號。每天拍 4–7 秒的生活片段，配一句文字鉤子，再寫貼文內文。</p><p class="gp-s">不用口播、不用複雜剪輯，一支手機就可以。</p></div></li>
+<li class="gate"><span>200 追蹤，解鎖短片測試功能</span><small>帳號要設成公開的創作者帳號。影片會先給還沒追蹤你的人看。</small></li>
+<li class="on"><em>200–1,000</em><div><b>找出大家有反應的內容</b><p>每天測試 3–5 支短影片。一樣拍日常生活，換不同的文字鉤子和主題。</p><p class="gp-s">前期只有幾百次觀看很正常，先給自己 7–10 天持續測試。</p></div></li>
+<li class="gate goal"><span>1,000 追蹤，挑戰完成</span><small>這時候才開始發輪播。</small></li>
+<li><em>1,000–5,000</em><div><b>把流量變成信任</b><p>加入教育型輪播和限時動態，開始看每一支影片的數據。</p>
+<dl><div><dt>觀看次數</dt><dd>開頭有沒有吸引人</dd></div><div><dt>觀看時間</dt><dd>內容有沒有留住人</dd></div><div><dt>收藏</dt><dd>對他有沒有用</dd></div><div><dt>分享</dt><dd>有沒有引起共鳴</dd></div><div><dt>新增追蹤</dt><dd>有沒有留下來的理由</dd></div></dl></div></li>
+<li><em>5,000 以上</em><div><b>建立自己的系統</b><p>重複已經有效的內容，每次只調一個地方。再把私訊自動化、產品或服務接起來。</p><p class="gp-s">內容會變成可以一直累積的數位資產。</p></div></li>
+</ol>
+<div class="gp-end"><p><b>0 到 1,000，這個挑戰陪你走。</b>先把前面兩段做完就好。</p><a class="btn" href="#offer">加入 0 → 1000 挑戰</a><p class="d-link">已經超過 1,000 追蹤？<a href="../#creator-os">看完整內容變現系統</a></p></div>
 </section>
 
 <section class="why daily3" id="daily3">
