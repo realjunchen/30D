@@ -14,36 +14,36 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 h1{font:800 clamp(27px,7.4vw,40px)/1.35 var(--serif);margin:0 0 8px}h2{font-size:18px;line-height:1.45;margin:0;font-weight:900;color:var(--green)}
 .lead{margin:0 0 18px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body class="p1 empty">
 <style>
 .iab{background:var(--green);color:var(--navy);padding:12px 18px;font-weight:700;text-align:center;font-size:15px}
 header{max-width:1080px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .dots{display:flex}.dots button{min-width:44px;height:44px;border:0;background:none;color:var(--mute);font-weight:700}
 .dots [aria-current]{color:var(--green);box-shadow:inset 0 -3px var(--green)}
 main{max-width:1080px;margin:auto;padding:0 20px 60px;display:grid;gap:24px}
-.stage canvas{display:block;width:100%;max-width:440px;margin:auto;box-shadow:0 10px 40px rgba(24,36,33,.22)}
+#demo{height:auto}body.empty #board,body:not(.empty) #demo{display:none}.stage canvas,#demo{display:block;width:100%;max-width:440px;margin:auto;box-shadow:0 10px 40px rgba(24,36,33,.22)}
 .tag{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border:2px solid var(--green);border-radius:10px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;background:var(--green);color:var(--navy)}
 .btn.line{background:none;border-color:var(--green);color:var(--green)}.btn:disabled{opacity:.5;cursor:default}
 .stack{display:grid;gap:12px}
 .safe{margin:10px 0 0;font-size:15px;color:var(--green);text-align:center;font-weight:700}
-@media(max-width:859px){.p1 .stage{margin:0 -20px}.p1 .stage canvas{max-width:none;box-shadow:none}.p1.empty .stage{order:1}.p1 .stage{order:2}.p1.empty .panel{order:2}.panel{order:1}body:not(.p1) .stage{display:none}.p1.empty main{padding-bottom:110px}.p1.empty #add{position:fixed;left:20px;right:20px;bottom:18px;width:auto;z-index:5;box-shadow:0 6px 24px rgba(10,16,14,.45)}}
+@media(max-width:859px){.p1 .stage{margin:0 -20px}.p1 .stage canvas,.p1 #demo{max-width:none;box-shadow:none}.p1.empty .stage{order:1}.p1 .stage{order:2}.p1.empty .panel{order:2}.panel{order:1}body:not(.p1) .stage{display:none}.p1.empty main{padding-bottom:110px}.p1.empty #add{position:fixed;left:20px;right:20px;bottom:18px;width:auto;z-index:5;box-shadow:0 6px 24px rgba(10,16,14,.45)}}
 @media(min-width:860px){main{grid-template-columns:420px 1fr;gap:60px;align-items:start;padding-top:20px}.stage{position:sticky;top:16px}}
 </style>
 <style>
 /* 嵌在主頁、挑戰頁裡：像同一頁的一段，不蓋住、不跳走 */
 .inl body{overflow:hidden}.inl header{padding-top:0;justify-content:center}.inl #brand{display:none}.inl .dots{width:100%;max-width:420px;justify-content:space-between}
 .inl main{padding-bottom:4px}.inl .p1.empty main{padding-bottom:4px}.inl .p1.empty #add{position:static;width:100%;box-shadow:none}
-.inl .p1 .stage{margin:0}.inl .p1 .stage canvas{max-width:330px;border-radius:14px}.inl .p1.empty #s1 h1,.inl .p1.empty #s1 .lead,.inl .tag{display:none}
+.inl .p1 .stage{margin:0}.inl .p1 .stage canvas,.inl .p1 #demo{max-width:330px;border-radius:14px}.inl .p1.empty #s1 h1,.inl .p1.empty #s1 .lead,.inl .tag{display:none}
 .inl #msg{position:absolute;bottom:auto}.inl body:not(.p5) #iab{display:none}
 @media(min-width:860px){.inl .p1.empty main{align-items:center}.inl .p1.empty #s1 h1,.inl .p1.empty #s1 .lead{display:block}.inl header{justify-content:flex-start}.inl .stage{position:static}}
 </style>
 <div class="iab" id="iab" hidden><span class="k">想存下來，</span><span class="k">請先點右上角「⋯」，</span><span class="k">選「在外部瀏覽器開啟」</span></div>
 <header><b id="brand">Life Edit Studio</b><nav class="dots" id="dots" aria-label="步驟"></nav></header>
 <main>
-<div class="stage"><canvas id="board" width="1080" height="1920" role="img" aria-label="2027 夢想板預覽"></canvas><p class="tag" id="tag"></p></div>
+<div class="stage"><img id="demo" src="sample-board.jpg" width="810" height="1440" alt="示範夢想板：海邊的家、旅行、工作的桌面，下面寫著拿回生活主導權"><canvas id="board" width="1080" height="1920" role="img" aria-label="2027 夢想板預覽"></canvas><p class="tag" id="tag"></p></div>
 <style>
-#list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ph{position:relative;aspect-ratio:1}.ph .t{border:0;padding:0;background:none;width:100%;height:100%;display:block;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ph{position:relative;aspect-ratio:1}@supports not (aspect-ratio:1){.ph{height:20vw;max-height:120px}}.ph .t{border:0;padding:0;background:none;width:100%;height:100%;display:block;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .t b{position:absolute;left:0;right:0;bottom:0;background:var(--green);color:var(--navy);font-size:13px;line-height:22px}
 .in{width:100%;color:#0B1B33;color-scheme:light;background:#FFFDF9;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:700 18px/1.45 var(--hand);min-height:50px}
 textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
@@ -65,9 +65,9 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 </style>
 <div class="panel">
 <section id="s1"><h1><span class="k">2027，你想過</span><span class="k">什麼樣的生活？</span></h1><p class="lead"><span class="k">放上讓你心跳加快的照片。</span><span class="k">大小我們幫你拼。</span></p>
-<button class="btn" id="add"></button><input type="file" id="file" accept="image/*" multiple hidden>
+<button class="btn" id="add">換成我的照片</button><input type="file" id="file" accept="image/*" multiple hidden>
 <p class="safe"><span class="k">照片只留在你的手機裡，</span><span class="k">不會上傳，也不用登入</span></p>
-<div id="f1"><p class="lead" style="margin:18px 0 4px"><span class="k">點一張，</span><span class="k">讓它變最大張。</span></p><div id="list"></div><button class="btn line" id="mix" style="margin-top:16px">換一種排法</button><button class="btn" data-go="2" style="margin-top:20px">讓它真的發生</button></div></section>
+<div id="f1" hidden><p class="lead" style="margin:18px 0 4px"><span class="k">點一張，</span><span class="k">讓它變最大張。</span></p><div id="list"></div><button class="btn line" id="mix" style="margin-top:16px">換一種排法</button><button class="btn" data-go="2" style="margin-top:20px">讓它真的發生</button></div></section>
 
 <section id="s2" hidden><div class="shot"><img alt="" data-main><p>我最想實現的這件事</p></div>
 <h1><span class="k">到了年底，</span><span class="k">怎麼知道做到了？</span></h1><p class="lead"><span class="k">把想要的，</span><span class="k">寫成看得見的結果。</span></p>
@@ -111,7 +111,6 @@ textarea.in{resize:none}::placeholder{color:#74847E;opacity:1}
 <button class="btn" id="next" hidden style="margin-top:18px">看我下一步怎麼開始</button>
 <button class="txt" data-go="1" style="margin-top:14px">回去修改</button></section>
 </div></main><div id="msg" role="status" hidden></div>
-<script src="sample.js"></script>
 <script>
 {
 const IN=location.hash==='#in'&&parent!==self;if(IN)document.documentElement.classList.add('inl');let ready=false;
@@ -124,13 +123,13 @@ const HELP={'不知道要拍什麼':['先定下第一支要拍什麼','我直接
  '沒有時間':['一天，從 4 到 7 秒開始','買咖啡、開車、走路，都是你的素材。剪片交給 AI。',CH,'看 0 → 1000 挑戰'],
  '做了沒反應':['我們一起看哪裡要調','帶著你的作品和數據來，每週五線上 Q&A 一起處理。',HOME,'看完整內容系統'],
  '一個人撐不下去':['這條路，有人一起走','每天有任務，社群提問我本人回覆，每週五線上 Q&A。',HOME,'看完整內容系統']};
-const DEMO='拿回生活主導權',TXT=['old','now','goal','from','by','why','q0','q1','q2','q3','m0','m1','m2','act','time','place','min','letter'];
+const TXT=['old','now','goal','from','by','why','q0','q1','q2','q3','m0','m1','m2','act','time','place','min','letter'];
 let S={photos:[],days:[],sig:'',stuck:'',step:1};TXT.forEach(k=>S[k]='');
-let imgs=[],demo=[],sigI=null,out=[];
-const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+let imgs=[],sigI=null,out=[];
+const KEEP=new Set(),load=src=>new Promise((ok,no)=>{const i=new Image(),end=f=>()=>{clearTimeout(t);KEEP.delete(i);f(i)},t=setTimeout(end(no),2e4);KEEP.add(i);i.onload=end(ok);i.onerror=end(no);i.src=src});
 const say=t=>{const m=$('msg');m.textContent=t;m.hidden=IN;if(IN)setTimeout(()=>{m.style.top=Math.max(20,parent.innerHeight-frameElement.getBoundingClientRect().top-110)+'px';m.hidden=false},120);clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,3600)};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const mine=()=>S.photos.length>0,pics=()=>mine()?S.photos.map((p,i)=>({img:imgs[i],cap:p.cap,f:.5})):demo;
+let hold=false;const save=()=>{if(hold)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mine=()=>S.photos.length>0,pics=()=>mine()?S.photos.map((p,i)=>({img:imgs[i],cap:p.cap,f:.5})):[];
 
 // ---- 畫圖 ----
 const font=(px,f,w=700)=>`${w} ${px}px ${f}`;
@@ -140,7 +139,7 @@ function cover(c,i,x,y,w,h,f=.5){const s=Math.max(w/i.width,h/i.height),a=w/s,b=
 const MOS=[,[[0,0,12,16]],[[0,0,12,10],[0,10,12,6]],[[0,0,12,8],[0,8,5,8],[5,8,7,8]],[[0,0,7,9],[7,0,5,5],[7,5,5,11],[0,9,7,7]],[[0,0,8,7],[8,0,4,10],[0,7,5,9],[5,7,3,3],[5,10,7,6]],[[0,0,7,8],[7,0,5,4],[7,4,5,7],[0,8,4,8],[4,8,3,3],[4,11,8,5]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,10],[3,6,4,4],[3,10,5,6],[8,10,4,6]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,6],[0,11,3,5]],[[0,0,7,6],[7,0,5,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,3],[0,11,3,5],[8,13,4,3]],[[0,0,7,6],[7,0,2,4],[7,4,5,6],[0,6,3,5],[3,6,4,4],[3,10,5,6],[8,10,4,3],[0,11,3,5],[8,13,4,3],[9,0,3,4]]];
 // 堆疊拼貼：格子只決定大概位置，照片保留原本比例、放大到互相蓋住、每張角度不同
 const TOP=[[2.1,6.3,3.6,3.6],[9.2,10.6,3.6,3.6]],TILT=[-3,4.5,-5,3.5,-4,6,-2.5,5,-6,3,-5,5.5];
-function drawBoard(cv){const c=cv.getContext('2d'),P=pics(),g=S.goal||(mine()?'我想過的生活':DEMO),AH=1525,k=S.mix||0;c.fillStyle='#081629';c.fillRect(0,0,W,H);if(!P.length)return;
+function drawBoard(cv){const c=cv.getContext('2d'),P=pics(),g=S.goal||'我想過的生活',AH=1525,k=S.mix||0;c.fillStyle='#081629';c.fillRect(0,0,W,H);if(!P.length)return;
  const b=P.length>7?P.length-2:P.length,L=MOS[b].map(([x,y,w,h])=>[x+w/2,y+h/2,w,h]).concat(TOP.slice(0,P.length-b)),u=W/12,v=AH/16;
  L.map(([x,y,w,h],i)=>{const top=i>=b,A=w*u*h*v*(top?1:P.length<4?1.2:1.42),q=Math.min(1.5,Math.max(.68,P[i].img.width/P[i].img.height)),pw=Math.min(Math.sqrt(A*q),W*(P.length<3?.86:.8));let ph=pw/q;
   const X=(k&1?12-x:x)*u,Y=(k&2?16-y:y)*v+14,a=TILT[(i+k*5)%12]*Math.PI/180*(k%2?-1:1)*(i?1:.6);
@@ -162,9 +161,9 @@ function drawWeek(cv){const c=cv.getContext('2d'),P=pics(),w=PW-2*M;sheet(c,'WEE
  c.fillStyle=MIST;c.fillRect(0,1165,PW,470);c.fillStyle=INK;c.font=font(46,SERIF,900);c.fillText('我跟自己說好了。',M,1235);if(S.letter)text(c,S.letter,M,1335,w,42,HAND,700,2);
  c.strokeStyle=INK;c.beginPath();c.moveTo(M,1585);c.lineTo(M+520,1585);c.stroke();if(sigI)c.drawImage(sigI,M,1420,520,520*sigI.height/sigI.width>165?165:520*sigI.height/sigI.width);const n0=new Date();c.fillStyle=MUTE;c.font=font(26,SANS,500);c.fillText(`${n0.getFullYear()} / ${n0.getMonth()+1} / ${n0.getDate()}`,M+560,1565)}
 const when=()=>(S.days.length?'每週'+[...S.days].sort().map(d=>DAY[d]).join('、'):'')+(S.time?' '+S.time:'');
-async function fonts(){const t='2027我想過的生活到了年底，怎麼知道做要現在哪裡一天前完成之後能拿回三月交出第二季四把行動排進每週固定幾點真很忙那最少十週就打勾自己說好。日、五六做到製片廠'+S.photos.map(p=>p.cap).join('')+demo.map(p=>p.cap).join('')+TXT.map(k=>S[k]).join('')+DEMO+'0123456789跟我';
+async function fonts(){const t='2027我想過的生活到了年底，怎麼知道做要現在哪裡一天前完成之後能拿回三月交出第二季四把行動排進每週固定幾點真很忙那最少十週就打勾自己說好。日、五六做到製片廠'+S.photos.map(p=>p.cap).join('')+TXT.map(k=>S[k]).join('')+'0123456789跟我';
  try{await Promise.race([Promise.all([[HAND,700],[SERIF,900],[SANS,900],[SANS,700],[SANS,500]].map(([f,w])=>document.fonts.load(font(40,f,w),t))),new Promise(r=>setTimeout(r,6000))])}catch(e){}}
-let tm;const paint=()=>{drawBoard($('board'));clearTimeout(tm);tm=setTimeout(async()=>{await fonts();drawBoard($('board'))},250)};
+let tm;const paint=()=>{if(!mine())return;drawBoard($('board'));clearTimeout(tm);tm=setTimeout(async()=>{await fonts();drawBoard($('board'))},250)};
 
 // ---- 介面 ----
 function list(){$('list').replaceChildren(...S.photos.map((p,i)=>{const d=document.createElement('div');d.className='ph';const t=document.createElement('button');t.className='t';t.setAttribute('aria-label',i?'把第 '+(i+1)+' 張設為最大的照片':'目前最大的照片');const m=new Image();m.src=p.src;m.alt='';t.append(m);if(!i){const b=document.createElement('b');b.textContent='最大張';t.append(b)}t.onclick=()=>{S.photos.unshift(...S.photos.splice(i,1));imgs.unshift(...imgs.splice(i,1));up()};
@@ -202,8 +201,13 @@ TXT.forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;save();if(k==='goal')paint()
 $('full').onclick=async e=>{if(!dl)return;e.preventDefault();try{give(await (await fetch(e.currentTarget.href)).blob(),'2027-dream-action-plan.pdf')}catch(_){say('這次沒有下載成功，再按一次試試')}};
 $('clr').onclick=()=>{S.sig='';sigI=null;save();sig()};$('make').onclick=make;$('cal').onclick=()=>give(ics(),'2027-action.ics');$('story').onclick=()=>give(new Blob([bytes(out[0].src)],{type:'image/jpeg'}),'2027-dream-board.jpg');$('pdf').onclick=()=>give(pdf(),'2027-vision-to-action.pdf');
 if(/Instagram|FBAN|FBAV|Line\/|Threads/i.test(navigator.userAgent))$('iab').hidden=false;
-(async()=>{demo=await Promise.all(SAMPLE.map(async s=>({img:await load(s.src),cap:s.cap,f:s.f})));
- try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S={...S,...o};imgs=await Promise.all(S.photos.map(p=>load(p.src)));if(S.sig)sigI=await load(S.sig)}}catch(e){}
- TXT.forEach(k=>$(k).value=S[k]);list();days();paint();go(Math.min(S.step,4))})();
+// 先讓畫面可以用，再把上次存的照片慢慢放回來；任何一張打不開都不影響其他部分
+let old=null;try{old=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(old&&typeof old==='object'){const P=Array.isArray(old.photos)?old.photos:[],step=+old.step||1;S={...S,...old,photos:[],sig:'',days:Array.isArray(old.days)?old.days:[],step:1};TXT.forEach(k=>{S[k]=String(S[k]||'');$(k).value=S[k]});
+ hold=true;list();days();go(1);
+ (async()=>{const got=await Promise.all(P.map(p=>load(p.src).then(i=>[p,i],()=>null)));const g=got.filter(Boolean);if(old.sig)try{sigI=await load(old.sig);S.sig=old.sig}catch(e){}
+  if(g.length){S.photos=[...g.map(x=>x[0]),...S.photos].slice(0,MAX);imgs=[...g.map(x=>x[1]),...imgs].slice(0,MAX)}
+  hold=false;list();save();paint();if(S.step===1)go(Math.min(step,4))})();
+}else{list();days();go(1)}
 }
 </script></body></html>
