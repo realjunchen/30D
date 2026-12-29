@@ -180,6 +180,7 @@ nav button{padding:0 18px}
 }
 body.wz nav,body.wz #title{display:none}
 body.wz header{margin-bottom:18px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 4px 6px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;display:block}
 </style>
 </head>
 <body>
@@ -452,18 +453,18 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;const b=$('#
 const HOW=()=>IGB?`<ol class="how"><li>點右上角的 ⋯</li><li>選「在瀏覽器中開啟」</li><li>打開之後 再照著加到主畫面</li></ol>`:IOS?`<ol class="how"><li>用 Safari 打開這一頁</li><li>點分享按鈕（方框加往上的箭頭）</li><li>選「加入主畫面」</li><li>從主畫面打開 再開始填</li></ol>`:AND?`<ol class="how"><li>點瀏覽器右上角的 ⋮</li><li>選「安裝應用程式」或「加到主畫面」</li><li>從主畫面打開 就跟 app 一樣</li></ol>`:`<ol class="how"><li>用 Chrome 打開 網址列右邊有安裝圖示</li><li>按下安裝 桌面就會多一個圖示</li><li>手機要用的話 用手機打開同一個連結</li></ol>`;
 const need=!SA&&(IOS||IGB||AND);
 function wizard(){
- document.body.classList.add('wz');brand('m');const steps=(need?['i']:[]).concat('g','t','p'),k=steps[ws],N=steps.length;
- const Q={i:'先把它放進你的手機',g:'2027 年底 你最想做到什麼',t:'每天做哪三件小事',p:'放上你想過的生活'}[k];
+ document.body.classList.add('wz');brand('m');const steps=(need?['i']:[]).concat('p','g','t'),k=steps[ws],N=steps.length;
+ const Q={i:'先把它放進你的手機',g:'2027 年底 你最想做到什麼',t:'每天做哪三件小事',p:'先放上你想過的生活'}[k];
  $('#view').innerHTML=`<div id="wiz" class="view"><section class="card"><div class="wtop">${RING}<p>${D_(Q)}</p></div>${
  k=='i'?`<p class="sub" style="margin-top:14px">放到主畫面之後 每天點一下就能記 內容也比較不會不見</p>${HOW()}<div class="btns"><button class="btn" id="inst" ${bip?'':'hidden'}>直接安裝</button></div>`:
  k=='g'?setF().split('<label>每天的小事')[0]:
  k=='t'?`<p class="sub" style="margin-top:14px">小到很忙的那天 也做得到</p>`+setT().replace(/<label>.*?<\/label>/,'<div style="height:14px"></div>')+`<div class="chips">${['拍一支 4 到 7 秒','訓練 30 分鐘','走路 15 分鐘','閱讀 10 頁','陪家人吃晚餐','11 點前睡覺'].map(x=>`<button>${x}</button>`).join('')}</div>`:
- `<p class="sub" style="margin-top:14px">想去的地方 想住的家 想陪的人 照片只留在你的手機 不會上傳</p><div class="btns"><button class="btn ${PH.length?'g':''}" id="wp">${PH.length?`已經放了 ${PH.length} 張 再放幾張`:'選照片'}</button></div>`}
- <div class="btns" style="margin-top:26px">${ws?'<button class="btn g" id="bk">上一步</button>':''}<button class="btn ${k=='i'||k=='p'&&!PH.length?'g':''}" id="nx">${k=='i'?(IGB?'先在這裡看看':'先在這裡試用'):k=='p'?(PH.length?'開始我的 2027':'先跳過 開始我的 2027'):'下一步'}</button></div></section></div>`;
+ `${PH.length?`<div class="thumbs">${PH.map((p,i)=>`<img alt="" src="${p.s}" style="transform:rotate(${[-3,2,-1.5,3][i%4]}deg)">`).join('')}</div>`:`<ol class="how"><li>去 Pinterest 找圖 存到相簿</li><li>回到這裡 一次選 6 到 9 張</li></ol><p class="sub" style="margin-top:6px">想去的地方 想住的家 想陪的人都可以</p>`}<div class="btns">${PH.length?'':'<a class="btn g" id="pin" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.pinterest.com/search/pins/?q=vision%20board%20lifestyle" target="_blank" rel="noopener">去 Pinterest 找</a>'}<button class="btn ${PH.length?'g':''}" id="wp">${PH.length?'再放幾張':'選照片'}</button></div><p class="sub" style="margin-top:12px">照片只留在你的手機 不會上傳</p>`}
+ <div class="btns" style="margin-top:26px">${ws?'<button class="btn g" id="bk">上一步</button>':''}<button class="btn ${k=='i'||k=='p'&&!PH.length?'g':''}" id="nx">${k=='i'?(IGB?'先在這裡看看':'先在這裡試用'):k=='p'&&!PH.length?'先跳過':k=='t'?'做好我的 2027':'下一步'}</button></div></section></div>`;
  ringFrom=ws/N*100;ringTo=(ws+1)/N*100;ringAt=Math.max(openAt,clock())+.3;const txt=`${ws+1}/${N}`;
  if(k=='g')setB();if(k=='t'){tkB();$$('.chips button').forEach(b=>b.onclick=()=>{const v=$$('.tk'),has=v.find(x=>x.value==b.textContent),e=v.slice(0,3).find(x=>!x.value.trim());if(has)return;if(!e)return toast('先放三件就好 之後可以再改');e.value=b.textContent;e.oninput()})}
  if($('#inst'))$('#inst').onclick=()=>bip&&bip.prompt();if($('#wp'))$('#wp').onclick=()=>pickP(()=>rewiz());if($('#bk'))$('#bk').onclick=()=>{ws--;rewiz()};
- $('#nx').onclick=()=>{if(k=='g'&&!S.goal.t)return toast('先寫一句就好 之後隨時可以改');if(k=='t'&&!S.tasks.length)return toast('先寫一件就好');if(ws<N-1){ws++;rewiz()}else{S.setup=true;wiz=false;save();document.body.classList.remove('wz');try{navigator.storage?.persist?.()}catch(e){}open(0)}};
+ $('#nx').onclick=()=>{if(k=='g'&&!S.goal.t)return toast('先寫一句就好 之後隨時可以改');if(k=='t'&&!S.tasks.length)return toast('先寫一件就好');if(ws<N-1){ws++;rewiz()}else{S.setup=true;wiz=false;save();document.body.classList.remove('wz');try{navigator.storage?.persist?.()}catch(e){}open(PH.length?3:0);toast(PH.length?'做好了 每天回來說一句就好':'做好了 從今天這一小步開始')}};
  return()=>ring(clock(),'',txt)}
 function rewiz(){$('#toast').hidden=true;openAt=clock();draw=wizard();cards=$$('.card');scrollTo(0,0);if(RM.matches)still();else frame()}
 /* 同一個瀏覽器做過網頁版夢想板，就把照片和目標帶過來 */
