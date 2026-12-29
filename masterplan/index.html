@@ -84,7 +84,7 @@ svg text{font-family:inherit;fill:var(--ink)}
 .mo i{display:block;width:100%;height:100%;border-radius:10px;background:var(--gold);transform-origin:50% 100%}
 .mo.f i{background:var(--dim)}
 /* 夢想板 */
-#board{position:relative;height:600px;padding:0;background:transparent}
+#board{position:relative;height:600px;padding:0;background:transparent;overflow:hidden;isolation:isolate;border-radius:18px}
 #board button{position:absolute;left:0;top:0;border:5px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.4);will-change:transform}
 #board img{display:block;width:100%;height:100%;object-fit:cover}
 /* 全年 */
@@ -118,7 +118,7 @@ svg text{font-family:inherit;fill:var(--ink)}
  .ar .o i{position:absolute;inset:0;border-radius:18px;transform-origin:0 50%}
  .ar .o span{position:absolute;right:-52px;width:44px;text-align:right;top:0;line-height:36px;font-size:18px!important;color:var(--ink)}
  #months{gap:5px}.mo{font-size:14px}.mo div{height:90px}.mo i{border-radius:6px}
- #board{height:178vw;margin-top:26px;margin-bottom:16px}
+ #board{height:178vw;margin:14px -16px 16px;border-radius:0}#board button{border-width:3px}
  #yr{grid-template-columns:1fr;gap:18px}.st{flex-direction:row;justify-content:space-between;order:-1}.st .num{font-size:44px}
 }
 @media(min-width:900px){.ar .o i{display:none}}
@@ -180,7 +180,7 @@ nav button{padding:0 18px}
 }
 body.wz nav,body.wz #title{display:none}
 body.wz header{margin-bottom:18px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 4px 6px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 4px 6px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;display:block}
 </style>
 </head>
 <body>
@@ -198,7 +198,7 @@ body.wz header{margin-bottom:18px}
 </div>
 <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="bk_" accept=".json,application/json" hidden>
 <p id="toast" role="status" hidden></p>
-<dialog id="dlg" aria-label="安裝和備份"><h3>放到手機或電腦<i class="p"></i></h3><div id="how"></div>
+<dialog id="dlg" aria-label="安裝和備份"><h3>將 2027 Master Plan 儲存到桌面<i class="p"></i></h3><div id="how"></div>
 <h3>備份<i class="p"></i></h3><p class="sub">內容只在這台裝置 換手機或清掉瀏覽器資料之前 先備份一份 建議每個月一次</p><div class="btns"><button class="btn" id="exp">備份我的內容</button><button class="btn g" id="imp">把備份放回來</button></div>
 <h3>其他<i class="p"></i></h3><div class="btns"><button class="btn g" id="again">重播開場</button><button class="btn g" id="wipe">全部清掉</button></div>
 <div class="btns" style="margin-top:26px"><button class="btn" id="cls">好了</button></div></dialog>
@@ -411,10 +411,13 @@ const V=[
  const B=$('#board');if(!B)return()=>{};const els=$$('button',B),n=els.length;let z=20,del=false;
  els.forEach((e,i)=>{e.style.zIndex=i;e.onclick=()=>{if(del){PH.splice(i,1);saveP();open(3);return}e.style.zIndex=++z;e.__pop=clock();if(RM.matches)still()}});
  $('#mix').onclick=()=>{S.mix=(S.mix+1)%7;save();open(3)};$('#del').onclick=()=>{del=!del;$('#del').textContent=del?'拿好了':'拿掉照片';els.forEach(e=>e.style.outline=del?'4px solid #F03A2E':'');if(del)toast('點一下照片 就會拿掉')};
- // 大小不一、互相交疊
- const M=mob(),cols=M?(n<2?1:2):n<=3?n:Math.ceil(n/2),rows=Math.ceil(n/cols),J=i=>((Math.sin((i+1)*12.9898+S.mix*78.233)*43758.5453)%1+1)%1;
- const cw=B.clientWidth/cols,area=M?cw*cw*(n<2?.75:1.75):Math.min(cw*cw*1.7,105000*(rows<2?1.5:1)),box=els.map((e,i)=>{const r=PH[i].r||1.4,a=area*(.74+.62*J(i)),w=Math.min(Math.sqrt(a/r),cw*(cols<2?.82:1.24));return[w,w*r]});
- const rh=box.reduce((a,b)=>a+b[1],0)/n*(M?.84:.9);let Hh=0;const pos=box.map(([w,h],i)=>{const c=i%cols,ro=i/cols|0,last=ro==rows-1?n-ro*cols:cols,ox=(cols-last)/2;let x=(c+ox+.5+(J(i+40)-.5)*.22)*cw,y=ro*rh+rh*.5+(J(i+80)-.5)*rh*.22;x=cl(x,w/2+6,B.clientWidth-w/2-6);y=Math.max(y,h/2+18);Hh=Math.max(Hh,y+h/2+24);return[x,y,(J(i+120)-.5)*11]});B.style.height=Hh+'px';
+ // 滿版拼貼：每張保留原比例，放進最短的那一欄，再拉成一樣高、互相蓋住，不留空隙
+ const M=mob(),W0=B.clientWidth,J=i=>((Math.sin((i+1)*12.9898+S.mix*78.233)*43758.5453)%1+1)%1,cols=n<2?1:M?(n<7?2:3):Math.min(6,Math.max(2,Math.round(Math.sqrt(n*3.2)))),cw=W0/cols;
+ const ord=els.map((_,i)=>i).sort((a,b)=>S.mix?J(a+200)-J(b+200):a-b),col=Array.from({length:cols},()=>({h:0,a:[]})),box=[],pos=[];
+ ord.forEach(i=>{const w=n<2?cw*.86:cw*(1.17+J(i)*.13),h=w*cl(PH[i].r||1.4,.62,1.75),c=col.reduce((a,b)=>b.h<a.h-1?b:a);box[i]=[w,h];c.a.push(i);c.h+=h});
+ const Hh=n<2?box[0][1]+40:Math.max(...col.map(c=>c.a.length?c.h*(c.a.length<2?1:.86):0));
+ col.forEach((c,ci)=>{const k=c.a.length;if(!k)return;const f=box[c.a[0]][1],l=box[c.a[k-1]][1],need=c.h/(Hh*1.1);if(need<1)c.a.forEach(i=>{box[i][0]=Math.min(box[i][0]/need,cw*1.75);box[i][1]/=need});
+  const sum=c.a.reduce((t,i)=>t+box[i][1],0),ov=k>1?(sum-Hh)/(k-1):0;let y=k>1?0:(Hh-sum)/2;c.a.forEach((i,ro)=>{pos[i]=[(ci+.5)*cw+(n<2?0:(J(i+40)-.5)*cw*.12),y+box[i][1]/2-(n<2?0:9),(J(i+120)-.5)*(n<2?4:7)];y+=box[i][1]-ov})});B.style.height=Hh-(n<2?0:18)+'px';
  return t=>{const W=B.clientWidth;els.forEach((e,i)=>{const [w,h]=box[i],[x,y,r]=pos[i],ip=out(seg(t,.05+i*.04,.4)),p=back(seg(t,.6+i*.06,.85)),k=i-(n-1)/2,pp=e.__pop?Math.sin(seg(clock(),e.__pop,.5)*Math.PI)*.1:0,cy=Math.min(Hh/2,innerHeight*.3);
    e.style.width=w+'px';e.style.height=h+'px';e.style.opacity=ip;e.style.transform=`translate(${lerp(W/2+k*4,x,p)-w/2}px,${lerp(cy-k*3,y,p)-h/2+(1-ip)*60}px) rotate(${lerp(k*3,r,p)}deg) scale(${lerp(.8,1,p)+pp})`})}},
 ()=>{ // 全年
@@ -444,8 +447,8 @@ function tog(id,k){const e=L(k);e.d=e.d.includes(id)?e.d.filter(i=>i!=id):e.d.co
 
 /* 照片：縮小後存在裝置 */
 const fi=$('#file');let fcb;function pickP(cb){fcb=cb;fi.value='';fi.click()}
-fi.onchange=async()=>{let bad=0,full=0;for(const f of [...fi.files]){if(PH.length>=12){full=1;break}try{const u=URL.createObjectURL(f),im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=u}),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);PH.push({s:c.toDataURL('image/jpeg',.76),r:+(im.height/im.width).toFixed(3)});if(!saveP()){PH.pop();saveP();full=2;break}}catch(e){bad++}}
- if(full)toast(full==1?'最多放 12 張 剛剛好':'這支手機存不下更多照片了');else if(bad)toast(bad+' 張打不開 換一張試試');fcb&&fcb()};
+fi.onchange=async()=>{let bad=0,full=0;for(const f of [...fi.files]){if(PH.length>=18){full=1;break}try{const u=URL.createObjectURL(f),im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=u}),k=Math.min(1,760/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);PH.push({s:c.toDataURL('image/jpeg',.72),r:+(im.height/im.width).toFixed(3)});if(!saveP()){PH.pop();saveP();full=2;break}}catch(e){bad++}}
+ if(full)toast(full==1?'最多放 18 張 剛剛好':'這支手機存不下更多照片了');else if(bad)toast(bad+' 張打不開 換一張試試');fcb&&fcb()};
 
 /* 第一次打開 */
 const ua=navigator.userAgent,IGB=/Instagram|FBAN|FBAV|Line\//i.test(ua),IOS=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),AND=/Android/.test(ua),SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let bip=null;
@@ -454,12 +457,12 @@ const HOW=()=>IGB?`<ol class="how"><li>點右上角的 ⋯</li><li>選「在瀏�
 const need=!SA&&(IOS||IGB||AND);
 function wizard(){
  document.body.classList.add('wz');brand('m');const steps=(need?['i']:[]).concat('p','g','t'),k=steps[ws],N=steps.length;
- const Q={i:'先把它放進你的手機',g:'2027 年底 你最想做到什麼',t:'每天做哪三件小事',p:'先放上你想過的生活'}[k];
+ const Q={i:'將 2027 Master Plan 儲存到手機桌面',g:'2027 年底 你最想做到什麼',t:'每天做哪三件小事',p:'先放上你想過的生活'}[k];
  $('#view').innerHTML=`<div id="wiz" class="view"><section class="card"><div class="wtop">${RING}<p>${D_(Q)}</p></div>${
- k=='i'?`<p class="sub" style="margin-top:14px">放到主畫面之後 每天點一下就能記 內容也比較不會不見</p>${HOW()}<div class="btns"><button class="btn" id="inst" ${bip?'':'hidden'}>直接安裝</button></div>`:
+ k=='i'?`<p class="sub" style="margin-top:14px">這是網頁 不用下載 App 存好之後 桌面會多一個圖示 每天點開就能記</p>${HOW()}<div class="btns"><button class="btn" id="inst" ${bip?'':'hidden'}>直接安裝</button></div>`:
  k=='g'?setF().split('<label>每天的小事')[0]:
  k=='t'?`<p class="sub" style="margin-top:14px">小到很忙的那天 也做得到</p>`+setT().replace(/<label>.*?<\/label>/,'<div style="height:14px"></div>')+`<div class="chips">${['拍一支 4 到 7 秒','訓練 30 分鐘','走路 15 分鐘','閱讀 10 頁','陪家人吃晚餐','11 點前睡覺'].map(x=>`<button>${x}</button>`).join('')}</div>`:
- `${PH.length?`<div class="thumbs">${PH.map((p,i)=>`<img alt="" src="${p.s}" style="transform:rotate(${[-3,2,-1.5,3][i%4]}deg)">`).join('')}</div>`:`<ol class="how"><li>去 Pinterest 找圖 存到相簿</li><li>回到這裡 一次選 6 到 9 張</li></ol><p class="sub" style="margin-top:6px">想去的地方 想住的家 想陪的人都可以</p>`}<div class="btns">${PH.length?'':'<a class="btn g" id="pin" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.pinterest.com/search/pins/?q=vision%20board%20lifestyle" target="_blank" rel="noopener">去 Pinterest 找</a>'}<button class="btn ${PH.length?'g':''}" id="wp">${PH.length?'再放幾張':'選照片'}</button></div><p class="sub" style="margin-top:12px">照片只留在你的手機 不會上傳</p>`}
+ `${PH.length?`<div class="thumbs">${PH.map((p,i)=>`<img alt="" src="${p.s}" style="transform:rotate(${[-3,2,-1.5,3][i%4]}deg)">`).join('')}</div>`:`<ol class="how"><li>去 Pinterest 找圖 存到相簿</li><li>回到這裡 一次選 12 到 15 張</li></ol><p class="sub" style="margin-top:6px">想去的地方 想住的家 想陪的人都可以</p>`}<div class="btns">${PH.length?'':'<a class="btn g" id="pin" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.pinterest.com/search/pins/?q=vision%20board%20lifestyle" target="_blank" rel="noopener">去 Pinterest 找</a>'}<button class="btn ${PH.length?'g':''}" id="wp">${PH.length?'再放幾張':'選照片'}</button></div><p class="sub" style="margin-top:12px">照片只留在你的手機 不會上傳</p>`}
  <div class="btns" style="margin-top:26px">${ws?'<button class="btn g" id="bk">上一步</button>':''}<button class="btn ${k=='i'||k=='p'&&!PH.length?'g':''}" id="nx">${k=='i'?(IGB?'先在這裡看看':'先在這裡試用'):k=='p'&&!PH.length?'先跳過':k=='t'?'做好我的 2027':'下一步'}</button></div></section></div>`;
  ringFrom=ws/N*100;ringTo=(ws+1)/N*100;ringAt=Math.max(openAt,clock())+.3;const txt=`${ws+1}/${N}`;
  if(k=='g')setB();if(k=='t'){tkB();$$('.chips button').forEach(b=>b.onclick=()=>{const v=$$('.tk'),has=v.find(x=>x.value==b.textContent),e=v.slice(0,3).find(x=>!x.value.trim());if(has)return;if(!e)return toast('先放三件就好 之後可以再改');e.value=b.textContent;e.oninput()})}
@@ -468,7 +471,7 @@ function wizard(){
  return()=>ring(clock(),'',txt)}
 function rewiz(){$('#toast').hidden=true;openAt=clock();draw=wizard();cards=$$('.card');scrollTo(0,0);if(RM.matches)still();else frame()}
 /* 同一個瀏覽器做過網頁版夢想板，就把照片和目標帶過來 */
-if(!S.setup&&!PH.length&&!S.goal.t){const o=get('dream2027v2');if(o){if(typeof o.goal=='string')S.goal.t=o.goal;if(Array.isArray(o.photos))o.photos.forEach(p=>{const s=p&&(p.src||p.s);if(typeof s=='string'&&s.startsWith('data:image/')&&PH.length<12){const x={s,r:1.4};PH.push(x);const i=new Image();i.onload=()=>{x.r=+(i.height/i.width).toFixed(3);saveP()};i.src=s}})}}
+if(!S.setup&&!PH.length&&!S.goal.t){const o=get('dream2027v2');if(o){if(typeof o.goal=='string')S.goal.t=o.goal;if(Array.isArray(o.photos))o.photos.forEach(p=>{const s=p&&(p.src||p.s);if(typeof s=='string'&&s.startsWith('data:image/')&&PH.length<18){const x={s,r:1.4};PH.push(x);const i=new Image();i.onload=()=>{x.r=+(i.height/i.width).toFixed(3);saveP()};i.src=s}})}}
 
 /* 給 AI 復盤 */
 async function ai(){const T=now_(),r=[];for(let i=29;i>=0;i--){const k=iso(add(T,-i)),e=S.log[k];if(e)r.push(`${k} 做到：${S.tasks.filter(t=>done(k,t.id)).map(t=>t.t).join('、')||'無'}${e.n.length?' 紀錄：'+e.n.join('；'):''}`)}
