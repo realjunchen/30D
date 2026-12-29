@@ -181,6 +181,11 @@ nav button{padding:0 18px}
 body.wz nav,body.wz #title{display:none}
 body.wz header{margin-bottom:18px}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 4px 6px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;display:block}
+.pg .g3,.pg .g4{display:grid;gap:4px 14px;align-items:end;grid-template-columns:repeat(4,1fr)}.pg .g3{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.pg .g4{grid-template-columns:1fr 1fr}.pg .g3{grid-template-columns:1fr}}
+.rw{display:block;font-size:19px;color:var(--gold);margin-top:14px}
+#hab{display:grid;gap:18px;margin-top:16px}.hr p{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.hr>div{display:grid;grid-template-columns:repeat(31,1fr);gap:4px}.hr button{aspect-ratio:1;min-width:0;border-radius:50%;background:rgba(110,155,230,.2);font-size:12px;font-weight:600;color:var(--ink);padding:0}.hr button:disabled{opacity:.42;cursor:default}.hr button[aria-pressed=true]{background:var(--gold);color:#06132C}
+#sco{display:grid;grid-template-columns:auto repeat(12,1fr);gap:5px;margin-top:16px;align-items:center;font-size:15px;font-weight:700}#sco span{padding-right:8px}#sco b{text-align:center;font-size:13px;color:var(--mut)}#sco i{font-style:normal;height:36px;border-radius:9px;background:rgba(110,155,230,.16);display:grid;place-items:center;min-width:0}#sco i.y{background:rgba(110,155,230,.45)}#sco i.h{background:var(--gold);color:#06132C}
+@media(max-width:700px){.hr>div{grid-template-columns:repeat(8,1fr);gap:7px}.hr button{font-size:14px}#sco{gap:3px;font-size:14px}#sco span{padding-right:3px}#sco i{height:30px;border-radius:6px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -331,11 +336,13 @@ function record(txt){
  if(r.now!=null)out.push('進度改成 '+r.now.toLocaleString());if(!out.length)out.push('寫進今天的紀錄了 沒有對到的事 可以自己點一下圓點');
  save();return '記好了 '+out.join('・')}
 
-/* ── 計畫本：內容來自 18 頁 PDF ── */
+/* ── 計畫本：內容跟 24 頁 PDF 一樣 ── */
 const F=(k,t,h='',p='')=>({k,t,h,p});
-const five=(id,t,q,qs,eg)=>({id,t,s:q,f:qs.map((x,i)=>F(id+i,x,'',i==qs.length-1?eg:''))});
+const five=(id,t,q,qs,eg)=>({id,t,s:q,f:qs.map((x,i)=>F(id+i,x,'',i==qs.length-1?eg:'')).concat([['n','看得見的數字 現在是多少'],['e','年底要到多少'],['d','每天做'],['w','每週做'],['s','先停掉']].map(([k,t])=>F(id+k,t)))});
+const DX=(id,t,s,rows,cols,p='')=>({id,t,s,g:cols.length,f:rows.flatMap((r,i)=>cols.map((c,j)=>F(id+i+j,(j?'':'<b class="rw">'+r+'</b>')+c,'',i||j?'':p)))});
 const PLAN=[['看見整年','Master plan',[
  {id:'v',t:'照片裡的生活',s:'挑最大的那張 當成已經發生的一天',f:[F('v0','我正在','','我正在海邊回訊息 手機一收 就去接孩子放學'),F('v1','旁邊有誰 我不用再擔心什麼'),F('v2','哪一個小地方 今天就能先做到')]},
+ {id:'e',t:'2027 年底的那一天',s:'當作已經發生了 用我現在開頭',f:[F('e0','12 月 31 日 我過得怎麼樣','在哪裡醒來 跟誰吃早餐 不用再擔心什麼','我現在在海邊的房子醒來 先去跑步 回來跟孩子吃早餐'),F('e1','2027 只留一個詞給自己'),F('e2','什麼事 我要留在 2026'),F('e3','2027 我的新標準'),F('e4','再忙也不退讓的三件事')]},
  {id:'o',t:'以前的我 現在的我',s:'不用罵自己 把常常發生的那一幕寫出來',f:[F('o0','以前的我 常常','','打開手機想發文 滑到睡著'),F('o1','現在的我 會先','','先拍 7 秒 再打開別人的'),F('o2','最想先換掉的是哪一個')]},
  {id:'h',t:'下次遇到 我先做這個',s:'舊習慣都有固定的時間和地方',f:[F('h0','通常在什麼時候 什麼地方','','晚上十點 躺在床上'),F('h1','以前我會','','一直滑'),F('h2','下次我先','','寫明天要拍的那一句')]},
  {id:'r',t:'一個平常的日子',s:'平常的一天過得喜歡 一整年才會喜歡',two:1,f:['起床','上午','中午','下午','傍晚','睡前'].map((x,i)=>F('r'+i,x)).concat(F('r6','我先守住哪一段時間'))},
@@ -344,10 +351,14 @@ const PLAN=[['看見整年','Master plan',[
  five('b2_','學習','我要學會什麼 馬上用在哪裡',['現在最卡我的 是哪一個能力','今年先不學什麼','學到之後 當天要做出什麼'],'學剪輯 當天就剪一支 7 秒'),
  five('b3_','財務','這筆錢 能換回什麼選擇',['每個月多少 我就能多一個選擇','這筆錢可以從哪裡來','每個月哪一天 坐下來看一次數字'],'每月最後一天 寫下收入和支出'),
  five('b4_','關係與自己','我想跟誰 好好在一起',['今年最想多陪誰','什麼時候 我覺得自己很完整','每週留哪一段時間 不看手機'],'每週三晚飯後 陪孩子走一圈'),
- {id:'y',t:'全年路線',s:'第一季寫細 後面先寫方向',f:[F('y1','第一季 1 到 3 月','季末要拿得出什麼 每週做什麼'),F('y2','第二季 4 到 6 月'),F('y3','第三季 7 到 9 月'),F('y4','第四季 10 到 12 月'),F('y5','怎麼樣算做到','看哪一個數字或作品')]}]],
+ {id:'y',t:'全年路線',s:'第一季寫細 後面先寫方向',f:[F('y1','第一季 1 到 3 月','季末要拿得出什麼 每週做什麼'),F('y2','第二季 4 到 6 月'),F('y3','第三季 7 到 9 月'),F('y4','第四季 10 到 12 月'),F('y5','怎麼樣算做到','看哪一個數字或作品')]},
+ DX('dx','從一年 拆到今天','拆到今天做得完 才算拆好',AN,['這一季','這個月','這一週','今天'],'這一季 12 支影片')]],
  ['每天去做','Action plan',[
  {id:'q',t:'這一季 只推一件事',s:'做不完沒關係 季末回來改',f:[F('q0','這一季結束 我要交出'),F('q1','第 1 個月完成什麼'),F('q2','第 2 個月完成什麼'),F('q3','第 3 個月完成什麼'),F('q4','為了它 我先不做什麼'),F('q5','最可能卡在哪 卡住先找誰')]},
- {id:'w',t:'這一週 排進生活裡',s:'有時間 有地方 才會真的發生',f:[F('w0','這週最重要的一件事'),F('w1','哪幾天 幾點 在哪裡做'),F('w2','真的很忙的那天 最少做什麼','會顯示在今天那一頁')]},
+ {id:'mo',t:'這個月 要做幾次',s:'次數自己能決定 先把次數做到 每個月回來改',f:[F('mo0','這個月主要做什麼 一共幾次'),F('mo1','做到哪一步 才算一次','','公開發布一支影片 才算一次'),...['第 1 週','第 2 週','第 3 週','第 4 週','第 5 週'].map((x,i)=>F('mw'+i,x,'預計幾次 實際幾次 留下什麼')),F('mo2','哪幾天一定很忙 最少做什麼')]},
+ {id:'w',t:'這一週 排進生活裡',s:'有時間 有地方 才會真的發生',f:[F('w0','這週最重要的一件事'),F('w1','哪幾天 幾點 在哪裡做'),F('w2','真的很忙的那天 最少做什麼','會顯示在今天那一頁'),...DN.map((d,i)=>F('wd'+i,'週'+d,'','幾點 在哪裡 做什麼'))]},
+ {id:'wr',t:'這一週 什麼真的有用',s:'週末花 10 分鐘 再決定下週改什麼',f:[F('wr0','哪一次做得最順 那天有什麼不同'),F('wr1','哪一步最容易中斷 那時候我在做什麼'),F('wr2','離目標近了多少 看得見的是什麼'),F('wr3','下週只改一件事')]},
+ DX('qr','每一季 回頭看','季末花 20 分鐘 寫下來再往下走',['第一季','第二季','第三季','第四季'],['最有用的動作','先停掉的','下一季要多做的']),
  {id:'c',t:'你的計畫 就是你的內容',s:'不知道要發什麼 就從這裡開始拍',f:[F('c0','開始前 為什麼選這個目標'),F('c1','進行中 今天做了哪一步'),F('c2','卡住時 哪裡沒做好 怎麼調'),F('c3','月底 這個月做出了什麼'),F('c4','第一支的第一句話','','2027 我想做到這件事 今天是第一天')]},
  {id:'s',t:'我跟自己說好了',s:'寫給哪天醒來 又想說明天再開始的自己',f:[F('s0','我知道你今天又想放著 因為'),F('s1','你那時候說過 你不想再'),F('s2','先不用想那麼多 現在只要去'),F('s3','做完之後 你會謝謝現在的自己 因為'),F('s4','簽名和日期')]}]]];
 
@@ -362,6 +373,7 @@ const RING=`<svg id="ringc" viewBox="0 0 220 220" role="img" aria-label="完成�
 function ring(n,suf='%',txt){const C=2*Math.PI*88,p=lerp(ringFrom,ringTo,out(seg(n,ringAt,1.1))),a=p/100*2*Math.PI-Math.PI/2,arc=$('#arc');if(!arc)return;arc.style.strokeDasharray=`${C*p/100} ${C}`;arc.style.opacity=p>.3?1:0;const t=$('#tip');t.style.opacity=p>.3?1:0;t.setAttribute('cx',110+88*Math.cos(a));t.setAttribute('cy',110+88*Math.sin(a));$('#pc').textContent=txt||Math.round(p)+suf}
 const gp=()=>{const g=S.goal;return g.to!=g.from?cl((g.now-g.from)/(g.to-g.from)):0};
 
+const DP=[[0,'今天最重要的三件事','拍 7 秒 訓練 陪孩子吃飯'],[1,'幾點 在哪裡做','送完孩子 8 點半 在早餐店'],[2,'五個地方 今天各一個小動作','走 15 分鐘 傳一則訊息給媽媽'],[3,'今天哪 7 秒 我拍下來了',''],[4,'晚上回頭看 什麼有用 明天改哪一件','']];
 const V=[
 ()=>{ // 今天
  const W=week(),T=iso(now_()),g=S.goal;if(!W.includes(day))day=T;
@@ -375,7 +387,9 @@ const V=[
   ${S.plan.w2?`<p class="sub" style="margin-top:16px">很忙的那天 最少做 ${esc(S.plan.w2)}</p>`:''}</section>
  <section class="card c5 ring m1">${H('這禮拜完成','Done')}${RING}<p class="sub" id="cnt"></p></section>
  <section class="card c7 goal"><div>${H('年底要做到','Goal')}<p class="big" style="margin-top:12px">${esc(g.t)}</p></div>${g.to?`<div><div class="row"><span>現在</span><span class="num" id="gn"></span></div><div class="bar"><i id="gb"></i></div><div class="row" style="margin-top:8px"><span class="sub">從 ${g.from.toLocaleString()}</span><span class="sub">到 ${g.to.toLocaleString()}</span></div></div>`:''}</section>
- <section class="card c5">${H('這天的紀錄','Notes')}<div id="notes"></div></section></div>`;
+ <section class="card c5">${H('這天的紀錄','Notes')}<div id="notes"></div></section>
+ <details class="card c12 pg" id="dayp"><summary><h3>${D_('今天這一頁')}</h3><span class="num" id="dpn"></span><span class="sub">早上 3 分鐘 晚上 2 分鐘 想寫再打開</span></summary><div class="bd">${DP.map(([k,t,p])=>`<div><label for="dp${k}">${t}</label><textarea id="dp${k}" rows="2" data-p="dp${k}_${T}" placeholder="${p?'例如 '+p:''}"></textarea></div>`).join('')}</div></details></div>`;
+ const dn=()=>{const n=DP.filter(([k])=>(S.plan[`dp${k}_${T}`]||'').trim()).length;$('#dpn').textContent=n+'／'+DP.length;$('#dpn').classList.toggle('on',n>0)};fields(dn);dn();$('#dayp').addEventListener('toggle',()=>$$('#dayp textarea').forEach(fit));
  $$('.ck').forEach(b=>b.onclick=()=>tog(b.dataset.r,b.dataset.c));$$('.task').forEach(b=>b.onclick=()=>tog(b.dataset.r,day));$$('#days button').forEach(b=>b.onclick=()=>{day=b.dataset.d;sync()});
  const go=()=>{const m=record($('#say').value);if(!m)return $('#say').focus();$('#say').value='';day=iso(now_());bump();const a=$('#ans');a.hidden=false;a.innerHTML=esc(m)+'<button>復原</button>';$('button',a).onclick=()=>{S=JSON.parse(undo_);save();bump();a.hidden=true;toast('已經復原')}};
  $('#rec').onclick=go;$('#say').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&!mob()){e.preventDefault();go()}};
@@ -388,19 +402,24 @@ const V=[
 ()=>{ // 進度
  const m=mon_(),sc=S.score[m]||(S.score[m]={}),Y=now_().getFullYear()<2027?2027:now_().getFullYear();
  const mon=Array.from({length:12},(_,i)=>{const n=new Date(Y,i+1,0).getDate(),p=`${Y}-${String(i+1).padStart(2,'0')}-`,T=iso(now_());let a=0,b=0;for(let d=1;d<=n;d++){const k=p+String(d).padStart(2,'0');if(k<=T){b+=S.tasks.length;a+=dayN(k)}}return b?a/b:0});
+ const md_=Array.from({length:new Date(+m.slice(0,4),+m.slice(5),0).getDate()},(_,i)=>m+'-'+String(i+1).padStart(2,'0'));
  $('#view').innerHTML=`<div class="view"><section class="card c12">${H('五個地方 給自己打分數','Five areas')}<p class="sub" style="margin-top:6px">一到十分 每個月回來打一次 這一季只選一個用力 其他先守住</p><div id="areas">${AN.map((n,i)=>`<div class="ar"><div class="o" data-i="${i}" style="background:${AC[i]}"><i style="background:${AC[i]}"></i><span class="num"></span></div><p>${n}</p><div class="stp"><button data-s="-1" data-i="${i}" aria-label="${n}減一分">−</button><button data-s="1" data-i="${i}" aria-label="${n}加一分">+</button></div></div>`).join('')}</div></section>
  <section class="card c12">${H('每個月的完成度','Month by month')}<div id="months">${mon.map((v,i)=>`<div class="mo ${v?'':'f'}"><div><i></i></div>${i+1}</div>`).join('')}</div></section>
+ <section class="card c12">${H('這個月 每一天','Habit tracker')}<p class="sub" style="margin-top:6px">有做到就亮 忘記點的 可以在這裡補</p><div id="hab">${S.tasks.length?S.tasks.map(t=>`<div class="hr"><p><b>${esc(t.t)}</b><span class="num" data-n="${t.id}"></span></p><div>${md_.map((k,i)=>`<button data-r="${t.id}" data-c="${k}" ${k>iso(now_())?'disabled':''} aria-label="${i+1} 日 ${esc(t.t)}">${i+1}</button>`).join('')}</div></div>`).join(''):'<p class="sub">先到計畫 寫下每天的小事</p>'}</div></section>
+ <section class="card c12">${H('一整年的成績單','Scorecard')}<p class="sub" style="margin-top:6px">上面打的分數 每個月會自己排進來</p><div id="sco"><span></span>${Array.from({length:12},(_,i)=>`<b>${i+1}</b>`).join('')}${AN.map((a,j)=>`<span>${a}</span>`+Array.from({length:12},(_,i)=>`<i data-m="${Y}-${String(i+1).padStart(2,'0')}" data-a="${j}"></i>`).join('')).join('')}</div></section>
  <section class="card c12">${H('月底回頭看','Review')}<label for="m0">${+m.slice(5)} 月最有用的一個動作</label><textarea id="m0" rows="2" data-p="mr0_${m}"></textarea><label for="m1">下個月只改一件事</label><textarea id="m1" rows="2" data-p="mr1_${m}"></textarea><div class="btns"><button class="btn g" id="ai">複製紀錄 給 AI 陪我復盤</button></div><p class="sub" style="margin-top:10px">貼到你平常用的 AI ChatGPT Gemini Claude 都可以 它會看你這 30 天做了什麼 幫你找出下一步</p></section></div>`;
+ const paint=()=>{$$('#hab button').forEach(b=>b.setAttribute('aria-pressed',done(b.dataset.c,b.dataset.r)));$$('#hab [data-n]').forEach(e=>e.textContent=md_.filter(k=>done(k,e.dataset.n)).length+' 天');$$('#sco i').forEach(e=>{const v=(S.score[e.dataset.m]||{})[e.dataset.a];e.textContent=v||'';e.className=v?v>7?'h':'y':''})};paint();
+ $$('#hab button').forEach(b=>b.onclick=()=>{const e=L(b.dataset.c),i=b.dataset.r;e.d=e.d.includes(i)?e.d.filter(x=>x!=i):e.d.concat(i);clean(b.dataset.c);save();paint()});
  fields();$('#ai').onclick=ai;const from=AN.map(()=>0),at=AN.map((_,i)=>openAt+.5+i*.1);
- $$('.stp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;from[i]=sc[i]||0;sc[i]=cl((sc[i]||0)+ +b.dataset.s,1,10);at[i]=clock()-.35;save();if(RM.matches)still()});
+ $$('.stp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;from[i]=sc[i]||0;sc[i]=cl((sc[i]||0)+ +b.dataset.s,1,10);at[i]=clock()-.35;save();paint();if(RM.matches)still()});
  return t=>{const M=mob(),n=clock();$$('.o').forEach((o,i)=>{const v=sc[i]||0,q=out(seg(n,at[i],.9)),e=lerp(from[i],v,q),d=64+e*13,s=$('span',o),b=$('i',o);
    if(M){b.style.transform=`scaleX(${e/10})`;o.style.transform=''}else{o.style.width=o.style.height=d+'px';o.style.transform=`scale(${from[i]?1:Math.max(0,back(seg(n,at[i],.9)))})`;s.style.fontSize=20+e*2.6+'px'}
    s.textContent=v?Math.round(e):'–'});
   $$('.mo i').forEach((e,i)=>{e.style.transform=`scaleY(${Math.max(.07,mon[i])*Math.max(0,back(seg(t,.7+i*.05,.7)))})`})}},
 ()=>{ // 計畫
  const cnt=s=>s.f.filter(f=>(S.plan[f.k]||'').trim()).length;
- $('#view').innerHTML=`<div class="view"><details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en" lang="en">${e}</span></h3>`+ss.map(s=>`<details class="card c12 pg" data-id="${s.id}"><summary><h3>${D_(s.t)}</h3><span class="num"></span><span class="sub">${s.s}</span></summary><div class="bd ${s.two?'two':''}">${s.f.map(f=>`<div><label for="${f.k}">${f.t}${f.h?`<small>${f.h}</small>`:''}</label><textarea id="${f.k}" data-p="${f.k}" rows="2" placeholder="${f.p?'例如 '+f.p:''}"></textarea></div>`).join('')}</div></details>`).join('')).join('')}
- <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">同一份 18 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 18 頁 PDF</a></div></section></div>`;
+ $('#view').innerHTML=`<div class="view"><details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en" lang="en">${e}</span></h3>`+ss.map(s=>`<details class="card c12 pg" data-id="${s.id}"><summary><h3>${D_(s.t)}</h3><span class="num"></span><span class="sub">${s.s}</span></summary><div class="bd ${s.g?'g'+s.g:s.two?'two':''}">${s.f.map(f=>`<div><label for="${f.k}">${f.t}${f.h?`<small>${f.h}</small>`:''}</label><textarea id="${f.k}" data-p="${f.k}" rows="2" placeholder="${f.p?'例如 '+f.p:''}"></textarea></div>`).join('')}</div></details>`).join('')).join('')}
+ <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">完整 24 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 24 頁 PDF</a></div></section></div>`;
  const up=()=>$$('.pg[data-id]').forEach(d=>{const s=PLAN.flatMap(p=>p[2]).find(x=>x.id==d.dataset.id),n=cnt(s),e=$('.num',d);e.textContent=n+'／'+s.f.length;e.classList.toggle('on',n>0)});fields(up);up();setB();
  $$('.pg').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('textarea',d).forEach(fit)}));return()=>{}},
 ()=>{ // 夢想板
