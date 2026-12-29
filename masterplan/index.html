@@ -181,8 +181,14 @@ nav button{padding:0 18px}
 body.wz nav,body.wz #title{display:none}
 body.wz header{margin-bottom:18px}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 4px 6px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;display:block}
-.pg .g3,.pg .g4{display:grid;gap:4px 14px;align-items:end;grid-template-columns:repeat(4,1fr)}.pg .g3{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.pg .g4{grid-template-columns:1fr 1fr}.pg .g3{grid-template-columns:1fr}}
-.rw{display:block;font-size:19px;color:var(--gold);margin-top:14px}
+.pg .g3,.pg .g4{display:grid;gap:4px 14px;align-items:end;grid-template-columns:repeat(4,1fr)}.pg .g3{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.pg .g4{grid-template-columns:1fr 1fr}}
+.rw{display:block;grid-column:1/-1;font-size:18px;color:var(--gold);margin-top:18px}.pg .fx{grid-column:1/-1}.pg .g2{display:grid;gap:0 14px;align-items:end;grid-template-columns:1fr 1fr}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:16px}.bk h3{font-size:20px}#wn{font-size:17px;color:var(--mut);white-space:nowrap}#wn b{font-size:30px;color:var(--gold)}
+.pg[data-id] summary h3{display:flex;align-items:center;gap:12px}.wb span{display:inline-block}.pg .g3>.rw+div+div+div{grid-column:auto}.pn{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:rgba(110,155,230,.22)}.pn.on{background:var(--gold);color:#06132C!important}.pg[data-id] summary .sub{padding-left:46px}
+.per{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:4px;border-radius:99px;background:rgba(110,155,230,.18)}.per b{font-size:17px}.per button{width:44px;height:44px;border-radius:50%;background:rgba(110,155,230,.25);font-size:24px;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal>b{text-align:center;font-size:14px;color:var(--mut);padding:6px 0}.cal button{position:relative;min-height:78px;border-radius:12px;background:rgba(110,155,230,.14);text-align:left;padding:7px 8px;display:flex;flex-direction:column;gap:3px;overflow:hidden}.cal button b{font-size:15px}.cal button small{font-size:12px;line-height:1.3;color:var(--ink);overflow:hidden}.cal button i{position:absolute;right:7px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--gold)}.cal .now{box-shadow:inset 0 0 0 2px var(--gold)}.cal [aria-pressed=true]{background:rgba(110,155,230,.5)}
+#dayp .ln{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin-top:8px}#dayp .ln label{margin:0}
+@media(max-width:700px){.cal{gap:3px}.cal button{min-height:58px;padding:5px;border-radius:9px}.cal button b{font-size:14px}.cal button small{font-size:10px}.cal button i{width:7px;height:7px;right:5px;top:8px}.pg[data-id] summary h3{font-size:17px}.pg .g3{grid-template-columns:1fr 1fr}.pg .g3>.rw+div+div+div{grid-column:1/-1}.bk h3{font-size:19px}}
 #hab{display:grid;gap:18px;margin-top:16px}.hr p{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.hr>div{display:grid;grid-template-columns:repeat(31,1fr);gap:4px}.hr button{aspect-ratio:1;min-width:0;border-radius:50%;background:rgba(110,155,230,.2);font-size:12px;font-weight:600;color:var(--ink);padding:0}.hr button:disabled{opacity:.42;cursor:default}.hr button[aria-pressed=true]{background:var(--gold);color:#06132C}
 #sco{display:grid;grid-template-columns:auto repeat(12,1fr);gap:5px;margin-top:16px;align-items:center;font-size:15px;font-weight:700}#sco span{padding-right:8px}#sco b{text-align:center;font-size:13px;color:var(--mut)}#sco i{font-style:normal;height:36px;border-radius:9px;background:rgba(110,155,230,.16);display:grid;place-items:center;min-width:0}#sco i.y{background:rgba(110,155,230,.45)}#sco i.h{background:var(--gold);color:#06132C}
 @media(max-width:700px){.hr>div{grid-template-columns:repeat(8,1fr);gap:7px}.hr button{font-size:14px}#sco{gap:3px;font-size:14px}#sco span{padding-right:3px}#sco i{height:30px;border-radius:6px;font-size:13px}}
@@ -336,31 +342,46 @@ function record(txt){
  if(r.now!=null)out.push('進度改成 '+r.now.toLocaleString());if(!out.length)out.push('寫進今天的紀錄了 沒有對到的事 可以自己點一下圓點');
  save();return '記好了 '+out.join('・')}
 
-/* ── 計畫本：內容跟 24 頁 PDF 一樣 ── */
-const F=(k,t,h='',p='')=>({k,t,h,p});
-const five=(id,t,q,qs,eg)=>({id,t,s:q,f:qs.map((x,i)=>F(id+i,x,'',i==qs.length-1?eg:'')).concat([['n','看得見的數字 現在是多少'],['e','年底要到多少'],['d','每天做'],['w','每週做'],['s','先停掉']].map(([k,t])=>F(id+k,t)))});
-const DX=(id,t,s,rows,cols,p='')=>({id,t,s,g:cols.length,f:rows.flatMap((r,i)=>cols.map((c,j)=>F(id+i+j,(j?'':'<b class="rw">'+r+'</b>')+c,'',i||j?'':p)))});
-const PLAN=[['看見整年','Master plan',[
- {id:'v',t:'照片裡的生活',s:'挑最大的那張 當成已經發生的一天',f:[F('v0','我正在','','我正在海邊回訊息 手機一收 就去接孩子放學'),F('v1','旁邊有誰 我不用再擔心什麼'),F('v2','哪一個小地方 今天就能先做到')]},
- {id:'e',t:'2027 年底的那一天',s:'當作已經發生了 用我現在開頭',f:[F('e0','12 月 31 日 我過得怎麼樣','在哪裡醒來 跟誰吃早餐 不用再擔心什麼','我現在在海邊的房子醒來 先去跑步 回來跟孩子吃早餐'),F('e1','2027 只留一個詞給自己'),F('e2','什麼事 我要留在 2026'),F('e3','2027 我的新標準'),F('e4','再忙也不退讓的三件事')]},
- {id:'o',t:'以前的我 現在的我',s:'不用罵自己 把常常發生的那一幕寫出來',f:[F('o0','以前的我 常常','','打開手機想發文 滑到睡著'),F('o1','現在的我 會先','','先拍 7 秒 再打開別人的'),F('o2','最想先換掉的是哪一個')]},
- {id:'h',t:'下次遇到 我先做這個',s:'舊習慣都有固定的時間和地方',f:[F('h0','通常在什麼時候 什麼地方','','晚上十點 躺在床上'),F('h1','以前我會','','一直滑'),F('h2','下次我先','','寫明天要拍的那一句')]},
- {id:'r',t:'一個平常的日子',s:'平常的一天過得喜歡 一整年才會喜歡',two:1,f:['起床','上午','中午','下午','傍晚','睡前'].map((x,i)=>F('r'+i,x)).concat(F('r6','我先守住哪一段時間'))},
- five('b0_','身體','我想帶著什麼樣的身體生活',['一年後 我想做得到什麼','什麼時候最有精神 什麼時候最累','每週哪幾天 幾點動 最少動多久也算'],'每週一三五早上去健身房 太忙就走 15 分鐘'),
- five('b1_','事業','我想做出什麼 讓誰需要我',['別人常常問我什麼','我想幫哪一種人 解決哪一件事','年底 我要拿得出什麼作品'],'每週二早上拍一支 年底有 48 支自己的作品'),
- five('b2_','學習','我要學會什麼 馬上用在哪裡',['現在最卡我的 是哪一個能力','今年先不學什麼','學到之後 當天要做出什麼'],'學剪輯 當天就剪一支 7 秒'),
- five('b3_','財務','這筆錢 能換回什麼選擇',['每個月多少 我就能多一個選擇','這筆錢可以從哪裡來','每個月哪一天 坐下來看一次數字'],'每月最後一天 寫下收入和支出'),
- five('b4_','關係與自己','我想跟誰 好好在一起',['今年最想多陪誰','什麼時候 我覺得自己很完整','每週留哪一段時間 不看手機'],'每週三晚飯後 陪孩子走一圈'),
- {id:'y',t:'全年路線',s:'第一季寫細 後面先寫方向',f:[F('y1','第一季 1 到 3 月','季末要拿得出什麼 每週做什麼'),F('y2','第二季 4 到 6 月'),F('y3','第三季 7 到 9 月'),F('y4','第四季 10 到 12 月'),F('y5','怎麼樣算做到','看哪一個數字或作品')]},
- DX('dx','從一年 拆到今天','拆到今天做得完 才算拆好',AN,['這一季','這個月','這一週','今天'],'這一季 12 支影片')]],
- ['每天去做','Action plan',[
- {id:'q',t:'這一季 只推一件事',s:'做不完沒關係 季末回來改',f:[F('q0','這一季結束 我要交出'),F('q1','第 1 個月完成什麼'),F('q2','第 2 個月完成什麼'),F('q3','第 3 個月完成什麼'),F('q4','為了它 我先不做什麼'),F('q5','最可能卡在哪 卡住先找誰')]},
- {id:'mo',t:'這個月 要做幾次',s:'次數自己能決定 先把次數做到 每個月回來改',f:[F('mo0','這個月主要做什麼 一共幾次'),F('mo1','做到哪一步 才算一次','','公開發布一支影片 才算一次'),...['第 1 週','第 2 週','第 3 週','第 4 週','第 5 週'].map((x,i)=>F('mw'+i,x,'預計幾次 實際幾次 留下什麼')),F('mo2','哪幾天一定很忙 最少做什麼')]},
- {id:'w',t:'這一週 排進生活裡',s:'有時間 有地方 才會真的發生',f:[F('w0','這週最重要的一件事'),F('w1','哪幾天 幾點 在哪裡做'),F('w2','真的很忙的那天 最少做什麼','會顯示在今天那一頁'),...DN.map((d,i)=>F('wd'+i,'週'+d,'','幾點 在哪裡 做什麼'))]},
- {id:'wr',t:'這一週 什麼真的有用',s:'週末花 10 分鐘 再決定下週改什麼',f:[F('wr0','哪一次做得最順 那天有什麼不同'),F('wr1','哪一步最容易中斷 那時候我在做什麼'),F('wr2','離目標近了多少 看得見的是什麼'),F('wr3','下週只改一件事')]},
- DX('qr','每一季 回頭看','季末花 20 分鐘 寫下來再往下走',['第一季','第二季','第三季','第四季'],['最有用的動作','先停掉的','下一季要多做的']),
- {id:'c',t:'你的計畫 就是你的內容',s:'不知道要發什麼 就從這裡開始拍',f:[F('c0','開始前 為什麼選這個目標'),F('c1','進行中 今天做了哪一步'),F('c2','卡住時 哪裡沒做好 怎麼調'),F('c3','月底 這個月做出了什麼'),F('c4','第一支的第一句話','','2027 我想做到這件事 今天是第一天')]},
- {id:'s',t:'我跟自己說好了',s:'寫給哪天醒來 又想說明天再開始的自己',f:[F('s0','我知道你今天又想放著 因為'),F('s1','你那時候說過 你不想再'),F('s2','先不用想那麼多 現在只要去'),F('s3','做完之後 你會謝謝現在的自己 因為'),F('s4','簽名和日期')]}]]];
+/* ── 計畫本：跟紙本一樣 24 頁，頁碼也一樣 ── */
+const F=(k,t,h='',p='',x=0)=>({k,t,h,p,x}),HD=h=>({h}),FX=(k,t,h='',p='')=>F(k,t,h,p,1);
+const GD=(pre,rows,cols,p='')=>rows.flatMap((r,i)=>[HD(r),...cols.map((c,j)=>F(pre+i+j,c,'',i||j?'':p))]);
+const Q4=['第一季','第二季','第三季','第四季'];
+const five=(n,id,t,q,qs,eg)=>({n,id,t,s:q,g:2,f:[...qs.map((x,i)=>FX(id+i,x,'',i==qs.length-1?eg:'')),HD('數字'),F(id+'n','現在是多少'),F(id+'e','年底要到多少'),HD('四季 各做到哪裡'),...Q4.map((x,i)=>F(id+'q'+i,x)),HD('習慣'),F(id+'d','每天做'),F(id+'w','每週做'),FX(id+'s','先停掉'),FX(id+'t','這週哪一天 在哪裡 先做哪一步')]});
+const SL=['起床後','上午','午餐前後','下午','晚餐後','睡前'];
+const PLAN=[['看見','想過的生活',[
+ {n:1,id:'k',t:'這本是我的',s:'先寫一句 年底想說出口的話',f:[F('k0','到了年底 我想說出口的一句話','','我真的做到了'),F('k1','這本是誰的'),F('k2','哪一天開始')]},
+ {n:2,id:'v',t:'我想過的生活',s:'放照片 挑最大的那張 當成已經發生的一天',go:[3,'打開夢想板 放照片'],f:[F('v0','我正在','','我正在海邊回訊息 手機一收 就去接孩子放學'),F('v1','旁邊有誰 我不用再擔心什麼'),F('v2','哪一個小地方 今天就能先做到')]},
+ {n:3,id:'e',t:'2027 年 12 月 31 日 我過得怎麼樣',s:'當作已經發生了 用我現在開頭',f:[F('e0','那一天 我過得怎麼樣','在哪裡醒來 跟誰吃早餐 不用再擔心什麼','我現在在海邊的房子醒來 先去跑步 回來跟孩子吃早餐'),F('e1','2027 只留一個詞給自己'),F('e2','什麼事 我要留在 2026'),F('e3','2027 我的新標準'),F('e4','再忙也不退讓的事'),F('e5','今天先做哪一個動作 就算往那一天走了一步')]},
+ {n:4,id:'o',t:'我受夠了什麼 我想怎麼改',s:'不用罵自己 把常常發生的那一幕寫出來',g:2,f:[F('o0','以前的我 常常','','打開手機想發文 滑到睡著'),F('o1','2027 的我 會先','','先拍 7 秒 再打開別人的'),...[1,2,3,4].flatMap(i=>[HD('第 '+i+' 件'),F('oa'+i,'最近讓我後悔的'),F('ob'+i,'我希望當時怎麼做')]),FX('o2','最想先換掉的是哪一個')]},
+ {n:5,id:'h',t:'下次遇到同樣的情況 我會怎麼做',s:'舊習慣都有固定的時間和地方',g:2,f:[[0,1,2],[3,4,5],[6,7,8]].flatMap((x,i)=>[HD('第 '+(i+1)+' 組'),FX('h'+x[0],'通常在什麼時候 什麼地方','',i?'':'晚上十點 躺在床上'),F('h'+x[1],'以前我會','',i?'':'一直滑'),F('h'+x[2],'下次我先','',i?'':'寫明天要拍的那一句')]).concat(FX('h9','這週先試第幾組 什麼時候提醒自己'))},
+ {n:6,id:'r',t:'一個再普通不過的星期二',s:'平常的一天過得喜歡 一整年才會喜歡',g:2,f:[...SL.flatMap((x,i)=>[HD(x),F('r'+i,'理想的一天'),F('ra'+i,'下週二 實際怎麼排')]),FX('r6','我先守住哪一段時間'),FX('r7','萬一被打斷 改在什麼時候 最少做多少')]}]],
+ ['寫下','寫到年底',[
+ five(7,'b0_','身體','我希望身體能帶我去哪裡',['年底 我想做得到什麼 為什麼重要','什麼時候最有精神 什麼時候最累','每週哪幾天 幾點動 最少動多久也算'],'每週一三五早上去健身房 太忙就走 15 分鐘'),
+ five(8,'b1_','事業','我想做出什麼樣的作品',['別人常常問我什麼','我想幫哪一種人 解決哪一件事','年底 我要拿得出什麼作品 為什麼重要'],'每週二早上拍一支 年底有 48 支自己的作品'),
+ five(9,'b2_','學習','我要學會什麼 馬上用在哪裡',['現在最卡我的 是哪一個能力','今年先不學什麼','學到之後 當天要做出什麼'],'學剪輯 當天就剪一支 7 秒'),
+ five(10,'b3_','財務','這筆錢 會讓我多一個什麼選擇',['每個月多少 我就能多一個選擇','這筆錢可以從哪裡來','每個月哪一天 坐下來看一次數字'],'每月最後一天 寫下收入和支出'),
+ five(11,'b4_','關係與自己','我想怎麼跟重要的人相處',['今年最想多陪誰','什麼時候 我覺得自己很完整','每週留哪一段時間 不看手機'],'每週三晚飯後 陪孩子走一圈'),
+ {n:12,id:'pk',t:'五個面向 這一季先選一個',s:'每格寫一件事就好',g:3,f:[...GD('pk',AN,['現在的狀況','年底的具體結果','每週做什麼 幾次'],'常常熬夜'),FX('pka','這一季 我先選哪一個'),FX('pkb','為什麼先選它 它變好 哪些事會跟著變容易'),FX('pkc','再忙也要留住的一個習慣')]},
+ {n:13,id:'y',t:'到了年底 怎麼知道自己做到了',s:'第一季寫細 後面先寫方向',g:3,f:[FX('y0','從哪裡 到哪裡 哪一天前完成','','從 0 支 到 48 支 12 月 31 日前'),FX('y5','用什麼確認做到了','看哪一個數字或作品'),...Q4.flatMap((x,i)=>[HD(x+' '+(i*3+1)+' 到 '+(i*3+3)+' 月'),F('y'+(i+1),'季末看得見的成果'),F('ya'+(i+1),'每週的動作'),F('yb'+(i+1),'實際結果和調整')]),FX('y6','年底回頭看 哪個反覆做的動作最有用')]},
+ {n:14,id:'dx',t:'從一年 拆到今天',s:'拆到今天做得完 才算拆好',g:4,f:[...AN.flatMap((a,i)=>[HD(a),FX('dy_'+i,'年底','',i?'':'48 支影片'),...['這一季','這個月','這一週','今天'].map((c,j)=>F('dx'+i+j,c))]),FX('dxa','今天這五件 我先做哪一件'),FX('dxb','哪一格寫不出來 要先問誰 先查什麼')]}]],
+ ['去做','每天一小步',[
+ {n:15,id:'q',per:'q',t:'這一季 集中做一件事',s:'做不完沒關係 季末回來改',g:3,f:[FX('q0','這一季我要交出什麼 怎樣算完成'),...[1,2,3].flatMap(i=>[HD('第 '+i+' 個月'),F('q'+i,'要完成什麼'),F('qa'+i,'做幾次 花多久'),F('qb'+i,'去哪裡看結果')]),FX('q6','每週固定哪幾天 幾點開始'),FX('q4','為了它 我先不做什麼'),FX('q5','最可能卡在哪 發生了換什麼做法'),FX('q7','季末 繼續 調整 還是換目標')]},
+ {n:16,id:'mo',per:'m',t:'這個月 要做多少次',s:'次數自己能決定 先把次數做到',g:3,f:[FX('mo0','這個月主要做什麼 一共幾次'),FX('mo1','做到哪一步 才算一次','','公開發布一支影片 才算一次'),...[1,2,3,4,5].flatMap(i=>[HD('第 '+i+' 週'),F('ma'+i,'預計'),F('mb'+i,'實際'),F('mw'+i,'留下的成果')]),FX('mo3','做了這些次 結果有什麼變化'),FX('mr1','下個月只改一件事')]},
+ {n:17,id:'ca',per:'m',cal:1,t:'這個月的月曆',s:'點日期就能寫 有打勾的日子會亮黃點',f:[F('ca0','這個月最重要的一件事'),F('mo2','哪幾天一定很忙 那幾天最少做什麼'),F('ca1','這個月 哪一天要拍下來')]},
+ {n:18,id:'w',per:'w',t:'把這週的行動 排進生活',s:'有時間 有地方 才會真的發生',g:2,f:[FX('w0','這週最重要的一件事 做幾次'),...DN.flatMap((d,i)=>[HD('週'+d),F('wt'+i,'幾點 在哪裡'),F('wd'+i,'做什麼')]),FX('w2','今天真的很忙 最少做什麼','會顯示在今天那一頁'),FX('w1','這週哪一段 順手拍成 7 秒')]},
+ {n:19,id:'td',t:'今天這一頁',s:'每天一張 自動換新的',go:[0,'打開今天這一頁','#dayp']},
+ {n:20,id:'hb',t:'31 天 有做到就亮',s:'每天說一句 會自己亮起來',go:[1,'打開習慣表','#hab']},
+ {n:21,id:'wr',per:'w',t:'這週 什麼真的有用',s:'週末花 10 分鐘 再決定下週改什麼',g:2,f:[F('wr4','預計做幾次'),F('wr5','實際做幾次'),FX('wr0','哪一次做得最順 那天有什麼不同'),FX('wr1','哪一步最容易中斷 那時候我在做什麼'),FX('wr2','離目標近了多少 看得見的證據是什麼'),FX('wr3','下週只改一件事'),FX('wr6','哪一天 幾點 試這個做法')]},
+ {n:22,id:'qr',t:'一整年的成績單',s:'每個月的分數會自己排進來 這裡寫每一季回頭看',go:[1,'打開成績單','#sco'],g:3,f:[...GD('qr',Q4,['最有用的動作','先停掉的','下一季要多做的']),FX('qrz','一整年看下來 哪一個進步最多 我做對了什麼')]},
+ {n:23,id:'c',t:'你的計畫 就是你的內容',s:'不知道要發什麼 就從這裡開始拍',f:[F('c0','開始前 為什麼選這個目標'),F('c1','進行中 今天做了哪一步'),F('c2','卡住時 哪裡沒做好 怎麼調'),F('c3','月底 這個月做出了什麼'),F('c5','做到了 跟第一天有什麼不一樣'),F('c6','今天就能拍的 7 秒 在哪裡 做什麼'),F('c4','第一支的第一句話','','2027 我想做到這件事 今天是第一天'),F('c7','哪一天發出第一支 之後每週幾支')]},
+ {n:24,id:'s',t:'我跟自己說好了',s:'寫給哪天醒來 又想說明天再開始的自己',f:[F('s0','我知道你今天又想放著 因為'),F('s1','你那時候說過 你不想再'),F('s5','接下來這一年 我要把時間留給'),F('s2','先不用想那麼多 現在只要去'),F('s3','做完之後 你會謝謝現在的自己 因為'),F('s4','簽名和日期')]}]]];
+const PAGES=PLAN.flatMap(p=>p[2]),OFF={};
+const pd=(p,o=0)=>{const T=now_(),b=T.getFullYear()<2027?new Date(2027,0,1,12):T;if(p=='w'){const m=add(add(T,-wd(T)),7*o),z=add(m,6);return [iso(m),`${m.getMonth()+1} 月 ${m.getDate()} 日 到 ${z.getMonth()+1} 月 ${z.getDate()} 日`,m]}
+ if(p=='m'){const d=new Date(b.getFullYear(),b.getMonth()+o,1,12);return [iso(d).slice(0,7),`${d.getFullYear()} 年 ${d.getMonth()+1} 月`,d]}
+ const d=new Date(b.getFullYear(),(Math.floor(b.getMonth()/3)+o)*3,1,12),n=d.getMonth()/3;return [d.getFullYear()+'Q'+(n+1),`${d.getFullYear()} ${Q4[n]}`,d]};
+const fk=(s,k)=>s.per?k+'_'+pd(s.per,OFF[s.id])[0]:k;
+/* 舊版寫過的這週、這季，搬到現在這一份 */
+[['w0','w'],['w1','w'],['w2','w'],['q0','q'],['q1','q'],['q2','q'],['q3','q'],['q4','q'],['q5','q']].forEach(([k,p])=>{const v=S.plan[k];if(v){const n=k+'_'+pd(p)[0];S.plan[n]=S.plan[n]||v;delete S.plan[k]}});
 
 /* ── 畫面 ── */
 let day=iso(now_()),tab=0,openAt=0,ringFrom=0,ringTo=0,ringAt=0,lineAt=0,cards=[],draws=[],top_=-1,wiz=!S.setup,ws=0;
@@ -373,7 +394,7 @@ const RING=`<svg id="ringc" viewBox="0 0 220 220" role="img" aria-label="完成�
 function ring(n,suf='%',txt){const C=2*Math.PI*88,p=lerp(ringFrom,ringTo,out(seg(n,ringAt,1.1))),a=p/100*2*Math.PI-Math.PI/2,arc=$('#arc');if(!arc)return;arc.style.strokeDasharray=`${C*p/100} ${C}`;arc.style.opacity=p>.3?1:0;const t=$('#tip');t.style.opacity=p>.3?1:0;t.setAttribute('cx',110+88*Math.cos(a));t.setAttribute('cy',110+88*Math.sin(a));$('#pc').textContent=txt||Math.round(p)+suf}
 const gp=()=>{const g=S.goal;return g.to!=g.from?cl((g.now-g.from)/(g.to-g.from)):0};
 
-const DP=[[0,'今天最重要的三件事','拍 7 秒 訓練 陪孩子吃飯'],[1,'幾點 在哪裡做','送完孩子 8 點半 在早餐店'],[2,'五個地方 今天各一個小動作','走 15 分鐘 傳一則訊息給媽媽'],[3,'今天哪 7 秒 我拍下來了',''],[4,'晚上回頭看 什麼有用 明天改哪一件','']];
+const DP=[[5,'今天最想守住的感覺','不趕'],[0,'今天最重要的三件事','拍 7 秒 訓練 陪孩子吃飯'],['h','五個地方 各一個小動作'],...AN.map((a,i)=>['a'+i,a,i?'':'走 15 分鐘',1]),['h','幾點 做什麼'],...[6,8,10,12,14,16,18,20,22].map(h=>['t'+h,h+' 點',h==8?'送孩子上學':'',1]),[6,'今天真的很忙 最少做到哪裡',''],[3,'今天哪 7 秒 我拍下來了',''],[4,'晚上回頭看 什麼有用 明天改哪一件','']],DK=DP.filter(d=>d[0]!='h');
 const V=[
 ()=>{ // 今天
  const W=week(),T=iso(now_()),g=S.goal;if(!W.includes(day))day=T;
@@ -384,12 +405,12 @@ const V=[
  <section class="card c7 m2">${H('這禮拜的小事','This week')}
   <div class="wk"><span></span>${DN.map((d,i)=>`<span class="d ${W[i]==T?'now':''}">${d}</span>`).join('')}${S.tasks.map(t=>`<span class="t">${esc(t.t)}</span>`+W.map((k,c)=>`<button class="ck ${k==T?'now':''}" data-r="${t.id}" data-c="${k}" aria-label="星期${DN[c]} ${esc(t.t)}"><i></i></button>`).join('')).join('')}</div>
   <div id="pick"><div id="days">${W.map((k,i)=>`<button data-d="${k}" aria-label="星期${DN[i]}">${DN[i]}<i></i></button>`).join('')}</div>${S.tasks.map(t=>`<button class="task" data-r="${t.id}"><i></i>${esc(t.t)}</button>`).join('')}</div>
-  ${S.plan.w2?`<p class="sub" style="margin-top:16px">很忙的那天 最少做 ${esc(S.plan.w2)}</p>`:''}</section>
+  ${S.plan['w2_'+W[0]]?`<p class="sub" style="margin-top:16px">很忙的那天 最少做 ${esc(S.plan['w2_'+W[0]])}</p>`:''}</section>
  <section class="card c5 ring m1">${H('這禮拜完成','Done')}${RING}<p class="sub" id="cnt"></p></section>
  <section class="card c7 goal"><div>${H('年底要做到','Goal')}<p class="big" style="margin-top:12px">${esc(g.t)}</p></div>${g.to?`<div><div class="row"><span>現在</span><span class="num" id="gn"></span></div><div class="bar"><i id="gb"></i></div><div class="row" style="margin-top:8px"><span class="sub">從 ${g.from.toLocaleString()}</span><span class="sub">到 ${g.to.toLocaleString()}</span></div></div>`:''}</section>
  <section class="card c5">${H('這天的紀錄','Notes')}<div id="notes"></div></section>
- <details class="card c12 pg" id="dayp"><summary><h3>${D_('今天這一頁')}</h3><span class="num" id="dpn"></span><span class="sub">早上 3 分鐘 晚上 2 分鐘 想寫再打開</span></summary><div class="bd">${DP.map(([k,t,p])=>`<div><label for="dp${k}">${t}</label><textarea id="dp${k}" rows="2" data-p="dp${k}_${T}" placeholder="${p?'例如 '+p:''}"></textarea></div>`).join('')}</div></details></div>`;
- const dn=()=>{const n=DP.filter(([k])=>(S.plan[`dp${k}_${T}`]||'').trim()).length;$('#dpn').textContent=n+'／'+DP.length;$('#dpn').classList.toggle('on',n>0)};fields(dn);dn();$('#dayp').addEventListener('toggle',()=>$$('#dayp textarea').forEach(fit));
+ <details class="card c12 pg" id="dayp"><summary><h3>${D_('今天這一頁')}</h3><span class="num" id="dpn"></span><span class="sub">早上 3 分鐘 晚上 2 分鐘 想寫再打開</span></summary><div class="bd">${DP.map(([k,t,p,l])=>k=='h'?`<b class="rw">${t}</b>`:`<div class="${l?'ln':''}"><label for="dp${k}">${t}</label><textarea id="dp${k}" rows="${l?1:2}" data-p="dp${k}_${T}" placeholder="${p?'例如 '+p:''}"></textarea></div>`).join('')}</div></details></div>`;
+ const dn=()=>{const n=DK.filter(([k])=>(S.plan[`dp${k}_${T}`]||'').trim()).length;$('#dpn').textContent=n+'／'+DK.length;$('#dpn').classList.toggle('on',n>0)};fields(dn);dn();$('#dayp').addEventListener('toggle',()=>$$('#dayp textarea').forEach(fit));
  $$('.ck').forEach(b=>b.onclick=()=>tog(b.dataset.r,b.dataset.c));$$('.task').forEach(b=>b.onclick=()=>tog(b.dataset.r,day));$$('#days button').forEach(b=>b.onclick=()=>{day=b.dataset.d;sync()});
  const go=()=>{const m=record($('#say').value);if(!m)return $('#say').focus();$('#say').value='';day=iso(now_());bump();const a=$('#ans');a.hidden=false;a.innerHTML=esc(m)+'<button>復原</button>';$('button',a).onclick=()=>{S=JSON.parse(undo_);save();bump();a.hidden=true;toast('已經復原')}};
  $('#rec').onclick=go;$('#say').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&!mob()){e.preventDefault();go()}};
@@ -417,11 +438,28 @@ const V=[
    s.textContent=v?Math.round(e):'–'});
   $$('.mo i').forEach((e,i)=>{e.style.transform=`scaleY(${Math.max(.07,mon[i])*Math.max(0,back(seg(t,.7+i*.05,.7)))})`})}},
 ()=>{ // 計畫
- const cnt=s=>s.f.filter(f=>(S.plan[f.k]||'').trim()).length;
- $('#view').innerHTML=`<div class="view"><details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en" lang="en">${e}</span></h3>`+ss.map(s=>`<details class="card c12 pg" data-id="${s.id}"><summary><h3>${D_(s.t)}</h3><span class="num"></span><span class="sub">${s.s}</span></summary><div class="bd ${s.g?'g'+s.g:s.two?'two':''}">${s.f.map(f=>`<div><label for="${f.k}">${f.t}${f.h?`<small>${f.h}</small>`:''}</label><textarea id="${f.k}" data-p="${f.k}" rows="2" placeholder="${f.p?'例如 '+f.p:''}"></textarea></div>`).join('')}</div></details>`).join('')).join('')}
- <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">完整 24 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 24 頁 PDF</a></div></section></div>`;
- const up=()=>$$('.pg[data-id]').forEach(d=>{const s=PLAN.flatMap(p=>p[2]).find(x=>x.id==d.dataset.id),n=cnt(s),e=$('.num',d);e.textContent=n+'／'+s.f.length;e.classList.toggle('on',n>0)});fields(up);up();setB();
- $$('.pg').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('textarea',d).forEach(fit)}));return()=>{}},
+ const T=iso(now_()),val=k=>(S.plan[k]||'').trim(),any=x=>Object.keys(S.plan).some(k=>k.startsWith(x)&&val(k));
+ const wrote=p=>p.id=='td'?any('dp'):p.id=='hb'?Object.values(S.log).some(e=>e.d.length):p.id=='v'&&PH.length||p.id=='qr'&&Object.values(S.score).some(x=>Object.keys(x).length)||p.cal&&any('cal_')||(p.f||[]).some(f=>f.k&&(p.per?any(f.k+'_'):val(f.k)));
+ const WB=(t,d)=>{const a=t.split(/ (?!月|日|年|天)(?<!\d )/);return a.map((x,i)=>`<span>${x}${d&&i==a.length-1?'<i class="p"></i>':''}</span>`).join(' ')};
+ const head=p=>`<em class="pn num">${p.n}</em>`;
+ $('#view').innerHTML=`<div class="view"><section class="card c12 bk"><div><h3>跟紙本一樣 24 頁<i class="p"></i></h3><p class="sub">想到哪一頁 就寫哪一頁</p></div><p class="num" id="wn"></p></section>
+ <details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en">${e}</span></h3>`+ss.map(p=>`<details class="card c12 pg" data-id="${p.id}"><summary><h3>${head(p)}<span class="wb">${WB(p.t,1)}</span></h3><span class="num"></span><span class="sub wb">${WB(p.s)}</span></summary><div class="bd"></div></details>`).join('')).join('')}
+ <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">同樣 24 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 24 頁 PDF</a></div></section></div>`;
+ const el=p=>$(`.pg[data-id="${p.id}"]`),up=p=>{const e=$('summary>.num',el(p)),fs=(p.f||[]).filter(f=>f.k),n=fs.filter(f=>val(fk(p,f.k))).length;e.textContent=fs.length?n+'／'+fs.length:'自動';const w=wrote(p);e.classList.toggle('on',!!w);$('.pn',el(p)).classList.toggle('on',!!w);$('#wn').innerHTML=`寫了 <b>${PAGES.filter(wrote).length}</b>／24 頁`};
+ let cd=T;
+ const body=p=>{const B=$('.bd',el(p)),P=p.per&&pd(p.per,OFF[p.id]);let h='';
+  if(p.per)h+=`<div class="per"><button data-o="-1" aria-label="上一個">‹</button><b>${P[1]}</b><button data-o="1" aria-label="下一個">›</button></div>`;
+  if(p.go)h+=`<div class="btns" style="margin-top:0"><button class="btn" data-go>${p.go[1]}</button></div>`;
+  if(p.cal){const d=P[2],n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),f=wd(d);if(cd.slice(0,7)!=P[0])cd=P[0]+'-01';
+   h+=`<div class="cal">${DN.map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,i)=>{const k=P[0]+'-'+String(i+1).padStart(2,'0');return `<button data-d="${k}" class="${k==T?'now':''}" aria-pressed="${k==cd}" aria-label="${md(k)}"><b class="num">${i+1}</b>${dayN(k)?'<i></i>':''}<small>${esc(val('cal_'+k).slice(0,12))}</small></button>`}).join('')}</div><label for="cal_">${md(cd)} 要做什麼</label><textarea id="cal_" rows="2" data-p="cal_${cd}" placeholder="例如 早上 9 點 拍第一支"></textarea>`}
+  h+=`<div class="${p.g?'g'+p.g:''}">${(p.f||[]).map(f=>f.h&&!f.k?`<b class="rw">${f.h}</b>`:`<div class="${f.x?'fx':''}"><label for="${f.k}">${f.t}${f.h?`<small>${f.h}</small>`:''}</label><textarea id="${f.k}" data-p="${fk(p,f.k)}" rows="${f.x||!p.g?2:1}" placeholder="${f.p?'例如 '+f.p:''}"></textarea></div>`).join('')}</div>`;
+  if(p.n<24)h+=`<div class="btns"><button class="btn g" data-nx>寫好了 下一頁 ›</button></div>`;
+  B.innerHTML=h;fields(()=>{up(p);if(p.cal){const x=$(`[data-d="${cd}"] small`,B);if(x)x.textContent=val('cal_'+cd).slice(0,12)}},B);
+  $$('[data-o]',B).forEach(b=>b.onclick=()=>{OFF[p.id]=(OFF[p.id]||0)+ +b.dataset.o;body(p);up(p)});
+  $$('[data-d]',B).forEach(b=>b.onclick=()=>{cd=b.dataset.d;body(p);$('#cal_').focus({preventScroll:true})});
+  if(p.go)$('[data-go]',B).onclick=()=>{open(p.go[0]);const e=p.go[2]&&$(p.go[2]);if(e){if(e.tagName=='DETAILS')e.open=true;openAt=clock()-3;scrollTo(0,(e.closest('.card')||e).getBoundingClientRect().top+scrollY-20)}};
+  const nx=$('[data-nx]',B);if(nx)nx.onclick=()=>{const q=PAGES[p.n];el(p).open=false;el(q).open=true;requestAnimationFrame(()=>scrollTo({top:el(q).getBoundingClientRect().top+scrollY-16,behavior:'instant'}))}};
+ PAGES.forEach(p=>{up(p);el(p).addEventListener('toggle',()=>{if(el(p).open)body(p)})});setB();return()=>{}},
 ()=>{ // 夢想板
  $('#view').innerHTML=`<div class="view"><div class="c12">${PH.length?`<section id="board">${PH.map((p,i)=>`<button aria-label="照片 ${i+1} 拿到最上面"><img alt="" src="${p.s}"></button>`).join('')}</section>`:`<div class="empty"><p>去想去的地方 住想住的家<br>陪想陪的人</p><p class="sub">照片只留在你的手機 不會上傳</p><button class="btn" data-add>放上我的照片</button></div>`}
  ${S.line?`<p id="line_">${esc(S.line)}<i class="p"></i></p>`:''}</div>
@@ -450,7 +488,7 @@ const V=[
 ];
 let gF=0,gT=0,gA=0;
 const fit=e=>{e.style.height='auto';if(e.scrollHeight)e.style.height=e.scrollHeight+2+'px'};
-function fields(cb){$$('[data-p]').forEach(e=>{e.value=S.plan[e.dataset.p]||'';fit(e);e.oninput=()=>{S.plan[e.dataset.p]=e.value;fit(e);save();cb&&cb()}})}
+function fields(cb,root=document){$$('[data-p]',root).forEach(e=>{e.value=S.plan[e.dataset.p]||'';fit(e);e.oninput=()=>{S.plan[e.dataset.p]=e.value;fit(e);save();cb&&cb()}})}
 const num=v=>{const m=String(v).replace(/,/g,'').match(/^\s*(-?\d+(?:\.\d+)?)\s*(萬)?/);return m?Math.round(m[1]*(m[2]?1e4:1)*100)/100:0};
 const setF=()=>`<label for="g_t">2027 年底 我要做到</label><textarea id="g_t" rows="2" placeholder="例如 1000 位支持我的陌生人">${esc(S.goal.t)}</textarea><div class="nums"><div><label for="g_n">現在的數字</label><input id="g_n" inputmode="decimal" value="${S.goal.to?S.goal.now:''}" placeholder="例如 324"></div><div><label for="g_o">年底的數字</label><input id="g_o" inputmode="decimal" value="${S.goal.to||''}" placeholder="例如 1000"></div></div><p class="sub" style="margin-top:8px">沒有數字也可以 先空著</p>`+setT();
 const setT=()=>`<label>每天的小事<small>最多五件 小到很忙的那天也做得到</small></label>${[0,1,2,3,4].map(i=>`<input class="tk" data-i="${i}" aria-label="第 ${i+1} 件小事" maxlength="16" style="margin-bottom:8px" value="${esc(S.tasks[i]?.t||'')}" placeholder="${['例如 拍一支 4 到 7 秒','例如 訓練 30 分鐘','例如 陪家人吃晚餐','',''][i]}" ${i>2&&wiz?'hidden':''}>`).join('')}`;
