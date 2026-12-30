@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 Master Plan｜生活製片廠</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#030917">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#F3EEE2">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="2027 計畫"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="2027 計畫"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:block}
 :root{--bg:#030917;--card:rgba(24,52,104,.40);--line:rgba(150,190,255,.26);--ink:#F5F2EA;--mut:#B4C6E6;--gold:#F4CF45;--red:#F03A2E;--dim:rgba(140,175,235,.24)}
@@ -192,14 +192,56 @@ body.wz header{margin-bottom:18px}
 #hab{display:grid;gap:18px;margin-top:16px}.hr p{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.hr>div{display:grid;grid-template-columns:repeat(31,1fr);gap:4px}.hr button{aspect-ratio:1;min-width:0;border-radius:50%;background:rgba(110,155,230,.2);font-size:12px;font-weight:600;color:var(--ink);padding:0}.hr button:disabled{opacity:.42;cursor:default}.hr button[aria-pressed=true]{background:var(--gold);color:#06132C}
 #sco{display:grid;grid-template-columns:auto repeat(12,1fr);gap:5px;margin-top:16px;align-items:center;font-size:15px;font-weight:700}#sco span{padding-right:8px}#sco b{text-align:center;font-size:13px;color:var(--mut)}#sco i{font-style:normal;height:36px;border-radius:9px;background:rgba(110,155,230,.16);display:grid;place-items:center;min-width:0}#sco i.y{background:rgba(110,155,230,.45)}#sco i.h{background:var(--gold);color:#06132C}
 @media(max-width:700px){.hr>div{grid-template-columns:repeat(8,1fr);gap:7px}.hr button{font-size:14px}#sco{gap:3px;font-size:14px}#sco span{padding-right:3px}#sco i{height:30px;border-radius:6px;font-size:13px}}
+
+/* ── 現代設計 2026/12/30 ── */
+:root{--bg:#F3EEE2;--card:#fff;--line:#0A1A44;--ink:#0A1A44;--mut:#4A5470;--gold:#F8C92E;--red:#E24A22;--dim:#E7E0CF;--blue:#1F49C6;--sky:#A9C4F5}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline-color:var(--blue)}
+.p{background:var(--red);box-shadow:none}
+#intro{background:none}.w,.dg{text-shadow:none}#dot{background:var(--gold);box-shadow:none}#glow{background:radial-gradient(circle,rgba(248,201,46,.45),rgba(248,201,46,0) 68%)}#ripple{border-color:var(--blue)}
+#intro>#stair{top:auto;bottom:0;width:100%;height:9%;will-change:opacity}#skip{color:var(--ink);bottom:auto!important;top:calc(12px + env(safe-area-inset-top))!important}
+nav{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);border-radius:0;padding:2px;gap:0}nav button{border-radius:0;color:var(--ink)}nav button[aria-selected=true]{background:var(--ink);color:#fff}
+#replay{border:2px solid var(--ink);border-radius:0;background:#fff}
+#title{position:relative;font-weight:900}.art{display:block}
+@media(min-width:900px){#title{padding:34px 396px 30px 0;margin:18px 0 22px;min-height:112px}.art{position:absolute;right:0;top:12px;height:88px;width:528px;max-width:42%}#title .en{white-space:nowrap}}
+.card{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);border-radius:0}
+#arc,#line path[stroke]{filter:none}#arc{stroke:var(--blue)}#tip{fill:var(--gold);stroke:var(--ink);stroke-width:3px}
+.wk .d.now{color:var(--red)}.ck i{border-radius:50%}.ck[aria-pressed=true] i{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}.ck.now i{outline-color:var(--red)}
+.bar{border-radius:0;height:18px}.bar i{border-radius:0;background:var(--red)}
+.ar .o span{color:var(--ink)}.ar .o[data-i="1"] span,.ar .o[data-i="2"] span,.ar .o[data-i="4"] span{color:#fff}
+.mo i{border-radius:0;background:var(--blue)}.mo:nth-child(3n+2) i{background:var(--gold)}.mo:nth-child(3n) i{background:var(--red)}.mo.f i{background:var(--dim)!important}
+#board{border-radius:0}#board button{box-shadow:0 4px 14px rgba(10,26,68,.28)}.empty{border:0;border-radius:0 0 120px 0;background:var(--sky)}.empty .sub{color:var(--ink)}
+textarea,input{background:#F9F6EE;border:0;border-bottom:2px solid var(--ink);border-radius:0}textarea::placeholder,input::placeholder{color:#6B7286}
+.btn{border-radius:0;background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.g{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.say .btn{border-radius:0}
+#ans{color:var(--blue)}.stp button{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);border-radius:0}
+.pg summary .num.on{color:var(--ink);font-weight:700}.grp{display:flex;align-items:center;padding:12px 18px;margin-top:14px;background:var(--blue);color:#fff}.grp .en{color:inherit}.grp .p{background:var(--gold)}
+.grp.g1{background:var(--gold);color:var(--ink)}.grp.g1 .p{background:var(--red)}.grp.g2{background:var(--red)}
+.pn,.pn.on{border-radius:0;background:#E4ECFC;color:var(--ink)}.pn.on{background:var(--ink);color:#fff!important}.s1 .pn:not(.on){background:#FDF3CF}.s2 .pn:not(.on){background:#FCE6DE}
+.pg[open]{box-shadow:inset 0 0 0 2px var(--ink),inset 10px 0 0 var(--blue)}.pg.s1[open]{box-shadow:inset 0 0 0 2px var(--ink),inset 10px 0 0 var(--gold)}.pg.s2[open]{box-shadow:inset 0 0 0 2px var(--ink),inset 10px 0 0 var(--red)}
+.rw{color:var(--blue);font-weight:900}#wn b,#dayinfo b{color:var(--red)}
+.chips button{border-radius:0;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+dialog{background:#fff;color:var(--ink);border-radius:0;box-shadow:inset 0 0 0 2px var(--ink)}dialog::backdrop{background:rgba(10,26,68,.6)}
+#toast{background:var(--ink);color:#fff;border-radius:0}
+.per{border-radius:0;background:#F9F6EE}.per button{border-radius:0;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.cal button{border-radius:0;background:#F9F6EE}.cal .now{box-shadow:inset 0 0 0 2px var(--red)}.cal [aria-pressed=true]{background:var(--sky)}.cal button i{background:var(--gold);box-shadow:0 0 0 1.5px var(--ink)}
+.hr button{border-radius:0;background:#EFE9DA}.hr button[aria-pressed=true]{background:var(--gold);color:var(--ink)}.hr button:disabled{opacity:.55}
+#sco i{border-radius:0;background:#EFE9DA}#sco i.y{background:var(--sky)}#sco i.h{background:var(--gold)}
+#line_{font-weight:900}
+@media(max-width:899px){
+ #intro>#stair{height:21%}
+ nav{background:#fff;box-shadow:inset 0 0 0 2px var(--ink),0 6px 0 rgba(10,26,68,.14)}
+ #title .art{width:calc(100% + 32px);margin:0 -16px 20px;height:auto}.card{border-radius:0}
+ #days button{border-radius:0}#days button[aria-pressed=true]{background:var(--ink);color:#fff}#days i.on{background:var(--gold);box-shadow:0 0 0 1.5px var(--ink)}#days [aria-pressed=true] i.on{background:var(--gold);box-shadow:none}
+ .task{border-radius:0;background:#F9F6EE}.task i{border-color:var(--ink)}.task[aria-pressed=true]{background:#FDF3CF}.task[aria-pressed=true] i{background:var(--gold);border-color:var(--ink)}
+ .ar .o,.ar .o i{border-radius:0}.ar .o[data-i] span{color:var(--ink)}
+}
 </style>
 </head>
 <body>
-<div id="sky"></div><canvas id="stars" aria-hidden="true"></canvas>
+
 <div id="intro" aria-hidden="true"></div>
 <div id="app">
 <header>
- <div id="brand" role="img" ><b>2027</b><svg fill="none" stroke="#F5F2EA" stroke-width="22"></svg></div>
+ <div id="brand" role="img" ><b>2027</b><svg fill="none" stroke="#0A1A44" stroke-width="22"></svg></div>
  <nav role="tablist" aria-label="頁面"></nav>
  <button id="replay">安裝・備份</button>
 </header>
@@ -224,16 +266,16 @@ const mob=()=>innerWidth<900,RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ACT=['M91 109A40 40 0 1 1 11 109A40 40 0 1 1 91 109','M91 58V160','M195 69H165A40 40 0 0 0 165 149H195','M225 20V109A40 40 0 0 0 265 149H279','M205 69H279','M304 58V160','M420 109A40 40 0 1 1 340 109A40 40 0 1 1 420 109','M456 160V58','M456 109A40 40 0 0 1 536 109V160'];
 const PLA=['M11 58V216','M91 109A40 40 0 1 1 11 109A40 40 0 1 1 91 109','M127 8V160','M243 109A40 40 0 1 1 163 109A40 40 0 1 1 243 109','M243 58V160','M280 160V58','M280 109A40 40 0 0 1 360 109V160'];
 const MAS=['M11 160V58', 'M11 101A32 32 0 0 1 75 101V160', 'M75 101A32 32 0 0 1 139 101V160', 'M253 109A40 40 0 1 1 173 109A40 40 0 1 1 253 109', 'M253 58V160', 'M346 69H306A20 20 0 0 0 306 109H322A20 20 0 0 1 322 149H280', 'M378 20V109A40 40 0 0 0 418 149H432', 'M358 69H432', 'M453 109H533A40 40 0 1 0 493 149H527', 'M569 160V58', 'M569 109A40 40 0 0 1 609 69H623'];
-const g_=(a,x)=>`<g transform="translate(${x} 0)">${a.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g>`,cir=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="#F4CF45" stroke="none"/>`;
+const g_=(a,x)=>`<g transform="translate(${x} 0)">${a.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g>`,cir=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="#F8C92E" stroke="none"/>`;
 const MK={m:[g_(MAS,0)+g_(PLA,673)+cir(1078,146),1096],a:[g_(ACT,0)+g_(PLA,597)+cir(304,27)+cir(1002,146),1020]};
-const mark_=`${ACT.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}<g transform="translate(597 0)">${PLA.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><circle cx="304" cy="27" r="16" fill="#F03A2E" stroke="none"/>`;
+const mark_=`${ACT.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}<g transform="translate(597 0)">${PLA.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><circle cx="304" cy="27" r="16" fill="#E24A22" stroke="none"/>`;
 function brand(k){const e=$('#brand svg');e.setAttribute('viewBox',`0 0 ${MK[k][1]} 228`);e.innerHTML=MK[k][0];$('#brand').setAttribute('aria-label',k=='m'?'2027 Master Plan':'2027 Action Plan')}
 
 /* ── 開場 ── */
 const IN=$('#intro'),WORDS=['夢想','Health','一季','Freedom','一週','Today','家人','Dream'],GH=9;
 let words=[],dg,dot,glow,rip,mk,mkp,introAt=null,introDone=false;
 const END=6.7;
-IN.innerHTML='<div id="glow"></div><div id="ripple"></div>'+WORDS.map(w=>Array(GH).fill(`<span class="w">${w}</span>`).join('')).join('')+'<span class="dg">2</span><span class="dg">2</span><span class="dg">7</span><div id="dot"></div>'+['m','a'].map(k=>`<svg class="mk" viewBox="0 0 ${MK[k][1]} 228" fill="none" stroke="#F5F2EA" stroke-width="22" style="overflow:visible">${MK[k][0]}</svg>`).join('')+'<div id="zh"></div><button id="skip" tabindex="-1">略過</button>';
+IN.innerHTML='<svg id="stair" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 220H101V300H0Z" fill="#E24A22"/><path d="M100 160H201V300H100Z" fill="#A9C4F5"/><path d="M200 90H301V300H200Z" fill="#1F49C6"/><path d="M300 10H400V300H300Z" fill="#0A1A44"/></svg><div id="glow"></div><div id="ripple"></div>'+WORDS.map(w=>Array(GH).fill(`<span class="w">${w}</span>`).join('')).join('')+'<span class="dg">2</span><span class="dg">2</span><span class="dg">7</span><div id="dot"></div>'+['m','a'].map(k=>`<svg class="mk" viewBox="0 0 ${MK[k][1]} 228" fill="none" stroke="#0A1A44" stroke-width="22" style="overflow:visible">${MK[k][0]}</svg>`).join('')+'<div id="zh"></div><button id="skip" tabindex="-1">略過</button>';
 {const a=$$('.w',IN);words=WORDS.map((_,i)=>a.slice(i*GH,i*GH+GH));dg=$$('.dg',IN);dot=$('#dot');glow=$('#glow');rip=$('#ripple');mk=$$('.mk',IN).map(e=>({e,p:$$('path',e),c:$$('circle',e)}))}
 const put=(e,x,y,s,r,o)=>{e.style.opacity=o;e.style.visibility=o<=.003?'hidden':'visible';if(o>.003)e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}rad) scale(${s})`};
 function drawIntro(t){
@@ -269,33 +311,19 @@ function drawIntro(t){
   put(o.e,cx,my+(1-lo)*30-(k?0:(1-off)*16),1,0,t>t0-.05?lo*off:0);
   o.p.forEach((p,i)=>{const q=io(seg(t,t0+i*.04,.48));p.style.strokeDasharray='1 1';p.style.strokeDashoffset=1-q;p.style.opacity=q>0?1:0});
   o.c.forEach((c,i)=>{const q=seg(t,t0+.55+i*.12,.4);c.setAttribute('r',Math.max(0,q?16*back(q):0))})});
- const z=$('#zh'),k2=t>4.2;z.textContent=k2?'行動計畫 每天去做':'年度計畫 看見整年';z.style.fontSize=(m?W*.048:Math.min(W*.021,28))+'px';
+ const z=$('#zh'),k2=t>4.2;z.textContent=k2?'寫下來 行動起來':'年度計畫 看見整年';z.style.fontSize=(m?W*.048:Math.min(W*.021,28))+'px';
  put(z,cx,my+mw*.17+(m?18:22),1,0,lo*(k2?seg(t,4.7,.35):seg(t,3.2,.4)*(1-seg(t,4.0,.2))));
  $('#app').style.opacity=seg(t,5.7,.4);
- $('#skip').style.opacity=lo;
+ $('#skip').style.opacity=lo;$('#stair').style.opacity=lo;$$('#stair path').forEach((e,i)=>e.style.transform=`translateY(${(1-out(seg(t,2.4+i*.12,.9)))*300}px)`);
 }
 
-/* ── 星空：平常慢慢往前飄，文字被吸進去時加速 ── */
-const SC=$('#stars'),SX=SC.getContext('2d');let ss=7;const rn=()=>(ss=(ss*16807)%2147483647)/2147483647;
-const ST=Array.from({length:520},()=>[rn()*2-1,rn()*2-1,rn(),rn(),rn()]);let trav=0,skyT=null,FAR=null;
-function far(W,H,D){const c=document.createElement('canvas');c.width=W*D;c.height=H*D;const x=c.getContext('2d');x.scale(D,D);const N=Math.min(1500,W*H/620);
- for(let i=0;i<N;i++){let px=rn()*W,py=rn()*H;if(i%2){const u=rn()*1.4-.2,g=(rn()+rn()+rn()-1.5)*.30;px=u*W;py=H*(.80-.62*u)+g*H}
-  const b=rn();x.globalAlpha=.22+.62*b*b;x.fillStyle=b>.95?'#FFE6A3':rn()>.5?'#C6DAFF':'#fff';x.beginPath();x.arc(px,py,.35+b*b*.95,0,7);x.fill()}
- c.k=W+'x'+H;return c}
-function sky(n){
- const W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,1.5);if(SC.width!=(W*D|0)||SC.height!=(H*D|0)){SC.width=W*D|0;SC.height=H*D|0}
- const dt=skyT==null?0:cl(n-skyT,0,.1);skyT=n;let v=.010;
- if(!introDone&&introAt!=null){const t=n-introAt;v+=.62*Math.sin(cl((t-1.2)/1.7)*Math.PI)**2+.30*Math.sin(cl((t-5.5)/1.1)*Math.PI)**2}
- trav+=v*dt;SX.setTransform(D,0,0,D,0,0);SX.clearRect(0,0,W,H);if(!FAR||FAR.k!=W+'x'+H)FAR=far(W,H,D);SX.drawImage(FAR,0,0,W,H);const cx=W/2,cy=H*.46,F=Math.max(W,H)*.62;
- for(const [x,y,z0,b,c] of ST){let z=(z0-trav)%1;if(z<0)z+=1;z=z*.95+.05;const k=F/z*.55,px=cx+x*k,py=cy+y*k;if(px<-60||px>W+60||py<-60||py>H+60)continue;
-  const near=1-z,al=cl((1-z)*3)*(.35+.65*b)*(.78+.22*Math.sin(n*(1+b*2)+c*20)),r=.45+near*near*1.5*(.5+b);
-  SX.globalAlpha=al;SX.fillStyle=SX.strokeStyle=c>.93?'#FFE08A':c>.55?'#BFD6FF':'#fff';
-  const z2=Math.min(1,z+v*.05);if(v>.05){const k2=F/z2*.55;SX.lineWidth=r*1.3;SX.beginPath();SX.moveTo(px,py);SX.lineTo(cx+x*k2,cy+y*k2);SX.stroke()}
-  SX.beginPath();SX.arc(px,py,r,0,7);SX.fill();
-  if(b>.94&&near>.3){SX.globalAlpha=al*.16;SX.beginPath();SX.arc(px,py,r*4.5,0,7);SX.fill()}
- }SX.globalAlpha=1}
+/* ── 幾何色塊：每一頁換一組 ── */
+function sky(){}
+const PAL=[['#1F49C6','#F8C92E','#F3EEE2'],['#E24A22','#F3EEE2','#0A1A44'],['#0A1A44','#A9C4F5','#F8C92E'],['#F8C92E','#0A1A44','#1F49C6'],['#A9C4F5','#1F49C6','#fff'],['#E24A22','#F8C92E','#A9C4F5']];
+const TL=[(a,b,c)=>`<path d="M0 22A22 22 0 0 1 22 0V22Z" fill="${b}"/>`,(a,b,c)=>`<circle cx="11" cy="11" r="11" fill="${b}"/><path d="M11 0A11 11 0 0 1 11 22Z" fill="${c}"/>`,(a,b,c)=>`<path d="M0 0A22 22 0 0 0 22 22V0Z" fill="${b}"/><circle cx="16.5" cy="5.5" r="5.5" fill="${c}"/>`,(a,b,c)=>`<path d="M0 14.7H7.33V22H0Z" fill="${b}"/><path d="M7.33 7.33H14.67V22H7.33Z" fill="${c}"/><path d="M14.66 0H22.1V22H14.66Z" fill="${b}"/>`,(a,b,c)=>`<path d="M0 11A11 11 0 0 1 22 11Z" fill="${b}"/><path d="M0 22A11 11 0 0 1 22 22Z" fill="${c}"/>`,(a,b)=>`<circle cx="11" cy="11" r="7" fill="${b}"/>`];
+const art=(k,n)=>`<svg class="art" viewBox="0 0 ${n*22} 22" aria-hidden="true">${Array.from({length:n},(_,i)=>{const p=PAL[(i*5+k*2+(i/3|0))%6];return `<g transform="translate(${i*22} 0)"><path d="M0 0H22.1V22H0Z" fill="${p[0]}"/>${TL[(i*7+k*3+(i>>1))%6](...p)}</g>`}).join('')}</svg>`;
 /* ── 資料：全部存在使用者自己的裝置 ── */
-const KEY='masterplan2027',PKEY=KEY+'p',DN=['一','二','三','四','五','六','日'],AN=['身體','事業','學習','財務','關係'],AC=['#F4CF45','#F5F2EA','#9DB4D8','#F5F2EA','#F4CF45'];
+const KEY='masterplan2027',PKEY=KEY+'p',DN=['一','二','三','四','五','六','日'],AN=['身體','事業','學習','財務','關係'],AC=['#F8C92E','#E24A22','#1F49C6','#A9C4F5','#0A1A44'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={v:1,goal:{t:'',from:0,now:0,to:0},tasks:[],log:{},score:{},plan:{},line:'',mix:0,setup:false},PH=[];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -346,7 +374,8 @@ function record(txt){
 const F=(k,t,h='',p='',x=0)=>({k,t,h,p,x}),HD=h=>({h}),FX=(k,t,h='',p='')=>F(k,t,h,p,1);
 const GD=(pre,rows,cols,p='')=>rows.flatMap((r,i)=>[HD(r),...cols.map((c,j)=>F(pre+i+j,c,'',i||j?'':p))]);
 const Q4=['第一季','第二季','第三季','第四季'];
-const five=(n,id,t,q,qs,eg)=>({n,id,t,s:q,g:2,f:[...qs.map((x,i)=>FX(id+i,x,'',i==qs.length-1?eg:'')),HD('數字'),F(id+'n','現在是多少'),F(id+'e','年底要到多少'),HD('四季 各做到哪裡'),...Q4.map((x,i)=>F(id+'q'+i,x)),HD('習慣'),F(id+'d','每天做'),F(id+'w','每週做'),FX(id+'s','先停掉'),FX(id+'t','這週哪一天 在哪裡 先做哪一步')]});
+const EXF={b0_:['今年要約的檢查 哪一個月','','健康檢查 3 月 牙醫 6 月'],b1_:['這一季要推出的作品 哪一天','','第一本電子書 3 月 20 日'],b2_:['今年想讀完的三本書'],b3_:['每個月 固定支出多少 先存下多少 投資自己多少'],b4_:['每天留給自己安靜的 10 分鐘 幾點 做什麼','','晚上十點 不看手機']};
+const five=(n,id,t,q,qs,eg)=>({n,id,t,s:q,g:2,f:[...qs.map((x,i)=>FX(id+i,x,'',i==qs.length-1?eg:'')),HD('數字'),F(id+'n','現在是多少'),F(id+'e','年底要到多少'),HD('四季 各做到哪裡'),...Q4.map((x,i)=>F(id+'q'+i,x)),HD('習慣'),F(id+'d','每天做'),F(id+'w','每週做'),FX(id+'s','先停掉'),FX(id+'x',...EXF[id]),FX(id+'t','這週哪一天 在哪裡 先做哪一步')]});
 const SL=['起床後','上午','午餐前後','下午','晚餐後','睡前'];
 const PLAN=[['看見','想過的生活',[
  {n:1,id:'k',t:'這本是我的',s:'先寫一句 年底想說出口的話',f:[F('k0','到了年底 我想說出口的一句話','','我真的做到了'),F('k1','這本是誰的'),F('k2','哪一天開始')]},
@@ -390,7 +419,7 @@ const D_=z=>`${z.slice(0,-2)}<span style="white-space:nowrap">${z.slice(-2)}<i c
 const H=(z,e)=>`<h3>${D_(z)}<span class="en" lang="en">${e}</span></h3>`;
 $('nav').innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${!i}">${t}</button>`).join('');
 $$('nav button').forEach((b,i)=>b.onclick=()=>open(i));
-const RING=`<svg id="ringc" viewBox="0 0 220 220" role="img" aria-label="完成度"><circle cx="110" cy="110" r="88" fill="none" stroke="rgba(140,175,235,.24)" stroke-width="22"/><circle id="arc" cx="110" cy="110" r="88" fill="none" stroke="#F4CF45" stroke-width="22" stroke-linecap="round" transform="rotate(-90 110 110)"/><circle id="tip" r="6" fill="#fff"/><text id="pc" x="110" y="128" text-anchor="middle" font-size="54" font-weight="600"></text></svg>`;
+const RING=`<svg id="ringc" viewBox="0 0 220 220" role="img" aria-label="完成度"><circle cx="110" cy="110" r="88" fill="none" stroke="#E7E0CF" stroke-width="22"/><circle id="arc" cx="110" cy="110" r="88" fill="none" stroke="#F8C92E" stroke-width="22" stroke-linecap="round" transform="rotate(-90 110 110)"/><circle id="tip" r="6" fill="#fff"/><text id="pc" x="110" y="128" text-anchor="middle" font-size="54" font-weight="600"></text></svg>`;
 function ring(n,suf='%',txt){const C=2*Math.PI*88,p=lerp(ringFrom,ringTo,out(seg(n,ringAt,1.1))),a=p/100*2*Math.PI-Math.PI/2,arc=$('#arc');if(!arc)return;arc.style.strokeDasharray=`${C*p/100} ${C}`;arc.style.opacity=p>.3?1:0;const t=$('#tip');t.style.opacity=p>.3?1:0;t.setAttribute('cx',110+88*Math.cos(a));t.setAttribute('cy',110+88*Math.sin(a));$('#pc').textContent=txt||Math.round(p)+suf}
 const gp=()=>{const g=S.goal;return g.to!=g.from?cl((g.now-g.from)/(g.to-g.from)):0};
 
@@ -443,7 +472,7 @@ const V=[
  const WB=(t,d)=>{const a=t.split(/ (?!月|日|年|天)(?<!\d )/);return a.map((x,i)=>`<span>${x}${d&&i==a.length-1?'<i class="p"></i>':''}</span>`).join(' ')};
  const head=p=>`<em class="pn num">${p.n}</em>`;
  $('#view').innerHTML=`<div class="view"><section class="card c12 bk"><div><h3>跟紙本一樣 24 頁<i class="p"></i></h3><p class="sub">想到哪一頁 就寫哪一頁</p></div><p class="num" id="wn"></p></section>
- <details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss])=>`<h3 class="grp">${z}<i class="p"></i><span class="en">${e}</span></h3>`+ss.map(p=>`<details class="card c12 pg" data-id="${p.id}"><summary><h3>${head(p)}<span class="wb">${WB(p.t,1)}</span></h3><span class="num"></span><span class="sub wb">${WB(p.s)}</span></summary><div class="bd"></div></details>`).join('')).join('')}
+ <details class="card c12 pg"><summary><h3>目標和每天的小事<i class="p"></i></h3><span class="num on">可以隨時改</span></summary><div class="bd">${setF()}</div></details>${PLAN.map(([z,e,ss],gi)=>`<h3 class="grp g${gi}">${z}<i class="p"></i><span class="en">${e}</span></h3>`+ss.map(p=>`<details class="card c12 pg s${gi}" data-id="${p.id}"><summary><h3>${head(p)}<span class="wb">${WB(p.t,1)}</span></h3><span class="num"></span><span class="sub wb">${WB(p.s)}</span></summary><div class="bd"></div></details>`).join('')).join('')}
  <section class="card c12">${H('想用手寫的','Print')}<p class="sub" style="margin-top:6px">同樣 24 頁 可以印出來寫</p><div class="btns"><a class="btn g" style="display:inline-grid;place-items:center;text-decoration:none" href="../2027/2027-master-plan.pdf" download>下載 24 頁 PDF</a></div></section></div>`;
  const el=p=>$(`.pg[data-id="${p.id}"]`),up=p=>{const e=$('summary>.num',el(p)),fs=(p.f||[]).filter(f=>f.k),n=fs.filter(f=>val(fk(p,f.k))).length;e.textContent=fs.length?n+'／'+fs.length:'自動';const w=wrote(p);e.classList.toggle('on',!!w);$('.pn',el(p)).classList.toggle('on',!!w);$('#wn').innerHTML=`寫了 <b>${PAGES.filter(wrote).length}</b>／24 頁`};
  let cd=T;
@@ -467,7 +496,7 @@ const V=[
  $$('[data-add]').forEach(b=>b.onclick=()=>pickP(()=>open(3)));$('#ln').onchange=e=>{S.line=e.target.value.trim();save();open(3)};
  const B=$('#board');if(!B)return()=>{};const els=$$('button',B),n=els.length;let z=20,del=false;
  els.forEach((e,i)=>{e.style.zIndex=i;e.onclick=()=>{if(del){PH.splice(i,1);saveP();open(3);return}e.style.zIndex=++z;e.__pop=clock();if(RM.matches)still()}});
- $('#mix').onclick=()=>{S.mix=(S.mix+1)%7;save();open(3)};$('#del').onclick=()=>{del=!del;$('#del').textContent=del?'拿好了':'拿掉照片';els.forEach(e=>e.style.outline=del?'4px solid #F03A2E':'');if(del)toast('點一下照片 就會拿掉')};
+ $('#mix').onclick=()=>{S.mix=(S.mix+1)%7;save();open(3)};$('#del').onclick=()=>{del=!del;$('#del').textContent=del?'拿好了':'拿掉照片';els.forEach(e=>e.style.outline=del?'4px solid #E24A22':'');if(del)toast('點一下照片 就會拿掉')};
  // 滿版拼貼：每張保留原比例，放進最短的那一欄，再拉成一樣高、互相蓋住，不留空隙
  const M=mob(),W0=B.clientWidth,J=i=>((Math.sin((i+1)*12.9898+S.mix*78.233)*43758.5453)%1+1)%1,cols=n<2?1:M?(n<7?2:3):Math.min(6,Math.max(2,Math.round(Math.sqrt(n*3.2)))),cw=W0/cols;
  const ord=els.map((_,i)=>i).sort((a,b)=>S.mix?J(a+200)-J(b+200):a-b),col=Array.from({length:cols},()=>({h:0,a:[]})),box=[],pos=[];
@@ -480,8 +509,8 @@ const V=[
 ()=>{ // 全年
  const Y=2027,DAYS=Array.from({length:12},(_,i)=>new Date(Y,i+1,0).getDate()),m=mob(),T=iso(now_()),gx=m?28:23,gy=m?17:24;let s='',did=0,left=0;const pos=[];
  DAYS.forEach((k,mo)=>{for(let d=0;d<k;d++){const x=(m?14:44)+(m?mo:d)*gx,y=(m?34:12)+(m?d:mo)*gy,key=`${Y}-${String(mo+1).padStart(2,'0')}-${String(d+1).padStart(2,'0')}`,n=dayN(key),note=S.log[key]?.n.length,ok=n>0||note,to=key==T;if(ok)did++;if(key>T)left++;pos.push([x,y,key]);
-  s+=`<circle cx="${x}" cy="${y}" fill="${ok?'#F4CF45':key<T?'#6E8CC4':'rgba(140,175,235,.30)'}" ${to?'stroke="#F03A2E" stroke-width="3"':''} data-r="${(m?6:7.4)*(ok&&n<S.tasks.length?.86:1)}"/>`}});
- const lab=DAYS.map((_,i)=>`<text ${m?`x="${14+i*gx}" y="14" font-size="13"`:`x="16" y="${17+i*gy}" font-size="14"`} text-anchor="middle" font-weight="700" style="fill:#B4C6E6">${i+1}</text>`).join('');
+  s+=`<circle cx="${x}" cy="${y}" fill="${ok?'#F8C92E':key<T?'#A9C4F5':'#DCD5C3'}" ${to?'stroke="#E24A22" stroke-width="3"':''} data-r="${(m?6:7.4)*(ok&&n<S.tasks.length?.86:1)}"/>`}});
+ const lab=DAYS.map((_,i)=>`<text ${m?`x="${14+i*gx}" y="14" font-size="13"`:`x="16" y="${17+i*gy}" font-size="14"`} text-anchor="middle" font-weight="700" style="fill:#4A5470">${i+1}</text>`).join('');
  $('#view').innerHTML=`<div class="view"><section class="card c12"><div id="yr"><svg id="dots" viewBox="0 0 ${m?336:748} ${m?556:290}" role="img" aria-label="2027 年 365 天，黃點是有做到的日子">${lab}${s}</svg><div class="st"><div><p class="num" id="n1"></p><p class="sub">天有做到</p></div><div><p class="num" id="n2"></p><p class="sub">天還在前面</p></div></div></div><p id="dayinfo" role="status">點一個點 看那天做了什麼</p></section></div>`;
  const sv=$('#dots');sv.onclick=e=>{const r=sv.getBoundingClientRect(),k=sv.viewBox.baseVal.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;let b=pos[0],bd=1e9;pos.forEach(p=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}});const g=S.log[b[2]],a=S.tasks.filter(t=>done(b[2],t.id)).map(t=>t.t);$('#dayinfo').innerHTML=`<b>${md(b[2])}</b>　${g?esc(a.join('・')||'')+(g.n.length?'<br>'+g.n.map(esc).join('<br>'):''):b[2]>T?'還沒到 先留給那天的你':'這天沒有紀錄'}`};
  const cs=$$('circle',sv);let fin=false;return t=>{if(!fin){cs.forEach((c,i)=>{const q=seg(t,.5+i*.004,.45);c.setAttribute('r',Math.max(0,q?back(q):0)*c.dataset.r)});if(t>2.6)fin=true}const e=out(seg(t,.5,1.4));$('#n1').textContent=Math.round(did*e);$('#n2').textContent=Math.round(left*e)}}
@@ -543,7 +572,7 @@ $('#imp').onclick=()=>$('#bk_').click();$('#bk_').onchange=async e=>{const f=e.t
 $('#wipe').onclick=()=>{if(confirm('會清掉這台裝置上的全部內容 沒辦法復原 確定嗎？')){localStorage.removeItem(KEY);localStorage.removeItem(PKEY);location.reload()}};
 
 let draw=()=>{};
-function open(i){tab=i;openAt=clock();$$('nav button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));$('#title').innerHTML=D_(TT[i][0])+'<span class="en" lang="en">'+TT[i][1]+'</span>';brand(i<2?'a':'m');draw=wiz?wizard():V[i]();cards=$$('.card');if(top_>=0)scrollTo(0,0);top_=i;if(RM.matches)still();else frame()}
+function open(i){tab=i;openAt=clock();$$('nav button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));$('#title').innerHTML=art(i,mob()?8:6)+D_(TT[i][0])+'<span class="en" lang="en">'+TT[i][1]+'</span>';brand(i<2?'a':'m');draw=wiz?wizard():V[i]();cards=$$('.card');if(top_>=0)scrollTo(0,0);top_=i;if(RM.matches)still();else frame()}
 function drawCards(t){
  $('#title').style.opacity=out(seg(t,0,.4));$('#title').style.transform=`translateX(${(1-out(seg(t,0,.5)))*-24}px)`;
  cards.forEach((c,i)=>{if(c.__ok&&t>3)return;const j=Math.min(i,7),px=io(seg(t,.02+j*.07,.42)),p=io(seg(t,.34+j*.07,.55));c.__ok=p>=1;c.style.clipPath=p>=1?'none':px<=0?'inset(50%)':`inset(${(1-p)*49.4}% ${(1-px)*50}% round ${24*p}px)`;c.style.backgroundColor=p<1?`rgba(150,195,255,${.85*(1-p)**2})`:'';
