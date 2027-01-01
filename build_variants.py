@@ -40,7 +40,7 @@ for k,(t,l) in V.items():
     if k=='idea':
         h=must(h,'<span class="heading-phrase">不知道要發什麼？</span><span class="heading-phrase">你的 2027 就是內容','<span class="heading-phrase">先做一張夢想板，</span><span class="heading-phrase">內容就有了')
     if k=='grow':
-        h=must(h,'<section class="why dream" id="dream"',CHECK+'<section class="why dream" id="dream"')
+        h=must(h,'<nav class="toc" id="toc"',CHECK+'<nav class="toc" id="toc"')
         i=h.rindex('</body>') if '</body>' in h else len(h); h=h[:i]+JS+h[i:]
     h=prefix(h,'../')
     h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
